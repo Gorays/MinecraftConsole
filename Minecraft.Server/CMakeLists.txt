@@ -1,4 +1,4 @@
-# Note: Alot of this file is the same as the client due to the shared code
+# Note: A lot of this file is the same as the client due to the shared code
 
 include("${CMAKE_CURRENT_LIST_DIR}/cmake/sources/Common.cmake")
 

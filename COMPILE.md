@@ -6,7 +6,7 @@
 1. Open the repo folder in Visual Studio 2022+.
 2. Wait for cmake to configure the project and load all assets (this may take a few minutes on the first run).
 3. Right click a folder in the solution explorer and switch to the 'CMake Targets View'
-4. Select platform and configuration from the dropdown. EG: `Windows - Debug` or `Windows - Release`
+4. Select platform and configuration from the dropdown. EG: `Windows64 - Debug` or `Windows64 - Release`
 5. Pick the startup project `Minecraft.Client.exe` or `Minecraft.Server.exe` using the debug targets dropdown
 6. Build and run the project:
    - `Build > Build Solution` (or `Ctrl+Shift+B`)

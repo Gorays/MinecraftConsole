@@ -204,7 +204,7 @@ Minecraft.Server.exe -seed 123456789
 1. Install [Visual Studio 2022](https://aka.ms/vs/17/release/vs_community.exe) or [newer](https://visualstudio.microsoft.com/downloads/).
 2. Clone the repository.
 3. Open the project folder from Visual Studio.
-4. Set the build configuration to **Windows - Debug** (Release is also ok but missing some debug features), then build and run.
+4. Set the build configuration to **Windows64 - Debug** (Release is also ok but missing some debug features), then build and run.
 
 ### CMake (Windows x64)
 
