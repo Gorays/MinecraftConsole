@@ -20727,6 +20727,7 @@ xcopy /q /y /i /s /e $(ProjectDir)Durango\CU  $(LayoutDir)Image\Loose\CU</Comman
     </ClInclude>
     <ClInclude Include="Rect2i.h" />
     <ClInclude Include="ResourceLocation.h" />
+    <ClInclude Include="ScreenshotManager.h" />
     <ClInclude Include="ServerCommandDispatcher.h" />
     <ClInclude Include="ServerConnection.h" />
     <ClInclude Include="ServerInterface.h" />
@@ -37951,6 +37952,7 @@ xcopy /q /y /i /s /e $(ProjectDir)Durango\CU  $(LayoutDir)Image\Loose\CU</Comman
     <ClCompile Include="RedDustParticle.cpp" />
     <ClCompile Include="RenameWorldScreen.cpp" />
     <ClCompile Include="Screen.cpp" />
+    <ClCompile Include="ScreenshotManager.cpp" />
     <ClCompile Include="ScreenSizeCalculator.cpp" />
     <ClCompile Include="ScrolledSelectionList.cpp" />
     <ClCompile Include="SelectWorldScreen.cpp" />

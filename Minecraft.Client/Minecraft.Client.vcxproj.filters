@@ -3793,6 +3793,9 @@
     <ClInclude Include="..\include\lce_filesystem\lce_filesystem.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="ScreenshotManager.h">
+      <Filter>Windows64\Source Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stdafx.cpp">
@@ -5948,6 +5951,9 @@
     </ClCompile>
     <ClCompile Include="..\include\lce_filesystem\lce_filesystem.cpp">
       <Filter>include\lce_filesystem</Filter>
+    </ClCompile>
+    <ClCompile Include="ScreenshotManager.cpp">
+      <Filter>Windows64\Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

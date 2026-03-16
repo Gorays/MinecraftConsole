@@ -48,6 +48,7 @@
 #include "Network\WinsockNetLayer.h"
 #include "Windows64_Xuid.h"
 #include "Common/UI/UI.h"
+#include "ScreenshotManager.h"
 
 // Forward-declare the internal Renderer class and its global instance from 4J_Render_PC_d.lib.
 // C4JRender (RenderManager) is a stateless wrapper — all D3D state lives in InternalRenderManager.
@@ -1771,6 +1772,16 @@ int APIENTRY _tWinMain(_In_ HINSTANCE hInstance,
 			const unsigned char displayHud = app.GetGameSettings(primaryPad, eGameSetting_DisplayHUD);
 			app.SetGameSettings(primaryPad, eGameSetting_DisplayHUD, displayHud ? 0 : 1);
 			app.SetGameSettings(primaryPad, eGameSetting_DisplayHand, displayHud ? 0 : 1);
+		}
+
+		// F2 for screenshot - retucio
+		if (g_KBMInput.IsKeyPressed(KeyboardMouseInput::KEY_SCREENSHOT)) {
+			Minecraft* mc = Minecraft::GetInstance();
+			if (ScreenshotManager::getInstance()->takeScreenshot() && mc->player) {
+				mc->gui->addMessage(L"screenshot taken", -1, false);
+			} else if (mc->player) {
+				mc->gui->addMessage(L"failed to take screenshot", -1, false);
+			}
 		}
 
 		// F3 toggles onscreen debug info

@@ -1459,6 +1459,7 @@ void Minecraft::run_middle()
 					if(InputManager.ButtonPressed(i, ACTION_MENU_GTC_PAUSE))					localplayers[i]->ullButtonsPressed|=1LL<<ACTION_MENU_GTC_PAUSE;
 #endif
 					if(InputManager.ButtonPressed(i, MINECRAFT_ACTION_DROP))					localplayers[i]->ullButtonsPressed|=1LL<<MINECRAFT_ACTION_DROP;
+					if (InputManager.ButtonPressed(i, MINECRAFT_ACTION_DROP_ALL))				localplayers[i]->ullButtonsPressed |= 1LL << MINECRAFT_ACTION_DROP_ALL;
 
 					// 4J-PB - If we're flying, the sneak needs to be held on to go down
 					if(localplayers[i]->abilities.flying)
@@ -1509,20 +1510,21 @@ void Minecraft::run_middle()
 								}
 							}
 
-							if(g_KBMInput.IsKeyPressed(KeyboardMouseInput::KEY_DROP))
-								localplayers[i]->ullButtonsPressed|=1LL<<MINECRAFT_ACTION_DROP;
+							if (g_KBMInput.IsKeyPressed(KeyboardMouseInput::KEY_DROP)) {
+								localplayers[i]->ullButtonsPressed |= 1LL << MINECRAFT_ACTION_DROP;
+							}
 
-							if(g_KBMInput.IsKeyPressed(KeyboardMouseInput::KEY_CRAFTING) || g_KBMInput.IsKeyPressed(KeyboardMouseInput::KEY_CRAFTING_ALT))
-							{
-							if((ui.IsSceneInStack(i, eUIScene_Crafting2x2Menu) || ui.IsSceneInStack(i, eUIScene_Crafting3x3Menu) || ui.IsSceneInStack(i, eUIScene_CreativeMenu) || isClosableByEitherKey) && !isEditing)
-							{
-								ui.CloseUIScenes(i);
-							}
-							else
-							{
+							if (g_KBMInput.IsKeyPressed(KeyboardMouseInput::KEY_CRAFTING) || g_KBMInput.IsKeyPressed(KeyboardMouseInput::KEY_CRAFTING_ALT)) {
+								if((ui.IsSceneInStack(i, eUIScene_Crafting2x2Menu) 
+											|| ui.IsSceneInStack(i, eUIScene_Crafting3x3Menu) 
+											|| ui.IsSceneInStack(i, eUIScene_CreativeMenu) 
+											|| isClosableByEitherKey) 
+										&& !isEditing) {
+									ui.CloseUIScenes(i);
+								} else {
 								localplayers[i]->ullButtonsPressed|=1LL<<MINECRAFT_ACTION_CRAFTING;
+								}
 							}
-						}
 
 							for (int slot = 0; slot < 9; slot++)
 							{
