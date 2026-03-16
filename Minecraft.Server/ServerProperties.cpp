@@ -71,7 +71,7 @@ static const ServerPropertyDefault kServerPropertyDefaults[] =
 	{ "motd", "A Minecraft Server" },
 	{ "natural-regeneration", "true" },
 	{ "pvp", "true" },
-	{ "server-ip", "0.0.0.0" },
+	{ "server-ip", "::" },
 	{ "server-name", "DedicatedServer" },
 	{ "server-port", "25565" },
 	{ "white-list", "false" },
@@ -815,7 +815,7 @@ ServerPropertiesConfig LoadServerPropertiesConfig()
 	config.worldSaveId = worldSaveId;
 
 	config.serverPort = ReadNormalizedIntProperty(&merged, "server-port", kDefaultServerPort, 1, 65535, &shouldWrite);
-	config.serverIp = ReadNormalizedStringProperty(&merged, "server-ip", "0.0.0.0", 255, &shouldWrite);
+	config.serverIp = ReadNormalizedStringProperty(&merged, "server-ip", "::", 255, &shouldWrite);
 	config.lanAdvertise = ReadNormalizedBoolProperty(&merged, kLanAdvertisePropertyKey, false, &shouldWrite);
 	config.whiteListEnabled = ReadNormalizedBoolProperty(&merged, "white-list", false, &shouldWrite);
 	config.serverName = ReadNormalizedStringProperty(&merged, "server-name", "DedicatedServer", 16, &shouldWrite);
