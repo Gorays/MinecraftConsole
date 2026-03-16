@@ -26,15 +26,10 @@
 
 #define GDRAW_ASSERTS
 
-#ifndef WIN32_LEAN_AND_MEAN
-#define WIN32_LEAN_AND_MEAN
-#endif
-
 // We temporarily disable this warning for the shared interface portions
 #pragma warning (push)
 #pragma warning (disable: 4201) // nonstandard extension used : nameless struct/union
 
-#include <windows.h>
 #include <d3d11_x.h>		// 4J changed to use monolithic version
 #include "gdraw.h"
 #include "iggy.h"

@@ -23,6 +23,7 @@
 #ifdef _WINDOWS64
 #define _HAS_STD_BYTE 0     // solve (std::)'byte' ambiguity with windows headers
 #define WIN32_LEAN_AND_MEAN // Exclude rarely-used stuff from Windows headers
+#define NOMINMAX            // Exclude min/max macros from Windows headers
 // Windows Header Files:
 #include <malloc.h>
 #include <tchar.h>
@@ -139,6 +140,7 @@ typedef XUID GameSessionUID;
 #include <sstream>
 #include <iostream>
 #include <exception>
+#include <mutex>
 
 #include <assert.h>
 

@@ -1,10 +1,6 @@
 #include "stdafx.h"
 #include "lce_filesystem.h"
 
-#ifdef _WINDOWS64
-#include <windows.h>
-#endif // TODO: More os' filesystem handling for when the project moves away from only Windows
-
 #include <stdio.h>
 
 bool FileOrDirectoryExists(const char* path)

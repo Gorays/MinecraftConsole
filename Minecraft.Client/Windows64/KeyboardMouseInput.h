@@ -2,8 +2,6 @@
 
 #ifdef _WINDOWS64
 
-#include <windows.h>
-
 class KeyboardMouseInput
 {
 public:
