@@ -1820,6 +1820,13 @@ int APIENTRY _tWinMain(_In_ HINSTANCE hInstance,
 			pMinecraft->setScreen(new ChatScreen());
 			SetFocus(g_hWnd);
 		}
+		else if (g_KBMInput.IsKeyPressed(KeyboardMouseInput::KEY_SLASHCOMMANDCHAT) && app.GetGameStarted() && !ui.GetMenuDisplayed(0) && pMinecraft->screen == NULL)
+		// Needs to set the message with "/" when pressed.
+		{
+			g_KBMInput.ClearCharBuffer();
+			pMinecraft->setScreen(new ChatScreen());
+			SetFocus(g_hWnd);
+		}
 
 #if 0
 		// has the game defined profile data been changed (by a profile load)
