@@ -36,6 +36,7 @@ public:
 	static const int KEY_DEBUG_CONSOLE = VK_F6;
 	static const int KEY_HOST_SETTINGS = VK_F8;
 	static const int KEY_FULLSCREEN = VK_F11;
+	static const int KEY_FLY_TOGGLE = VK_UP;
 
 	// todo: implement and shi
 	static const int KEY_SCREENSHOT = VK_F2;

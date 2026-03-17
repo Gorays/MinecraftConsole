@@ -61,6 +61,7 @@ If you're looking for Dedicated Server software, download its [Nightly Build her
 - **Toggle Debug Info**: `F3`
 - **Open Debug Overlay**: `F4`
 - **Toggle Debug Console**: `F6`
+- **Toggle Debug Fly**: `Up Arrow`
 
 
 ## Client Launch Arguments

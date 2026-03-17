@@ -1549,6 +1549,11 @@ void Minecraft::run_middle()
 							localplayers[i]->ullButtonsPressed|=1LL<<MINECRAFT_ACTION_RENDER_DEBUG;
 						}
 
+						if (g_KBMInput.IsKeyPressed(KeyboardMouseInput::KEY_FLY_TOGGLE) && app.DebugSettingsOn() && app.GetUseDPadForDebug())
+						{
+							localplayers[i]->ullButtonsPressed|=1LL<<MINECRAFT_ACTION_FLY_TOGGLE;
+						}
+
 						// In flying mode, Shift held = sneak/descend
 						if(g_KBMInput.IsKBMActive() && g_KBMInput.IsKeyDown(KeyboardMouseInput::KEY_SNEAK))
 						{
