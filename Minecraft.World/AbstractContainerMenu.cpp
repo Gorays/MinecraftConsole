@@ -157,8 +157,11 @@ shared_ptr<ItemInstance> AbstractContainerMenu::clicked(int slotIndex, int butto
 	shared_ptr<ItemInstance> clickedEntity = nullptr;
 	shared_ptr<Inventory> inventory = player->inventory;
 
-	if (slotIndex < 0 || slotIndex >= (int)slots.size())
-		return nullptr;
+	//needs to add right click to drop 1 item
+	//needs to allow Q / CTRL + Q dropping in menus
+
+	//if (slotIndex < 0 || slotIndex >= (int)slots.size())
+	//	return nullptr;
 
 	if (clickType == CLICK_QUICK_CRAFT)
 	{
