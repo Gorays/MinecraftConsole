@@ -562,6 +562,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 			vk = (lParam & (1 << 24)) ? VK_RCONTROL : VK_LCONTROL;
 		else if (vk == VK_MENU)
 			vk = (lParam & (1 << 24)) ? VK_RMENU : VK_LMENU;
+
 		g_KBMInput.OnKeyDown(vk);
 		return DefWindowProc(hWnd, message, wParam, lParam);
 	}
@@ -1820,6 +1821,19 @@ int APIENTRY _tWinMain(_In_ HINSTANCE hInstance,
 			pMinecraft->setScreen(new ChatScreen());
 			SetFocus(g_hWnd);
 		}
+
+		// zoom with F - retucio
+		if (!ui.GetMenuDisplayed(0) && pMinecraft->screen == NULL) {
+			Minecraft* mc = Minecraft::GetInstance();
+			if (mc && mc->gameRenderer) {
+				if (g_KBMInput.IsKeyDown(KeyboardMouseInput::KEY_ZOOM)) {
+					mc->gameRenderer->zoomRegion(5.0, 0.0, 0.0);
+				} else {
+					mc->gameRenderer->unZoomRegion();
+				}
+			}
+		}
+	
 
 #if 0
 		// has the game defined profile data been changed (by a profile load)
