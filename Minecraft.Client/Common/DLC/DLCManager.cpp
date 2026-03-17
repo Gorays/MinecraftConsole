@@ -406,7 +406,6 @@ bool DLCManager::processDLCDataFile(DWORD &dwFilesProcessed, PBYTE pbData, DWORD
 	uiCurrentByte+=sizeof(int);
 	C4JStorage::DLC_FILE_PARAM *pParams = (C4JStorage::DLC_FILE_PARAM *)&pbData[uiCurrentByte];
 	//DWORD dwwchCount=0;
-	bool hasXMLVersion = false;
 	for(unsigned int i=0;i<uiParameterCount;i++)
 	{
 		pParams->dwType = bSwapEndian ? SwapInt32(pParams->dwType) : pParams->dwType;
