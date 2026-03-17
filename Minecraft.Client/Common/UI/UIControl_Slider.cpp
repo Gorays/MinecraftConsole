@@ -93,7 +93,7 @@ void UIControl_Slider::handleSliderMove(int newValue)
 		}
 
 		if (IsUsingKeyboardMouse() == true) {
-            if (newValue % 9 == 0) {
+            if (newValue % 10 == 0) {
                 ui.PlayUISFX(eSFX_Scroll);
                 m_current = newValue;
 			} else if (valueCount < 18) {
