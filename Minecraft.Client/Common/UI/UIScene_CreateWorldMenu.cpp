@@ -18,8 +18,6 @@
 #endif
 
 #ifdef  _WINDOWS64
-
-#include <windows.h>
 #include "Xbox\Resource.h"
 #endif
 
