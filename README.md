@@ -48,7 +48,7 @@ If you're looking for Dedicated Server software, download its [Nightly Build her
 - **Inventory**: `E`
 - **Chat**: `T`
 - **Drop Item**: `Q`
-- **Crafting**: `C` Use `Q` and `E` to move through tabs (cycles Left/Right)
+- **Crafting**: `C` or `R`. Use `Q` and `E` to move through tabs (cycles Left/Right)
 - **Toggle View (FPS/TPS)**: `F5`
 - **Fullscreen**: `F11`
 - **Pause Menu**: `Esc`
@@ -56,7 +56,7 @@ If you're looking for Dedicated Server software, download its [Nightly Build her
 - **Use / Place**: `Right Click`
 - **Select Item**: `Mouse Wheel` or keys `1` to `9`
 - **Accept or Decline Tutorial hints**: `Enter` to accept and `B` to decline
-- **Game Info (Player list and Host Options)**: `TAB`
+- **Game Info (Player list and Host Options)**: `F8`
 - **Toggle HUD**: `F1`
 - **Toggle Debug Info**: `F3`
 - **Open Debug Overlay**: `F4`
