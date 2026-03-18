@@ -994,19 +994,15 @@ bool LivingEntity::onLadder()
 		return true;
 	case Tile::trapdoor_Id: // hexagonny - add climbable (opened) trapdoors
 	{
-		int data = level->getData(xt, yt, zt);
-		bool isOpen = (data & 0x4) != 0;
-		if (isOpen)
+		if ((level->getData(xt, yt, zt) & 0x4) != 0)
 		{
-			int aboveTile = level->getTile(xt, yt + 1, zt);
-			int belowTile = level->getTile(xt, yt - 1, zt);
-			switch (aboveTile)
+			switch (level->getTile(xt, yt + 1, zt))
 			{
 			case Tile::ladder_Id:
 			case Tile::vine_Id:
 				return false; // Opened trapdoor should only be climbable when it's only at the top.
 			default:
-				return belowTile == Tile::ladder_Id;
+				return level->getTile(xt, yt - 1, zt) == Tile::ladder_Id;
 			}
 		}
 		break;

@@ -51,14 +51,17 @@ AABB *TrapDoorTile::getTileAABB(Level *level, int x, int y, int z)
 AABB *TrapDoorTile::getAABB(Level *level, int x, int y, int z)
 {
 	int data = level->getData(x, y, z);
-	bool isOpen = (data & 0x4) != 0;
-
-	if (isOpen)
+	if (isOpen(data))
 	{
-		int belowTile = level->getTile(x, y - 1, z);
-		if (belowTile == Tile::ladder_Id)
+		int xt = x, zt = z;
+		if ((data & 3) == 0) zt++;
+		if ((data & 3) == 1) zt--;
+		if ((data & 3) == 2) xt++;
+		if ((data & 3) == 3) xt--;
+
+		if (level->getTile(x, y - 1, z) == Tile::ladder_Id && attachesTo(level->getTile(xt, y, zt)))
 		{
-			return nullptr; // No collision when open above ladder
+			return nullptr; // No collision when open above ladder (add is attached to a block)
 		}
 	}
 	// Default behaviour
