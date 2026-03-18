@@ -2323,7 +2323,16 @@ void Minecraft::tick(bool bFirst, bool bUpdateTextures)
 
 	// soundEngine.playMusicTick();
 
-	if (!pause && level != nullptr) gameMode->tick();
+	if (!pause && level != nullptr)
+	{
+		gameMode->tick();
+		if (player != nullptr)
+		{
+			level->m_dynLightsEnabled = (app.GetGameSettings(0, eGameSetting_DynamicLighting) != 0);
+			level->m_dynLightFancy = (app.GetGameSettings(0, eGameSetting_DynLightMode) != 0);
+			level->updateDynamicLights();
+		}
+	}
 	MemSect(31);
 	glBindTexture(GL_TEXTURE_2D, textures->loadTexture(TN_TERRAIN)); //L"/terrain.png"));
 	MemSect(0);

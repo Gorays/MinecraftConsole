@@ -161,6 +161,19 @@ public:
 	shared_ptr<Villages> villages;
 	VillageSiege *villageSiege;
 
+	// Dynamic lighting
+	bool m_dynLightsEnabled;
+	bool m_dynLightsReady;
+	bool m_dynLightFancy;
+	struct DynLightSource { float x, y, z; int level; };
+	vector<DynLightSource> m_dynLightSources;
+	struct DynLightPrev { int x, y, z, radius; };
+	vector<DynLightPrev> m_prevDynLightAreas;
+	CRITICAL_SECTION m_dynLightCS;
+public:
+	void updateDynamicLights();
+	int getDynamicLight(int x, int y, int z);
+
 private:
 	// 4J - Calendar is now static
 	// Calendar *calendar;

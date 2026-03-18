@@ -503,6 +503,18 @@ void Item::staticInit()
 	Stats::buildItemStats();
 }
 
+int Item::getItemLightLevel(shared_ptr<ItemInstance> item)
+{
+	if (!item || item->id == 0) return 0;
+
+	if (item->id < 256 && Tile::lightEmission[item->id] > 0)
+		return Tile::lightEmission[item->id];
+
+	if (item->id == bucket_lava_Id) return 15;
+
+	return 0;
+}
+
 
 _Tier::Tier(int level, int uses, float speed, float damage, int enchantmentValue) :
 level( level ),

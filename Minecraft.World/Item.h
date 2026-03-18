@@ -35,6 +35,7 @@ public:
 
 	static void staticCtor();
 	static void staticInit();
+	static int getItemLightLevel(shared_ptr<ItemInstance> item);
 
 	// 4J-PB - added for new crafting menu
 	enum

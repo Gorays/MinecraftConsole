@@ -178,7 +178,9 @@ enum eGameSetting
 	// PSVita
 	eGameSetting_PSVita_NetworkModeAdhoc,
 
-
+	// Dynamic Lighting
+	eGameSetting_DynamicLighting,
+	eGameSetting_DynLightMode,
 };
 
 

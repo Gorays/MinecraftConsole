@@ -900,6 +900,10 @@ int CMinecraftApp::SetDefaultOptions(C_4JProfile::PROFILESETTINGS *pSettings,con
 	// TU 7
 	SetGameSettings(iPad,eGameSetting_CustomSkinAnim,1);
 
+	// Dynamic Lighting
+	SetGameSettings(iPad,eGameSetting_DynamicLighting,1);
+	SetGameSettings(iPad,eGameSetting_DynLightMode,1); // 0=Fast, 1=Fancy
+
 	// TU 9
 	SetGameSettings(iPad,eGameSetting_DeathMessages,1);
 	SetGameSettings(iPad,eGameSetting_UISize,1);
@@ -2328,6 +2332,17 @@ void CMinecraftApp::SetGameSettings(int iPad,eGameSetting eVal,unsigned char ucV
 		}
 		break;
 
+	case eGameSetting_DynamicLighting:
+		if(ucVal) GameSettingsA[iPad]->uiBitmaskValues |= GAMESETTING_DYNAMICLIGHTING;
+		else      GameSettingsA[iPad]->uiBitmaskValues &= ~GAMESETTING_DYNAMICLIGHTING;
+		GameSettingsA[iPad]->bSettingsChanged = true;
+		break;
+	case eGameSetting_DynLightMode:
+		if(ucVal) GameSettingsA[iPad]->uiBitmaskValues |= GAMESETTING_DYNLIGHTMODE;
+		else      GameSettingsA[iPad]->uiBitmaskValues &= ~GAMESETTING_DYNLIGHTMODE;
+		GameSettingsA[iPad]->bSettingsChanged = true;
+		break;
+
 	}
 }
 
@@ -2462,6 +2477,11 @@ unsigned char CMinecraftApp::GetGameSettings(int iPad,eGameSetting eVal)
 
 	case eGameSetting_PSVita_NetworkModeAdhoc:
 		return (GameSettingsA[iPad]->uiBitmaskValues&GAMESETTING_PSVITANETWORKMODEADHOC)>>17;
+
+	case eGameSetting_DynamicLighting:
+		return (GameSettingsA[iPad]->uiBitmaskValues & GAMESETTING_DYNAMICLIGHTING) ? 1 : 0;
+	case eGameSetting_DynLightMode:
+		return (GameSettingsA[iPad]->uiBitmaskValues & GAMESETTING_DYNLIGHTMODE) ? 1 : 0;
 
 	}
 	return 0;

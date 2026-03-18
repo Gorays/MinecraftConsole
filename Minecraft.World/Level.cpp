@@ -27,6 +27,8 @@
 #include "ThreadName.h"
 #include "WeighedRandom.h"
 
+#include "net.minecraft.world.item.h"
+#include "net.minecraft.world.entity.item.h"
 #include "ConsoleSaveFile.h"
 #include <xuiapp.h>
 #include "..\Minecraft.Client\Minecraft.h"
@@ -595,6 +597,10 @@ void Level::_init()
 	m_bDisableAddNewTileEntities = false;
 	m_iHighestY=-1000;
 	m_unsavedChunkCount = 0;
+	m_dynLightsEnabled = true;
+	m_dynLightsReady = false;
+	m_dynLightFancy = true;
+	InitializeCriticalSection(&m_dynLightCS);
 }
 
 // 4J - brought forward from 1.8.2
@@ -1458,6 +1464,8 @@ int Level::getLightColor(int x, int y, int z, int emitt, int tileId/*=-1*/)
 {
 	int s = getBrightnessPropagate(LightLayer::Sky, x, y, z, tileId);
 	int b = getBrightnessPropagate(LightLayer::Block, x, y, z, tileId);
+	int dyn = getDynamicLight(x, y, z);
+	if (dyn > b) b = dyn;
 	if (b < emitt) b = emitt;
 	return s << 20 | b << 4;
 }
@@ -3126,6 +3134,137 @@ void Level::tick()
 	PIXBeginNamedEvent(0,"Weather tick");
 	tickWeather();
 	PIXEndNamedEvent();
+}
+
+static int getEntityLightLevel(shared_ptr<Entity> e)
+{
+	if (!e || e->removed) return 0;
+
+	eINSTANCEOF type = e->GetType();
+
+	if (type & eTYPE_PLAYER)
+		return Item::getItemLightLevel(((Player *)e.get())->getCarriedItem());
+
+	if (type == eTYPE_ITEMENTITY)
+		return Item::getItemLightLevel(((ItemEntity *)e.get())->getItem());
+
+	if (type == eTYPE_BLAZE) return 7;
+
+	if ((type & eTYPE_MOB) || type == eTYPE_ARROW)
+		if (e->isOnFire()) return 15;
+
+	return 0;
+}
+
+int Level::getDynamicLight(int x, int y, int z)
+{
+	if (!m_dynLightsReady) return 0;
+
+	if (y >= 0 && y < maxBuildHeight)
+	{
+		int t = getTile(x, y, z);
+		if (t > 0 && Tile::lightBlock[t] >= 15) return 0;
+	}
+
+	int best = 0;
+	EnterCriticalSection(&m_dynLightCS);
+	for (size_t i = 0; i < m_dynLightSources.size(); i++)
+	{
+		DynLightSource &src = m_dynLightSources[i];
+		float dx = (float)x - src.x, dy = (float)y - src.y, dz = (float)z - src.z;
+		int dist;
+		if (m_dynLightFancy)
+			dist = (int)(sqrtf(dx * dx + dy * dy + dz * dz) + 0.5f);
+		else
+			dist = (int)(fabsf(dx) + fabsf(dy) + fabsf(dz));
+		int val = src.level - dist;
+		if (val > best) best = val;
+	}
+	LeaveCriticalSection(&m_dynLightCS);
+	return best;
+}
+
+void Level::updateDynamicLights()
+{
+	if (players.empty() || !chunkSource) return;
+
+	if (!m_dynLightsEnabled)
+	{
+		if (m_dynLightsReady)
+		{
+			EnterCriticalSection(&m_dynLightCS);
+			m_dynLightSources.clear();
+			LeaveCriticalSection(&m_dynLightCS);
+			for (size_t i = 0; i < m_prevDynLightAreas.size(); i++)
+			{
+				DynLightPrev &prev = m_prevDynLightAreas[i];
+				setTilesDirty(prev.x - prev.radius, prev.y - prev.radius, prev.z - prev.radius,
+				              prev.x + prev.radius, prev.y + prev.radius, prev.z + prev.radius);
+			}
+			m_prevDynLightAreas.clear();
+			m_dynLightsReady = false;
+		}
+		return;
+	}
+
+	m_dynLightsReady = true;
+
+	for (size_t i = 0; i < m_prevDynLightAreas.size(); i++)
+	{
+		DynLightPrev &prev = m_prevDynLightAreas[i];
+		setTilesDirty(prev.x - prev.radius, prev.y - prev.radius, prev.z - prev.radius,
+		              prev.x + prev.radius, prev.y + prev.radius, prev.z + prev.radius);
+	}
+	m_prevDynLightAreas.clear();
+
+	vector<DynLightSource> newSources;
+	int maxRadius = m_dynLightFancy ? 10 : 6;
+
+	for (size_t i = 0; i < players.size(); i++)
+	{
+		if (!players[i]) continue;
+		int ll = getEntityLightLevel(players[i]);
+		if (ll <= 0) continue;
+		if (ll > MAX_BRIGHTNESS) ll = MAX_BRIGHTNESS;
+		newSources.push_back({(float)players[i]->x, (float)players[i]->y, (float)players[i]->z, ll});
+	}
+
+	if (m_dynLightFancy && TryEnterCriticalSection(&m_entitiesCS))
+	{
+		for (size_t i = 0; i < entities.size(); i++)
+		{
+			shared_ptr<Entity> e = entities[i];
+			if (!e || e->removed) continue;
+
+			int ll = 0;
+			eINSTANCEOF type = e->GetType();
+
+			if (type == eTYPE_ITEMENTITY)
+				ll = Item::getItemLightLevel(((ItemEntity *)e.get())->getItem());
+			else if (type == eTYPE_BLAZE)
+				ll = 7;
+			else if ((type & eTYPE_MOB) || type == eTYPE_ARROW)
+				if (e->isOnFire()) ll = 15;
+
+			if (ll <= 0) continue;
+			if (ll > MAX_BRIGHTNESS) ll = MAX_BRIGHTNESS;
+			newSources.push_back({(float)e->x, (float)e->y, (float)e->z, ll});
+		}
+		LeaveCriticalSection(&m_entitiesCS);
+	}
+
+	EnterCriticalSection(&m_dynLightCS);
+	m_dynLightSources.swap(newSources);
+	LeaveCriticalSection(&m_dynLightCS);
+
+	for (size_t i = 0; i < m_dynLightSources.size(); i++)
+	{
+		DynLightSource &src = m_dynLightSources[i];
+		int r = min(src.level, maxRadius);
+		int sx = Mth::floor(src.x), sy = Mth::floor(src.y), sz = Mth::floor(src.z);
+		setTilesDirty(sx - r, sy - r, sz - r, sx + r, sy + r, sz + r);
+		m_prevDynLightAreas.push_back({sx, sy, sz, r});
+	}
 }
 
 void Level::prepareWeather()

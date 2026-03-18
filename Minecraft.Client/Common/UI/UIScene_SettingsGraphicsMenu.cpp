@@ -2,6 +2,7 @@
 #include "UI.h"
 #include "UIScene_SettingsGraphicsMenu.h"
 #include "..\..\Minecraft.h"
+#include "..\..\MultiPlayerLevel.h"
 #include "..\..\Options.h"
 #include "..\..\GameRenderer.h"
 
@@ -63,7 +64,9 @@ UIScene_SettingsGraphicsMenu::UIScene_SettingsGraphicsMenu(int iPad, void *initD
 	m_checkboxBedrockFog.init(app.GetString(IDS_CHECKBOX_RENDER_BEDROCKFOG),eControl_BedrockFog,(app.GetGameSettings(m_iPad,eGameSetting_BedrockFog)!=0));
 	m_checkboxCustomSkinAnim.init(app.GetString(IDS_CHECKBOX_CUSTOM_SKIN_ANIM),eControl_CustomSkinAnim,(app.GetGameSettings(m_iPad,eGameSetting_CustomSkinAnim)!=0));
 
-	
+	m_checkboxDynLight.init(L"Dynamic Lighting", eControl_DynamicLighting,
+		(app.GetGameSettings(m_iPad, eGameSetting_DynamicLighting) != 0));
+
 	WCHAR TempString[256];
 
 	swprintf(TempString, 256, L"Render Distance: %d",app.GetGameSettings(m_iPad,eGameSetting_RenderDistance));	
@@ -79,6 +82,12 @@ UIScene_SettingsGraphicsMenu::UIScene_SettingsGraphicsMenu(int iPad, void *initD
 	
 	swprintf( TempString, 256, L"%ls: %d%%", app.GetString( IDS_SLIDER_INTERFACEOPACITY ),app.GetGameSettings(m_iPad,eGameSetting_InterfaceOpacity));	
 	m_sliderInterfaceOpacity.init(TempString,eControl_InterfaceOpacity,0,100,app.GetGameSettings(m_iPad,eGameSetting_InterfaceOpacity));
+
+	{
+		int dynMode = app.GetGameSettings(m_iPad, eGameSetting_DynLightMode);
+		m_sliderDynLightMode.init(dynMode ? L"Dynamic Light Mode: Fancy" : L"Dynamic Light Mode: Fast",
+			eControl_DynLightMode, 0, 1, dynMode);
+	}
 
 	doHorizontalResizeCheck();
 
@@ -166,6 +175,17 @@ void UIScene_SettingsGraphicsMenu::handleInput(int iPad, int key, bool repeat, b
 			app.SetGameSettings(m_iPad,eGameSetting_BedrockFog,m_checkboxBedrockFog.IsChecked()?1:0);
 			app.SetGameSettings(m_iPad,eGameSetting_CustomSkinAnim,m_checkboxCustomSkinAnim.IsChecked()?1:0);
 
+			{
+				bool dynEnabled = m_checkboxDynLight.IsChecked();
+				app.SetGameSettings(m_iPad, eGameSetting_DynamicLighting, dynEnabled ? 1 : 0);
+				Minecraft *mc = Minecraft::GetInstance();
+				if (mc && mc->level)
+				{
+					mc->level->m_dynLightsEnabled = dynEnabled;
+					mc->level->m_dynLightFancy = (app.GetGameSettings(m_iPad, eGameSetting_DynLightMode) != 0);
+				}
+			}
+
 			navigateBack();
 			handled = true;
 		}
@@ -235,6 +255,18 @@ void UIScene_SettingsGraphicsMenu::handleSliderMove(F64 sliderId, F64 currentVal
 		swprintf( TempString, 256, L"%ls: %d%%", app.GetString( IDS_SLIDER_INTERFACEOPACITY ),value);	
 		m_sliderInterfaceOpacity.setLabel(TempString);
 
+		break;
+
+	case eControl_DynLightMode:
+		{
+			m_sliderDynLightMode.handleSliderMove(value);
+			bool fancy = (value != 0);
+			m_sliderDynLightMode.setLabel(fancy ? L"Dynamic Light Mode: Fancy" : L"Dynamic Light Mode: Fast");
+			app.SetGameSettings(m_iPad, eGameSetting_DynLightMode, fancy ? 1 : 0);
+			Minecraft *mc = Minecraft::GetInstance();
+			if (mc && mc->level)
+				mc->level->m_dynLightFancy = fancy;
+		}
 		break;
 	}
 }

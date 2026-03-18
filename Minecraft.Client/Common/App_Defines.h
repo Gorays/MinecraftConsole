@@ -105,6 +105,9 @@ enum EGameHostOptionWorldSize
 #define GAMESETTING_PS3EULAREAD							0x00010000
 #define GAMESETTING_PSVITANETWORKMODEADHOC				0x00020000
 
+// Dynamic Lighting (bits 24-25)
+#define GAMESETTING_DYNAMICLIGHTING						0x01000000
+#define GAMESETTING_DYNLIGHTMODE						0x02000000
 
 // defines for languages
 

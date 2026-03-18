@@ -160,6 +160,10 @@ int Region::getLightColor(int x, int y, int z, int emitt, int tileId/*=-1*/)
 {
 	int s = getBrightnessPropagate(LightLayer::Sky, x, y, z, tileId);
 	int b = getBrightnessPropagate(LightLayer::Block, x, y, z, tileId);
+	if (level) {
+		int dyn = level->getDynamicLight(x, y, z);
+		if (dyn > b) b = dyn;
+	}
 	if (b < emitt) b = emitt;
 	return s << 20 | b << 4;
 }
