@@ -50,6 +50,18 @@ AABB *TrapDoorTile::getTileAABB(Level *level, int x, int y, int z)
 
 AABB *TrapDoorTile::getAABB(Level *level, int x, int y, int z)
 {
+	int data = level->getData(x, y, z);
+	bool isOpen = (data & 0x4) != 0;
+
+	if (isOpen)
+	{
+		int belowTile = level->getTile(x, y - 1, z);
+		if (belowTile == Tile::ladder_Id)
+		{
+			return nullptr; // No collision when open above ladder
+		}
+	}
+	// Default behaviour
 	updateShape(level, x, y, z);
 	return Tile::getAABB(level, x, y, z);
 }

@@ -986,9 +986,30 @@ bool LivingEntity::onLadder()
 	int yt = Mth::floor(bb->y0);
 	int zt = Mth::floor(z);
 
-	// 4J-PB - TU9 - add climbable vines
 	int iTile = level->getTile(xt, yt, zt);
-	return  (iTile== Tile::ladder_Id) || (iTile== Tile::vine_Id);
+	switch (iTile)
+	{
+	case Tile::ladder_Id:
+	case Tile::vine_Id: // 4J-PB - TU9 - add climbable vines
+		return true;
+	case Tile::trapdoor_Id: // hexagonny - add climbable (opened) trapdoors
+	{
+		int data = level->getData(xt, yt, zt);
+		bool isOpen = (data & 0x4) != 0;
+		if (isOpen)
+		{
+			int belowTile = level->getTile(xt, yt - 1, zt);
+			if (belowTile == Tile::ladder_Id)
+			{
+				return true;
+			}
+		}
+		break;
+	}
+	default:
+		break;
+	}
+	return false;
 }
 
 bool LivingEntity::isShootable()
