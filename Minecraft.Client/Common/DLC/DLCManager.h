@@ -20,7 +20,6 @@ public:
 		e_DLCType_Audio,
 		e_DLCType_ColourTable,
 		e_DLCType_GameRulesHeader,
-		e_DLCType_SkinData,
 
 		e_DLCType_Max,
 		e_DLCType_All,

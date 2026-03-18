@@ -453,15 +453,10 @@ bool DLCManager::processDLCDataFile(DWORD &dwFilesProcessed, PBYTE pbData, DWORD
 
 		DLCFile *dlcFile = nullptr;
 		DLCPack *dlcTexturePack = nullptr;
-		DLCPack *dlcSkinPack = nullptr;
 
 		if(type == e_DLCType_TexturePack)
 		{
 			dlcTexturePack = new DLCPack(pack->getName(), pack->getLicenseMask());
-		}
-		else if(type == e_DLCType_SkinData)
-		{
-			dlcSkinPack = new DLCPack(pack->getName(), pack->getLicenseMask());
 		}
 		else if(type != e_DLCType_PackConfig)
 		{
@@ -521,42 +516,6 @@ bool DLCManager::processDLCDataFile(DWORD &dwFilesProcessed, PBYTE pbData, DWORD
 				}
 			}
 			++dwFilesProcessed;
-		}
-		else if(dlcSkinPack != nullptr)
-		{
-		    DWORD skinFilesProcessed = 0;
-		    bool validPack = processDLCDataFile(skinFilesProcessed, pbTemp, pFile->uiFileSize, dlcSkinPack);
-		    if(!validPack || skinFilesProcessed == 0)
-		    {
-		        delete dlcSkinPack;
-		        dlcSkinPack = nullptr;
-		    }
-		    else
-		    {
-				for(DWORD i = 0; i < dlcSkinPack->getSkinCount(); ++i)
-        		{
-        		    DLCSkinFile* skinFile = dlcSkinPack->getSkinFile(i);
-        		    if(skinFile)
-        		    {
-        		        DLCFile* newFile = pack->addFile(DLCManager::e_DLCType_Skin, skinFile->getPath());
-
-        		        for(int param = 0; param < DLCManager::e_DLCParamType_Max; ++param)
-        		        {
-        		            auto value = skinFile->getParameterAsString(static_cast<DLCManager::EDLCParameterType>(param));
-        		            if(!value.empty())
-							{
-        		                newFile->addParameter(static_cast<DLCManager::EDLCParameterType>(param), value);
-							}
-        		        }
-
-        		        app.vSkinNames.push_back(skinFile->getPath());
-        		    }
-        		}
-
-		        pack->addChildPack(dlcSkinPack);
-		    }
-		
-		    ++dwFilesProcessed;
 		}
 		else if(dlcFile != nullptr)
 		{
