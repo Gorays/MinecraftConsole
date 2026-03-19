@@ -69,7 +69,7 @@ public:
 	static const int MAX_DISPENSABLE_PROJECTILES = 3000;
 
 	static const int MAX_LEVEL_SIZE = 30000000;
-	static const int maxMovementHeight = 512;	// 4J added
+	static const int maxMovementHeight = 256;	// 4J added
 
 	static const int minBuildHeight = 0;		// 4J - brought forward from 1.2.3
 	static const int maxBuildHeight = 512;		// 4J - brought forward from 1.2.3
