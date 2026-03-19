@@ -76,7 +76,7 @@ UIScene_SettingsGraphicsMenu::UIScene_SettingsGraphicsMenu(int iPad, void *initD
 	else if (currentGraphics == 1) graphicsText = L"Graphics: Fast";
 	else graphicsText = L"Graphics: Fancy";
 
-	swprintf((WCHAR*)TempString, 256, L"%ls", graphicsText);
+	swprintf(TempString, 256, L"%ls", graphicsText);
 
 	m_sliderGraphicsMode.init(TempString, eControl_GraphicsMode, 0, 2, currentGraphics);
 
