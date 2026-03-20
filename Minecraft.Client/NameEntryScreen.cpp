@@ -53,7 +53,7 @@ void NameEntryScreen::buttonClicked(Button button)
 void NameEntryScreen::keyPressed(wchar_t ch, int eventKey)
 {
     if (eventKey == Keyboard::KEY_BACK && name.length() > 0) name = name.substr(0, name.length() - 1);
-    if (allowedChars.find(ch) != wstring::npos && name.length()<64)
+    if (allowedChars.find(ch) != wstring::npos && name.length()<100)
     {
         name += ch;
     }
