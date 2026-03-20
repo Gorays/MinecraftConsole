@@ -1390,14 +1390,14 @@ static int RunHeadlessServer()
 	Settings serverSettings(new File(L"server.properties"));
 	const wstring configuredBindIp = serverSettings.getString(L"server-ip", L"");
 
-	const char* bindIp = "*";
+	std::string bindIp = "*";
 	if (g_Win64DedicatedServerBindIP[0] != 0)
 	{
 		bindIp = g_Win64DedicatedServerBindIP;
 	}
 	else if (!configuredBindIp.empty())
 	{
-		bindIp = wstringtochararray(configuredBindIp);
+		bindIp = wstringtostring(configuredBindIp);
 	}
 
 	const int port = g_Win64DedicatedServerPort > 0 ? g_Win64DedicatedServerPort : serverSettings.getInt(L"server-port", WIN64_NET_DEFAULT_PORT);
