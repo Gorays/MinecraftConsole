@@ -44,6 +44,7 @@ typedef struct _NetworkGameInitData
 	LevelGenerationOptions *levelGen;
 	DWORD texturePackId;
 	bool findSeed;
+	bool dedicatedNoLocalHostPlayer;
 	unsigned int xzSize;
 	unsigned char hellScale;
 	ESavePlatform savePlatform;
@@ -52,11 +53,12 @@ typedef struct _NetworkGameInitData
 	_NetworkGameInitData()
 	{
 		seed = 0;
-		saveData = NULL;
+		saveData = nullptr;
 		settings = 0;
-		levelGen = NULL;
+		levelGen = nullptr;
 		texturePackId = 0;
 		findSeed = false;
+		dedicatedNoLocalHostPlayer = false;
 		xzSize = LEVEL_LEGACY_WIDTH;
 		hellScale = HELL_LEVEL_LEGACY_SCALE;
 		savePlatform = SAVE_FILE_PLATFORM_LOCAL;
@@ -119,6 +121,7 @@ public:
 	int maxBuildHeight;
 	int playerIdleTimeout;
 	bool forceGameType;
+	int m_spawnProtectionRadius;
 
 private:
 	// 4J Added
@@ -236,8 +239,7 @@ private:
 public:
 	void					addPostProcessRequest(ChunkSource *chunkSource, int x, int z);
 
-public:
-	static PlayerList *getPlayerList() { if( server != NULL ) return server->players; else return NULL; }
+    static PlayerList *getPlayerList() { if( server != nullptr) return server->players; else return nullptr; }
 	static void SetTimeOfDay(int64_t time) { setTimeOfDayAtEndOfTick = true; setTimeOfDay = time; }
 	static void SetTime(int64_t time) { setTimeAtEndOfTick = true; setTime = time; }
 
