@@ -103,5 +103,8 @@ add_custom_command(TARGET Minecraft.Server POST_BUILD
   COMMAND ${CMAKE_COMMAND} -E copy_if_different
     "${FOURKIT_RUNTIME_JSON}"
     "$<TARGET_FILE_DIR:Minecraft.Server>"
+#  COMMAND ${CMAKE_COMMAND} -E copy_if_different
+#    "${CMAKE_SOURCE_DIR}/include/hostfxr.dll"
+#    "$<TARGET_FILE_DIR:Minecraft.Server>"
   COMMENT "Copying Minecraft.Server.FourKit to Minecraft.Server"
 )

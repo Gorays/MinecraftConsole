@@ -558,7 +558,7 @@ public static class FourKitHost
         try
         {
             NativeBridge.SetWorldCallbacks(getTileId, setTile, setTileData, breakBlock, getHighestBlockY, getWorldInfo, setWorldTime, setWeather, createExplosion, strikeLightning, setSpawnLocation, dropItem);
-            ServerLog.Info("fourkit", "World native callbacks registered.");
+            //ServerLog.Info("fourkit", "World native callbacks registered.");
         }
         catch (Exception ex)
         {
@@ -572,7 +572,7 @@ public static class FourKitHost
         try
         {
             NativeBridge.SetPlayerCallbacks(kickPlayer, banPlayer, banPlayerIp, getPlayerAddress);
-            ServerLog.Info("fourkit", "Player native callbacks registered.");
+            //ServerLog.Info("fourkit", "Player native callbacks registered.");
         }
         catch (Exception ex)
         {
@@ -586,7 +586,7 @@ public static class FourKitHost
         try
         {
             NativeBridge.SetInventoryCallbacks(getPlayerInventory, setPlayerInventorySlot, getContainerContents, setContainerSlot, getContainerViewerEntityIds, closeContainer, openVirtualContainer);
-            ServerLog.Info("fourkit", "Inventory native callbacks registered.");
+            //ServerLog.Info("fourkit", "Inventory native callbacks registered.");
         }
         catch (Exception ex)
         {
