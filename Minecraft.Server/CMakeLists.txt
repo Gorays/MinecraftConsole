@@ -13,6 +13,8 @@ set(MINECRAFT_SERVER_SOURCES
 
 add_executable(Minecraft.Server ${MINECRAFT_SERVER_SOURCES})
 
+add_dependencies(Minecraft.Server Minecraft.Server.FourKit)
+
 target_include_directories(Minecraft.Server PRIVATE
   "${CMAKE_BINARY_DIR}/generated/" # This is for the generated BuildVer.h
   "${CMAKE_SOURCE_DIR}/Minecraft.Client/"
@@ -83,3 +85,23 @@ add_copyredist_target(Minecraft.Server)
 if(PLATFORM_NAME STREQUAL "Windows64")
   add_gamehdd_target(Minecraft.Server)
 endif()
+
+# cop over fourkit files
+set(FOURKIT_OUTPUT_DIR "${CMAKE_BINARY_DIR}/Minecraft.Server.FourKit/bin/$<CONFIG>")
+
+set(FOURKIT_DLL "${FOURKIT_OUTPUT_DIR}/Minecraft.Server.FourKit.dll")
+set(FOURKIT_DEP_JSON "${FOURKIT_OUTPUT_DIR}/Minecraft.Server.FourKit.deps.json")
+set(FOURKIT_RUNTIME_JSON "${FOURKIT_OUTPUT_DIR}/Minecraft.Server.FourKit.runtimeconfig.json")
+
+add_custom_command(TARGET Minecraft.Server POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    "${FOURKIT_DLL}"
+    "$<TARGET_FILE_DIR:Minecraft.Server>"
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    "${FOURKIT_DEP_JSON}"
+    "$<TARGET_FILE_DIR:Minecraft.Server>"
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    "${FOURKIT_RUNTIME_JSON}"
+    "$<TARGET_FILE_DIR:Minecraft.Server>"
+  COMMENT "Copying Minecraft.Server.FourKit to Minecraft.Server"
+)

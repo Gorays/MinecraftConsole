@@ -12,6 +12,7 @@
 #include "..\ServerProperties.h"
 #include "..\ServerShutdown.h"
 #include "..\WorldManager.h"
+#include "..\FourKitBridge.h"
 #include "..\Console\ServerCli.h"
 #include "Tesselator.h"
 #include "Windows64/4JLibs/inc/4J_Render.h"
@@ -617,6 +618,8 @@ int main(int argc, char **argv)
 
 	LogStartupStep("server startup complete");
 	LogInfof("startup", "Dedicated server listening on %s:%d", g_Win64MultiplayerIP, g_Win64MultiplayerPort);
+
+	FourKitBridge::Initialize();
 	if (worldBootstrap.status == eWorldBootstrap_CreatedNew && !IsShutdownRequested() && !app.m_bShutdown)
 	{
 		// Windows64 suppresses saveToDisc right after new world creation
@@ -705,6 +708,7 @@ int main(int argc, char **argv)
 	}
 
 	LogInfof("shutdown", "Cleaning up and exiting.");
+	FourKitBridge::Shutdown();
 	WinsockNetLayer::Shutdown();
 	LogDebugf("shutdown", "Network layer shutdown complete.");
 	g_NetworkManager.Terminate();

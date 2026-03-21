@@ -30,11 +30,13 @@ private:
 
     bool didTick;
 	int lastKeepAliveId;
+    bool hasDoneFirstTickFourKit;
 	int64_t lastKeepAliveTime;
 	static Random random;
 	int64_t lastKeepAliveTick;
 	int chatSpamTickCount;
 	int dropSpamTickCount;
+	int lastLeftClickTick = 0;
 
 	bool m_bHasClientTickedOnce;
 	unsigned char m_logSmallId;

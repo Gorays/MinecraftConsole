@@ -378,6 +378,7 @@ set(_MINECRAFT_SERVER_COMMON_ROOT
   "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.Client/PlayerChunkMap.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.Client/PlayerCloudParticle.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.Client/PlayerConnection.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.Client/PlayerConnection.h"
   "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.Client/PlayerList.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.Client/PlayerRenderer.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.Client/Polygon.cpp"
@@ -494,6 +495,15 @@ set(_MINECRAFT_SERVER_COMMON_ROOT
   "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.Client/iob_shim.asm"
   "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.Client/stdafx.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.Client/stubs.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.World/AbstractContainerMenu.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.World/CompoundContainer.h"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.World/ItemEntity.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.World/LivingEntity.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.World/LivingEntity.h"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.World/Player.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.World/Player.h"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.World/ThrownEnderPearl.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.World/Tile.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/../include/lce_filesystem/lce_filesystem.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/Console/ServerCliInput.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/Console/ServerCliInput.h"
@@ -510,6 +520,8 @@ set(_MINECRAFT_SERVER_COMMON_SERVER
   "${CMAKE_CURRENT_SOURCE_DIR}/Windows64/ServerMain.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/WorldManager.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/WorldManager.h"
+  "${CMAKE_CURRENT_SOURCE_DIR}/FourKitBridge.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/FourKitBridge.h"
 )
 source_group("Server" FILES ${_MINECRAFT_SERVER_COMMON_SERVER})
 
