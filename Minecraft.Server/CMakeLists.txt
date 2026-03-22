@@ -46,11 +46,13 @@ target_link_libraries(Minecraft.Server PRIVATE
     "${CMAKE_SOURCE_DIR}/Minecraft.Client/${PLATFORM_NAME}/4JLibs/libs/4J_Input_d.lib"
     "${CMAKE_SOURCE_DIR}/Minecraft.Client/${PLATFORM_NAME}/4JLibs/libs/4J_Storage_d.lib"
     "${CMAKE_SOURCE_DIR}/Minecraft.Client/${PLATFORM_NAME}/4JLibs/libs/4J_Render_PC_d.lib"
+        "${CMAKE_SOURCE_DIR}/Minecraft.Client/Common/libs/bit7z/lib/x64/Debug/bit7z.lib"
   >
   $<$<NOT:$<CONFIG:Debug>>: # Release 4J libraries
     "${CMAKE_SOURCE_DIR}/Minecraft.Client/${PLATFORM_NAME}/4JLibs/libs/4J_Input.lib"
     "${CMAKE_SOURCE_DIR}/Minecraft.Client/${PLATFORM_NAME}/4JLibs/libs/4J_Storage.lib"
     "${CMAKE_SOURCE_DIR}/Minecraft.Client/${PLATFORM_NAME}/4JLibs/libs/4J_Render_PC.lib"
+    "${CMAKE_SOURCE_DIR}/Minecraft.Client/Common/libs/bit7z/lib/x64/Release/bit7z.lib"
   >
 )
 
