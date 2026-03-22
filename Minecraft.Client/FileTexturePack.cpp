@@ -11,9 +11,6 @@ FileTexturePack::FileTexturePack(DWORD id, File *file, TexturePack *fallback) : 
 		return;
 	}
 
-	if (id)
-		this->id = id;
-
 	loadColourTable();
 	loadIcon();
 	loadName(file);
