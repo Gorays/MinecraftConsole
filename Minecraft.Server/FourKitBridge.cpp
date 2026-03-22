@@ -170,8 +170,10 @@ typedef int(__stdcall *fn_fire_player_portal)(int entityId,
                                               double toX, double toY, double toZ, int toDimId,
                                               int cause, double *outCoords);
 typedef int(__stdcall *fn_fire_inventory_click)(int entityId,
-                                                int slot, int button, int clickType, int nativeContainerType, int containerSize,
-                                                const char *titleUtf8, int titleByteLen);
+                                                 int slot, int button, int clickType, int nativeContainerType, int containerSize,
+                                                 const char *titleUtf8, int titleByteLen);
+typedef int(__stdcall *fn_fire_bed_enter)(int entityId, int dimId, int bedX, int bedY, int bedZ);
+typedef void(__stdcall *fn_fire_bed_leave)(int entityId, int dimId, int bedX, int bedY, int bedZ);
 
 struct OpenContainerInfo
 {
@@ -210,6 +212,8 @@ static fn_get_plugin_command_help s_managedGetPluginCommandHelp = nullptr;
 static fn_fire_player_teleport s_managedFirePlayerTeleport = nullptr;
 static fn_fire_player_portal s_managedFirePlayerPortal = nullptr;
 static fn_fire_inventory_click s_managedFireInventoryClick = nullptr;
+static fn_fire_bed_enter s_managedFireBedEnter = nullptr;
+static fn_fire_bed_leave s_managedFireBedLeave = nullptr;
 
 static bool s_initialized = false;
 
@@ -321,13 +325,13 @@ static void __cdecl NativeSetFallDistance(int entityId, float distance)
     }
 }
 
-// double[11] = { x, y, z, health, maxHealth, fallDistance, gameMode, walkSpeed, yaw, pitch, dimension }
+// double[13] = { x, y, z, health, maxHealth, fallDistance, gameMode, walkSpeed, yaw, pitch, dimension, isSleeping, sleepTimer }
 static void __cdecl NativeGetPlayerSnapshot(int entityId, double *outData)
 {
     auto player = FindPlayer(entityId);
     if (!player)
     {
-        memset(outData, 0, 11 * sizeof(double));
+        memset(outData, 0, 13 * sizeof(double));
         outData[3] = 20.0;
         outData[4] = 20.0;
         outData[7] = 0.1;
@@ -345,6 +349,8 @@ static void __cdecl NativeGetPlayerSnapshot(int entityId, double *outData)
     outData[8] = (double)player->yRot;
     outData[9] = (double)player->xRot;
     outData[10] = (double)player->dimension;
+    outData[11] = player->isSleeping() ? 1.0 : 0.0;
+    outData[12] = (double)player->getSleepTimer();
 }
 
 static void __cdecl NativeBroadcastMessage(const char *utf8, int len)
@@ -1303,6 +1309,8 @@ void Initialize()
     ok = ok && GetManagedEntryPoint(loadAssembly, assemblyPath.c_str(), typeName, L"FirePlayerTeleport", (void **)&s_managedFirePlayerTeleport);
     ok = ok && GetManagedEntryPoint(loadAssembly, assemblyPath.c_str(), typeName, L"FirePlayerPortal", (void **)&s_managedFirePlayerPortal);
     ok = ok && GetManagedEntryPoint(loadAssembly, assemblyPath.c_str(), typeName, L"FireInventoryClick", (void **)&s_managedFireInventoryClick);
+    ok = ok && GetManagedEntryPoint(loadAssembly, assemblyPath.c_str(), typeName, L"FireBedEnter", (void **)&s_managedFireBedEnter);
+    ok = ok && GetManagedEntryPoint(loadAssembly, assemblyPath.c_str(), typeName, L"FireBedLeave", (void **)&s_managedFireBedLeave);
 
     if (!ok)
     {
@@ -2109,5 +2117,19 @@ int FireInventoryClick(int entityId, int slot, int button, int clickType)
 
     return s_managedFireInventoryClick(entityId, slot, button, clickType, nativeContainerType, containerSize,
                                        titleUtf8.empty() ? nullptr : titleUtf8.data(), (int)titleUtf8.size());
+}
+
+bool FireBedEnter(int entityId, int dimId, int bedX, int bedY, int bedZ)
+{
+    if (!s_initialized || !s_managedFireBedEnter)
+        return false;
+    return s_managedFireBedEnter(entityId, dimId, bedX, bedY, bedZ) != 0;
+}
+
+void FireBedLeave(int entityId, int dimId, int bedX, int bedY, int bedZ)
+{
+    if (!s_initialized || !s_managedFireBedLeave)
+        return;
+    s_managedFireBedLeave(entityId, dimId, bedX, bedY, bedZ);
 }
 } // namespace FourKitBridge

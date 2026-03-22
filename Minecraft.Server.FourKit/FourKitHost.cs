@@ -948,12 +948,12 @@ public static class FourKitHost
         };
     }
 
-    // double[11] = { x, y, z, health, maxHealth, fallDistance, gameMode, walkSpeed, yaw, pitch, dimension }
+    // double[13] = { x, y, z, health, maxHealth, fallDistance, gameMode, walkSpeed, yaw, pitch, dimension, isSleeping, sleepTimer }
     private static void SyncPlayerFromNative(Player player)
     {
         if (NativeBridge.GetPlayerSnapshot == null)
             return;
-        double[] buf = new double[11];
+        double[] buf = new double[13];
         var gh = GCHandle.Alloc(buf, GCHandleType.Pinned);
         try
         {
@@ -972,6 +972,8 @@ public static class FourKitHost
         player.SetFallDistanceInternal((float)buf[5]);
         player.SetGameModeInternal((GameMode)(int)buf[6]);
         player.SetWalkSpeedInternal((float)buf[7]);
+        player.SetSleepingInternal(buf[11] != 0.0);
+        player.SetSleepTicksInternal((int)buf[12]);
     }
 
     private static void BroadcastNativeMessage(string message)
@@ -1177,6 +1179,51 @@ public static class FourKitHost
         {
             ServerLog.Error("fourkit", $"FireInventoryClick error: {ex}");
             return 0;
+        }
+    }
+
+    [UnmanagedCallersOnly]
+    public static int FireBedEnter(int entityId, int dimId, int bedX, int bedY, int bedZ)
+    {
+        try
+        {
+            var player = FourKit.GetPlayerByEntityId(entityId);
+            if (player == null) return 0;
+
+            SyncPlayerFromNative(player);
+
+            var world = FourKit.getWorld(dimId);
+            var bed = new Block.Block(world, bedX, bedY, bedZ);
+            var evt = new Event.Player.PlayerBedEnterEvent(player, bed);
+            FourKit.FireEvent(evt);
+
+            return evt.isCancelled() ? 1 : 0;
+        }
+        catch (Exception ex)
+        {
+            ServerLog.Error("fourkit", $"FireBedEnter error: {ex}");
+            return 0;
+        }
+    }
+
+    [UnmanagedCallersOnly]
+    public static void FireBedLeave(int entityId, int dimId, int bedX, int bedY, int bedZ)
+    {
+        try
+        {
+            var player = FourKit.GetPlayerByEntityId(entityId);
+            if (player == null) return;
+
+            SyncPlayerFromNative(player);
+
+            var world = FourKit.getWorld(dimId);
+            var bed = new Block.Block(world, bedX, bedY, bedZ);
+            var evt = new Event.Player.PlayerBedLeaveEvent(player, bed);
+            FourKit.FireEvent(evt);
+        }
+        catch (Exception ex)
+        {
+            ServerLog.Error("fourkit", $"FireBedLeave error: {ex}");
         }
     }
 

@@ -13,6 +13,8 @@ public abstract class HumanEntity : LivingEntity, InventoryHolder
     internal PlayerInventory _playerInventory = new();
     internal Inventory _enderChestInventory = new("Ender Chest", InventoryType.ENDER_CHEST, 27);
     private ItemStack? _cursorItem;
+    private bool _sleeping;
+    private int _sleepTicks;
 
     /// <summary>
     /// Gets this human's current <see cref="GameMode"/>.
@@ -154,4 +156,20 @@ public abstract class HumanEntity : LivingEntity, InventoryHolder
     internal void SetGameModeInternal(GameMode mode) => _gameMode = mode;
 
     internal void SetNameInternal(string name) => _name = name;
+
+    internal void SetSleepingInternal(bool sleeping) => _sleeping = sleeping;
+
+    internal void SetSleepTicksInternal(int ticks) => _sleepTicks = ticks;
+
+    /// <summary>
+    /// Returns whether this player is slumbering.
+    /// </summary>
+    /// <returns>slumber state</returns>
+    public bool isSleeping() => _sleeping;
+
+    /// <summary>
+    /// Get the sleep ticks of the player. This value may be capped.
+    /// </summary>
+    /// <returns>slumber ticks</returns>
+    public int getSleepTicks() => _sleepTicks;
 }

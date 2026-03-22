@@ -78,4 +78,6 @@ namespace FourKitBridge
                           int cause,
                           double *outToX, double *outToY, double *outToZ);
     int FireInventoryClick(int entityId, int slot, int button, int clickType);
+    bool FireBedEnter(int entityId, int dimId, int bedX, int bedY, int bedZ);
+    void FireBedLeave(int entityId, int dimId, int bedX, int bedY, int bedZ);
 }
