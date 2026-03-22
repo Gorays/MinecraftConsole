@@ -112,7 +112,7 @@ typedef int(__stdcall *fn_fire_player_move)(int entityId,
                                             double toX, double toY, double toZ,
                                             double *outCoords);
 typedef void(__stdcall *fn_set_native_callbacks)(void *damage, void *setHealth, void *teleport, void *setGameMode, void *broadcastMessage, void *setFallDistance, void *getPlayerSnapshot, void *sendMessage, void *setWalkSpeed, void *teleportEntity);
-typedef void(__stdcall *fn_set_world_callbacks)(void *getTileId, void *setTile, void *setTileData, void *breakBlock, void *getHighestBlockY, void *getWorldInfo, void *setWorldTime, void *setWeather, void *createExplosion, void *strikeLightning, void *setSpawnLocation, void *dropItem);
+typedef void(__stdcall *fn_set_world_callbacks)(void *getTileId, void *getTileData, void *setTile, void *setTileData, void *breakBlock, void *getHighestBlockY, void *getWorldInfo, void *setWorldTime, void *setWeather, void *createExplosion, void *strikeLightning, void *setSpawnLocation, void *dropItem);
 typedef void(__stdcall *fn_update_entity_id)(int oldEntityId, int newEntityId);
 typedef int(__stdcall *fn_fire_player_chat)(int entityId, const char *msgUtf8, int msgByteLen, char *outBuf, int outBufSize, int *outLen);
 typedef int(__stdcall *fn_fire_block_place)(int entityId, int dimId,
@@ -446,6 +446,16 @@ static void __cdecl NativeSetTile(int dimId, int x, int y, int z, int tileId, in
         return;
     }
     level->setTileAndData(x, y, z, tileId, data, Tile::UPDATE_ALL);
+}
+
+static int __cdecl NativeGetTileData(int dimId, int x, int y, int z)
+{
+    ServerLevel *level = GetLevel(dimId);
+    if (!level)
+    {
+        return 0;
+    }
+    return level->getData(x, y, z);
 }
 
 static void __cdecl NativeSetTileData(int dimId, int x, int y, int z, int data)
@@ -1318,6 +1328,7 @@ void Initialize()
 
     s_managedSetWorldCallbacks(
         (void *)&NativeGetTileId,
+        (void *)&NativeGetTileData,
         (void *)&NativeSetTile,
         (void *)&NativeSetTileData,
         (void *)&NativeBreakBlock,

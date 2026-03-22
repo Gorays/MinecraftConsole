@@ -94,6 +94,15 @@ public class Block
     }
 
     /// <summary>
+    /// Gets the metadata value for this block.
+    /// </summary>
+    /// <returns>Block specific metadata.</returns>
+    public byte getData()
+    {
+        return (byte)NativeBridge.GetTileData(_world.getDimensionId(), _x, _y, _z);
+    }
+
+    /// <summary>
     /// Sets the metadata value for this block.
     /// </summary>
     /// <param name="data">New block specific metadata.</param>

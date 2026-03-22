@@ -40,6 +40,9 @@ internal static class NativeBridge
     internal delegate int NativeGetTileIdDelegate(int dimId, int x, int y, int z);
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate int NativeGetTileDataDelegate(int dimId, int x, int y, int z);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     internal delegate void NativeSetTileDelegate(int dimId, int x, int y, int z, int tileId, int data);
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
@@ -118,6 +121,7 @@ internal static class NativeBridge
     internal static NativeTeleportEntityDelegate? TeleportEntity;
 
     internal static NativeGetTileIdDelegate? GetTileId;
+    internal static NativeGetTileDataDelegate? GetTileData;
     internal static NativeSetTileDelegate? SetTile;
     internal static NativeSetTileDataDelegate? SetTileData;
     internal static NativeBreakBlockDelegate? BreakBlock;
@@ -155,9 +159,10 @@ internal static class NativeBridge
         TeleportEntity = Marshal.GetDelegateForFunctionPointer<NativeTeleportEntityDelegate>(teleportEntity);
     }
 
-    internal static void SetWorldCallbacks(IntPtr getTileId, IntPtr setTile, IntPtr setTileData, IntPtr breakBlock, IntPtr getHighestBlockY, IntPtr getWorldInfo, IntPtr setWorldTime, IntPtr setWeather, IntPtr createExplosion, IntPtr strikeLightning, IntPtr setSpawnLocation, IntPtr dropItem)
+    internal static void SetWorldCallbacks(IntPtr getTileId, IntPtr getTileData, IntPtr setTile, IntPtr setTileData, IntPtr breakBlock, IntPtr getHighestBlockY, IntPtr getWorldInfo, IntPtr setWorldTime, IntPtr setWeather, IntPtr createExplosion, IntPtr strikeLightning, IntPtr setSpawnLocation, IntPtr dropItem)
     {
         GetTileId = Marshal.GetDelegateForFunctionPointer<NativeGetTileIdDelegate>(getTileId);
+        GetTileData = Marshal.GetDelegateForFunctionPointer<NativeGetTileDataDelegate>(getTileData);
         SetTile = Marshal.GetDelegateForFunctionPointer<NativeSetTileDelegate>(setTile);
         SetTileData = Marshal.GetDelegateForFunctionPointer<NativeSetTileDataDelegate>(setTileData);
         BreakBlock = Marshal.GetDelegateForFunctionPointer<NativeBreakBlockDelegate>(breakBlock);

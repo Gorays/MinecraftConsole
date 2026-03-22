@@ -19,6 +19,7 @@ namespace FourKitBridge
     void UpdatePlayerEntityId(int oldEntityId, int newEntityId);
 
     int GetTileId(int dimId, int x, int y, int z);
+    int GetTileData(int dimId, int x, int y, int z);
     void SetTile(int dimId, int x, int y, int z, int tileId, int data);
     void SetTileData(int dimId, int x, int y, int z, int data);
     int BreakBlock(int dimId, int x, int y, int z);
