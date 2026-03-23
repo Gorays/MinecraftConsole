@@ -88,7 +88,7 @@ LocalPlayer::LocalPlayer(Minecraft *minecraft, Level *level, User *user, int dim
 		this->name = user->name;
 		//wprintf(L"Created LocalPlayer with name %ls\n", name.c_str() );
 		// check to see if this player's xuid is in the list of special players
-		MOJANG_DATA *pMojangData=app.GetMojangDataForXuid(getOnlineXuid());
+		MOJANG_DATA *pMojangData=app.GetMojangDataForXuid(getXuid());
 		if(pMojangData)
 		{
 			customTextureUrl=pMojangData->wchSkin;

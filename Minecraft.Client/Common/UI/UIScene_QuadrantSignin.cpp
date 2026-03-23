@@ -2,6 +2,9 @@
 #include "UI.h"
 #include "UIScene_QuadrantSignin.h"
 #include "..\..\Minecraft.h"
+#ifdef _WINDOWS64
+#include "..\..\..\MCAuth\include\MCAuthManager.h"
+#endif
 #if defined(__ORBIS__)
 #include "Common\Network\Sony\SonyHttp.h"
 #endif
@@ -121,6 +124,23 @@ void UIScene_QuadrantSignin::handleInput(int iPad, int key, bool repeat, bool pr
 				{
 					app.DebugPrintf("Signed in pad pressed\n");
 					ProfileManager.CancelProfileAvatarRequest();
+
+#ifdef _WINDOWS64
+					// Block if no MCAuth account is configured (empty username/uuid).
+					// Redirect to the auth picker instead of proceeding with the join.
+					{
+						auto session = MCAuthManager::Get().GetSlotSession(0);
+						if (session.username.empty() || session.uuid.empty())
+						{
+							app.DebugPrintf("[Auth] No account configured, redirecting to auth picker\n");
+							m_bIgnoreInput = false;
+							navigateBack();
+							ui.NavigateToHomeMenu();
+							ui.NavigateToScene(m_iPad, eUIScene_MSAuth);
+							break;
+						}
+					}
+#endif
 
 #ifdef _XBOX_ONE
 					// On Durango, if we don't navigate forward here, then when we are on the main menu, it (re)gains focus & that causes our users to get cleared

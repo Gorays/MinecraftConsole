@@ -2,6 +2,9 @@
 #include "UI.h"
 #include "UIScene_LoadMenu.h"
 #include "..\..\Minecraft.h"
+#ifdef _WINDOWS64
+#include "..\..\..\MCAuth\include\MCAuthManager.h"
+#endif
 #include "..\..\User.h"
 #include "..\..\TexturePackRepository.h"
 #include "..\..\Options.h"
@@ -1080,6 +1083,26 @@ void UIScene_LoadMenu::handleTimerComplete(int id)
 
 void UIScene_LoadMenu::LaunchGame(void)
 {
+#ifdef _WINDOWS64
+	// Block world launch if no account is configured or session has no username.
+	// Open the auth picker so the player can sign in or create an offline account.
+	{
+		auto session = MCAuthManager::Get().GetSlotSession(0);
+		if (session.username.empty() || session.uuid.empty())
+		{
+			app.DebugPrintf("[Auth] No valid account (username='%s', uuid='%s'), returning to main menu\n",
+				session.username.c_str(), session.uuid.c_str());
+			m_bIgnoreInput = false;
+			// Go all the way back to the main menu then open the auth picker.
+			// MSAuth uses NativeUI (D3D overlay) which can't render on top of
+			// SWF scenes, so we must clear them first.
+			ui.NavigateToHomeMenu();
+			ui.NavigateToScene(m_iPad, eUIScene_MSAuth);
+			return;
+		}
+	}
+#endif
+
 	// stop the timer running that causes a check for new texture packs in TMS but not installed, since this will run all through the load game, and will crash if it tries to create an hbrush
 #ifdef _XBOX
 	killTimer(CHECKFORAVAILABLETEXTUREPACKS_TIMER_ID);
@@ -1632,8 +1655,31 @@ void UIScene_LoadMenu::StartGameFromSave(UIScene_LoadMenu* pClass, DWORD dwLocal
 
 #ifdef _WINDOWS64
 	{
-		extern wchar_t g_Win64UsernameW[17];
-		Minecraft::GetInstance()->user->name = g_Win64UsernameW;
+		auto& mgr = MCAuthManager::Get();
+
+		// Safety net: if TryRestoreActiveJavaAccount was never called (e.g. MainMenu
+		// constructor skipped), ensure we at least attempt account restoration now.
+		mgr.TryRestoreActiveJavaAccount();
+
+		// Check if auth is still refreshing — if so, wait briefly (non-blocking on main thread
+		// is impractical here since StartGameFromSave runs synchronously before the progress
+		// screen; cap the wait to avoid long UI freezes).
+		MCAuthManager::State st = mgr.GetSlotState(0);
+		if (st == MCAuthManager::State::Authenticating || st == MCAuthManager::State::WaitingForCode)
+		{
+			app.DebugPrintf("[Auth] Waiting for token refresh to complete before world entry...\n");
+			mgr.WaitForSlotReady(0, 3000);
+			app.DebugPrintf("[Auth] Auth settled: state=%d, IsLoggedIn=%d\n",
+				(int)mgr.GetSlotState(0), (int)mgr.IsSlotLoggedIn(0));
+		}
+
+		// Now the session is guaranteed to be populated (or failed — offline fallback)
+		if (mgr.IsSlotLoggedIn(0))
+		{
+			auto session = mgr.GetSlotSession(0);
+			if (!session.username.empty())
+				Minecraft::GetInstance()->user->name = std::wstring(session.username.begin(), session.username.end());
+		}
 	}
 #endif
 #ifndef _XBOX

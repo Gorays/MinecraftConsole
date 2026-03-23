@@ -1,6 +1,7 @@
 ﻿#include "stdafx.h"
 #include "..\Common\Consoles_App.h"
 #include "..\User.h"
+#include "..\..\MCAuth\include\MCAuthManager.h"
 #include "..\..\Minecraft.Client\Minecraft.h"
 #include "..\..\Minecraft.Client\MinecraftServer.h"
 #include "..\..\Minecraft.Client\PlayerList.h"
@@ -75,8 +76,22 @@ void CConsoleMinecraftApp::TemporaryCreateGameStart()
 	Minecraft *pMinecraft=Minecraft::GetInstance();
 	app.ReleaseSaveThumbnail();
 	ProfileManager.SetLockedProfile(0);
-	extern wchar_t g_Win64UsernameW[17];
-	pMinecraft->user->name = g_Win64UsernameW;
+	// Wait for auth to settle, then set user->name from session.
+	{
+		auto& mgr = MCAuthManager::Get();
+		MCAuthManager::State st = mgr.GetSlotState(0);
+		if (st == MCAuthManager::State::Authenticating || st == MCAuthManager::State::WaitingForCode)
+		{
+			app.DebugPrintf("[Auth] Waiting for token refresh before world entry...\n");
+			mgr.WaitForSlotReady(0, 15000);
+		}
+		if (mgr.IsSlotLoggedIn(0))
+		{
+			auto session = mgr.GetSlotSession(0);
+			if (!session.username.empty())
+				pMinecraft->user->name = std::wstring(session.username.begin(), session.username.end());
+		}
+	}
 	app.ApplyGameSettingsChanged(0);
 
 	////////////////////////////////////////////////////////////////////////////////////////////// From CScene_MultiGameJoinLoad::OnInit
@@ -132,6 +147,8 @@ void CConsoleMinecraftApp::TemporaryCreateGameStart()
 
 	C4JThread* thread = new C4JThread(loadingParams->func, loadingParams->lpParam, "RunNetworkGame");
 	thread->Run();
+
+	delete loadingParams;
 }
 
 int CConsoleMinecraftApp::GetLocalTMSFileIndex(WCHAR *wchTMSFile,bool bFilenameIncludesExtension,eFileExtensionType eEXT)

@@ -14,13 +14,6 @@ namespace ServerRuntime
 	{
 		namespace
 		{
-			/**
-			 * **Access State**
-			 *
-			 * These features are used extensively from various parts of the code, so safe read/write handling is implemented
-			 * Stores the published BAN manager snapshot plus a writer gate for clone-and-publish updates
-			 * 公開中のBanManagerスナップショットと更新直列化用ロックを保持する
-			 */
 			struct AccessState
 			{
 				std::mutex stateLock;
@@ -32,20 +25,12 @@ namespace ServerRuntime
 
 			AccessState g_accessState;
 
-			/**
-			 * Copies the currently published manager pointer so readers can work without holding the publish mutex
-			 * 公開中のBanManager共有ポインタを複製取得する
-			 */
 			static std::shared_ptr<BanManager> GetBanManagerSnapshot()
 			{
 				std::lock_guard<std::mutex> stateLock(g_accessState.stateLock);
 				return g_accessState.banManager;
 			}
 
-			/**
-			 * Replaces the shared manager pointer with a fully prepared snapshot in one short critical section
-			 * 準備完了したBanManagerスナップショットを短いロックで公開する
-			 */
 			static void PublishBanManagerSnapshot(const std::shared_ptr<BanManager> &banManager)
 			{
 				std::lock_guard<std::mutex> stateLock(g_accessState.stateLock);
@@ -71,10 +56,7 @@ namespace ServerRuntime
 			{
 				return "";
 			}
-
-			char buffer[32] = {};
-			sprintf_s(buffer, sizeof(buffer), "0x%016llx", (unsigned long long)xuid);
-			return buffer;
+			return xuid.toDashed();
 		}
 
 		bool TryParseXuid(const std::string &text, PlayerUID *outXuid)
@@ -84,13 +66,13 @@ namespace ServerRuntime
 				return false;
 			}
 
-			unsigned long long parsed = 0;
-			if (!StringUtils::TryParseUnsignedLongLong(text, &parsed) || parsed == 0ULL)
+			PlayerUID parsed = PlayerUID::fromDashed(text);
+			if (!parsed.isValid())
 			{
 				return false;
 			}
 
-			*outXuid = (PlayerUID)parsed;
+			*outXuid = parsed;
 			return true;
 		}
 

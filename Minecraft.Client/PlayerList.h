@@ -52,7 +52,8 @@ private:
 	int sendAllPlayerInfoIn;
 
 	// 4J Added to maintain which players in which dimensions can receive all packet types
-	vector<shared_ptr<ServerPlayer> > receiveAllPlayers[3];
+	static const int DIMENSION_COUNT = 3; // overworld / nether / end — keep in sync with LevelData
+	vector<shared_ptr<ServerPlayer> > receiveAllPlayers[DIMENSION_COUNT];
 private:
 	shared_ptr<ServerPlayer> findAlivePlayerOnSystem(shared_ptr<ServerPlayer> currentPlayer);
 
@@ -81,7 +82,7 @@ public:
     void add(shared_ptr<ServerPlayer> player);
     void move(shared_ptr<ServerPlayer> player);
     void remove(shared_ptr<ServerPlayer> player);
-    shared_ptr<ServerPlayer> getPlayerForLogin(PendingConnection *pendingConnection, const wstring& userName, PlayerUID xuid, PlayerUID OnlineXuid);
+    shared_ptr<ServerPlayer> getPlayerForLogin(PendingConnection *pendingConnection, const wstring& userName, PlayerUID xuid);
     shared_ptr<ServerPlayer> respawn(shared_ptr<ServerPlayer> serverPlayer, int targetDimension, bool keepAllPlayerData);
     void toggleDimension(shared_ptr<ServerPlayer> player, int targetDimension);
 	void repositionAcrossDimension(shared_ptr<Entity> entity, int lastDimension, ServerLevel *oldLevel, ServerLevel *newLevel);

@@ -91,6 +91,32 @@ public:
 	void setEnforceUnicodeSheet(bool enforceUnicodeSheet);
 	void setBidirectional(bool bidirectional);
 
+	// Bind the font atlas texture so external code (e.g. NativeUI) can sample
+	// the white texel at UV (0,0) for solid-colour rectangles.
+	void bindFontTexture() { textures->bindTexture(m_textureLocation); }
+
+	// Expose font metrics for NativeUI D3D11 text renderer.
+	int getCols() const { return m_cols; }
+	int getRows() const { return m_rows; }
+	int getCharWidth() const { return m_charWidth; }
+	int getCharHeight() const { return m_charHeight; }
+	int getCharPixelWidth(wchar_t c) const { return charWidths[MapCharacterConst(c)]; }
+	wchar_t mapChar(wchar_t c) const { return static_cast<wchar_t>(MapCharacterConst(c)); }
+	ResourceLocation* getTextureLocation() const { return m_textureLocation; }
+	Textures* getTextures() const { return textures; }
+
+private:
+	int MapCharacterConst(wchar_t c) const
+	{
+		if (!m_charMap.empty() && c != L' ')
+		{
+			auto it = m_charMap.find(c);
+			return (it != m_charMap.end()) ? it->second : 0;
+		}
+		return c;
+	}
+public:
+
 	// 4J-PB - check for invalid player name - Japanese local name
 	bool AllCharactersValid(const wstring &str);
 };

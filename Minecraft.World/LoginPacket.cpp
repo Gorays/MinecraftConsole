@@ -10,7 +10,6 @@
 
 LoginPacket::LoginPacket()
 {
-	this->userName = L"";
 	this->clientVersion = 0;
 	this->seed = 0;
 	this->dimension = 0;
@@ -20,8 +19,7 @@ LoginPacket::LoginPacket()
 
 	this->difficulty = 1;
 
-	this->m_offlineXuid = INVALID_XUID;
-	this->m_onlineXuid = INVALID_XUID;
+	this->m_xuid = INVALID_XUID;
 	m_friendsOnlyUGC = false;
 	m_ugcPlayersVersion = 0;
 	m_multiplayerInstanceId = 0;
@@ -37,7 +35,7 @@ LoginPacket::LoginPacket()
 }
 
 // Client -> Server
-LoginPacket::LoginPacket(const wstring& userName, int clientVersion, PlayerUID offlineXuid, PlayerUID onlineXuid,  bool friendsOnlyUGC, DWORD ugcPlayersVersion, DWORD skinId, DWORD capeId, bool isGuest)
+LoginPacket::LoginPacket(const wstring& userName, int clientVersion, PlayerUID uuid, bool friendsOnlyUGC, DWORD ugcPlayersVersion, DWORD skinId, DWORD capeId, bool isGuest)
 {
 	this->userName = userName;
 	this->clientVersion = clientVersion;
@@ -49,8 +47,7 @@ LoginPacket::LoginPacket(const wstring& userName, int clientVersion, PlayerUID o
 
 	this->difficulty = 1;
 
-	this->m_offlineXuid = offlineXuid;
-	this->m_onlineXuid = onlineXuid;
+	this->m_xuid = uuid;
 	m_friendsOnlyUGC = friendsOnlyUGC;
 	m_ugcPlayersVersion = ugcPlayersVersion;
 	m_multiplayerInstanceId = 0;
@@ -78,8 +75,7 @@ LoginPacket::LoginPacket(const wstring& userName, int clientVersion, LevelType *
 
 	this->difficulty = difficulty;
 
-	this->m_offlineXuid = INVALID_XUID;
-	this->m_onlineXuid = INVALID_XUID;
+	this->m_xuid = INVALID_XUID;
 	m_friendsOnlyUGC = false;
 	m_ugcPlayersVersion = 0;
 	m_multiplayerInstanceId = multiplayerInstanceId;
@@ -109,17 +105,17 @@ void LoginPacket::read(DataInputStream *dis) //throws IOException
 	dimension = dis->readByte();
 	mapHeight = dis->readByte();
 	maxPlayers = dis->readByte();
-	m_offlineXuid = dis->readPlayerUID();
-	m_onlineXuid = dis->readPlayerUID();
+	m_xuid = dis->readPlayerUID();
+
 	m_friendsOnlyUGC = dis->readBoolean();
 	m_ugcPlayersVersion = dis->readInt();
 	difficulty = dis->readByte();
 	m_multiplayerInstanceId = dis->readInt();
 	m_playerIndex = dis->readByte();
 	INT skinId = dis->readInt();
-	m_playerSkinId = *(DWORD *)&skinId;
+	m_playerSkinId = static_cast<DWORD>(skinId);
 	INT capeId = dis->readInt();
-	m_playerCapeId = *(DWORD *)&capeId;
+	m_playerCapeId = static_cast<DWORD>(capeId);
 	m_isGuest = dis->readBoolean();
 	m_newSeaLevel = dis->readBoolean();
 	m_uiGamePrivileges = dis->readInt();
@@ -127,6 +123,12 @@ void LoginPacket::read(DataInputStream *dis) //throws IOException
 	m_xzSize = dis->readShort();
 	m_hellScale = dis->read();
 #endif
+	// Protocol version 80+
+	if (clientVersion >= 80)
+	{
+		m_mojangUuid = readUtf(dis, 64);
+	}
+
 	app.DebugPrintf("LoginPacket::read - Difficulty = %d\n",difficulty);
 
 }
@@ -148,8 +150,7 @@ void LoginPacket::write(DataOutputStream *dos) //throws IOException
 	dos->writeByte(dimension);
 	dos->writeByte(mapHeight);
 	dos->writeByte(maxPlayers);
-	dos->writePlayerUID(m_offlineXuid);
-	dos->writePlayerUID(m_onlineXuid);
+	dos->writePlayerUID(m_xuid);
 	dos->writeBoolean(m_friendsOnlyUGC);
 	dos->writeInt(m_ugcPlayersVersion);
 	dos->writeByte(difficulty);
@@ -164,6 +165,11 @@ void LoginPacket::write(DataOutputStream *dos) //throws IOException
 	dos->writeShort(m_xzSize);
 	dos->write(m_hellScale);
 #endif
+	// Protocol version 80+
+	if (clientVersion >= 80)
+	{
+		writeUtf(m_mojangUuid, dos);
+	}
 }
 
 void LoginPacket::handle(PacketListener *listener)
@@ -179,5 +185,5 @@ int LoginPacket::getEstimatedSize()
 		length = static_cast<int>(m_pLevelType->getGeneratorName().length());
 	}
 
-	return static_cast<int>(sizeof(int) + userName.length() + 4 + 6 + sizeof(int64_t) + sizeof(char) + sizeof(int) + (2 * sizeof(PlayerUID)) + 1 + sizeof(char) + sizeof(BYTE) + sizeof(bool) + sizeof(bool) + length + sizeof(unsigned int));
+	return static_cast<int>(sizeof(int) + userName.length() + 4 + 6 + sizeof(int64_t) + sizeof(char) + sizeof(int) + sizeof(PlayerUID) + 1 + sizeof(char) + sizeof(BYTE) + sizeof(bool) + sizeof(bool) + length + sizeof(unsigned int) + 2 + m_mojangUuid.length() * 2);
 }

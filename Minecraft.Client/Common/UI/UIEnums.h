@@ -128,6 +128,7 @@ enum EUIScene
 	eUIScene_EULA,
 	eUIScene_InGameSaveManagementMenu,
 	eUIScene_LanguageSelector,
+	eUIScene_MSAuth,        // Microsoft Account sign-in (device code flow)
 #endif // ndef _XBOX
 
 #ifdef _DEBUG_MENUS_ENABLED

@@ -101,6 +101,7 @@ public:
     virtual void handleEntityActionAtPosition(shared_ptr<EntityActionAtPositionPacket> packet);
     virtual void handlePreLogin(shared_ptr<PreLoginPacket> packet);
     void close();
+    void disconnectWithReason(DisconnectPacket::eDisconnectReason reason);
     virtual void handleAddMob(shared_ptr<AddMobPacket> packet);
     virtual void handleSetTime(shared_ptr<SetTimePacket> packet);
     virtual void handleSetSpawn(shared_ptr<SetSpawnPositionPacket> packet);
@@ -155,6 +156,10 @@ public:
 	virtual void handleUpdateGameRuleProgressPacket(shared_ptr<UpdateGameRuleProgressPacket> packet);
 	virtual void handleXZ(shared_ptr<XZPacket> packet);
 
+	// Auth handshake
+	virtual void handleAuthScheme(shared_ptr<AuthSchemePacket> packet);
+	virtual void handleAuthResult(shared_ptr<AuthResultPacket> packet);
+
 	void displayPrivilegeChanges(shared_ptr<MultiplayerLocalPlayer> player, unsigned int oldPrivileges);
 
 	virtual void handleAddObjective(shared_ptr<SetObjectivePacket> packet);
@@ -179,4 +184,11 @@ private:
 	static const int MAX_ENTITY_LINK_DEFERRAL_INTERVAL = 1000;
 
 	void checkDeferredEntityLinkPackets(int newEntityId);
+
+	// Auth handshake state
+	std::string m_assignedUuid;       // UUID assigned by server after auth
+	std::string m_assignedUsername;    // username assigned by server
+	wstring m_mojangSkinUrl;          // Mojang skin key from server (e.g. "mojang_skin_{uuid}.png")
+	DWORD m_cachedUgcPlayersVersion = 0;  // stored from PreLoginPacket for later LoginPacket
+	void sendLoginPacketAfterAuth();
 };

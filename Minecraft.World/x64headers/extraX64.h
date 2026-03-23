@@ -5,7 +5,7 @@
 #include <functional>
 
 #include "..\..\Minecraft.Client\SkinBox.h"
-
+#include "..\GameUUID.h"
 
 #include <vector>
 
@@ -63,7 +63,7 @@ typedef ULONGLONG SessionID;
 typedef ULONGLONG GameSessionUID;
 typedef DQRNetworkManager::SessionInfo INVITE_INFO;
 #else
-typedef ULONGLONG PlayerUID;
+typedef GameUUID PlayerUID;
 typedef ULONGLONG SessionID;
 typedef PlayerUID GameSessionUID;
 class INVITE_INFO;
@@ -205,7 +205,7 @@ public:
 	bool IsHost();
 	bool IsGuest();
 	bool IsLocal();
-	PlayerUID GetXuid();	
+	PlayerUID GetXuid();
 	LPCWSTR GetGamertag();
 	int GetSessionIndex();
 	bool IsTalking();
@@ -344,11 +344,8 @@ void XSetThreadProcessor(HANDLE a, int b);
 const int QNET_SENDDATA_LOW_PRIORITY = 0;
 const int QNET_SENDDATA_SECONDARY = 0;
 
-#if defined(__PS3__) || defined(__ORBIS__) || defined(_DURANGO) || defined(__PSVITA__)
-#define INVALID_XUID PlayerUID()
-#else
-const int INVALID_XUID = 0;
-#endif
+// Legacy alias — use INVALID_UUID from GameUUID.h
+#define INVALID_XUID INVALID_UUID
 // const int MOJANG_DATA = 0;
 
 // typedef struct _STRING_VERIFY_RESPONSE

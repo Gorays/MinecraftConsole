@@ -43,7 +43,7 @@
 
 #ifdef _WINDOWS64
 #include "..\..\Windows64\Network\WinsockNetLayer.h"
-#include "..\..\Windows64\Windows64_Xuid.h"
+#include "..\..\Windows64\Windows64_Uuid.h"
 #endif
 
 // Global instance
@@ -476,7 +476,7 @@ bool	CGameNetworkManager::StartNetworkGame(Minecraft *minecraft, LPVOID lpParame
 			{
 				INetworkPlayer *pNetworkPlayer = g_NetworkManager.GetLocalPlayerByUserIndex(idx);
 				Socket *socket = pNetworkPlayer->GetSocket();
-				app.DebugPrintf("Closing socket due to player %d not being signed in any more\n");
+				app.DebugPrintf("Closing socket due to player %d not being signed in any more\n", idx);
 				if( !socket->close(false) ) socket->close(true);
 
 				continue;
@@ -698,7 +698,7 @@ bool CGameNetworkManager::IsPrivateGame()
 	return s_pPlatformNetworkManager->IsPrivateGame();
 }
 
-void CGameNetworkManager::HostGame(int localUsersMask, bool bOnlineGame, bool bIsPrivate, unsigned char publicSlots, unsigned char privateSlots)
+void CGameNetworkManager::HostGame(int localUsersMask, bool bOnlineGame, bool bIsPrivate, int publicSlots, int privateSlots)
 {
 	// 4J Stu - clear any previous connection errors
 	Minecraft::GetInstance()->clearConnectionFailed();
@@ -1544,7 +1544,7 @@ void CGameNetworkManager::CreateSocket( INetworkPlayer *pNetworkPlayer, bool loc
 			// The NetworkPlayerXbox created by NotifyPlayerJoined already points to
 			// m_player[padIdx], so we just set the smallId for network routing.
 			IQNet::m_player[padIdx].m_smallId = assignedSmallId;
-			IQNet::m_player[padIdx].m_resolvedXuid = Win64Xuid::DeriveXuidForPad(Win64Xuid::ResolvePersistentXuid(), padIdx);
+			IQNet::m_player[padIdx].m_resolvedXuid = INVALID_XUID; // Will be set by auth handshake
 
 			// Network socket (not hostLocal) — data goes through TCP via GetLocalSocket
 			socket = new Socket(pNetworkPlayer, false, false);

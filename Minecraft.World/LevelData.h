@@ -77,8 +77,9 @@ public:
 	{
 		DIMENSION_NETHER=-1,
 		DIMENSION_OVERWORLD=0,
-		DIMENSION_END=1
+		DIMENSION_END=1,
 	};
+	static const int DIMENSION_COUNT = 3;
 
 protected:
 	virtual void setTagData(CompoundTag *tag);		// 4J - removed  CompoundTag *playerTag

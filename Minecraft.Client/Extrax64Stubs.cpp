@@ -21,7 +21,8 @@
 #include "Windows64\Social\SocialManager.h"
 #include "Windows64\Sentient\DynamicConfigurations.h"
 #include "Windows64\Network\WinsockNetLayer.h"
-#include "Windows64\Windows64_Xuid.h"
+#include "Windows64\Windows64_Uuid.h"
+#include "..\MCAuth\include\MCAuthManager.h"
 #elif defined __PSVITA__
 #include "PSVita\Sentient\SentientManager.h"
 #include "StatsCounter.h"
@@ -172,11 +173,7 @@ void PIXSetMarkerDeprecated(int a, const char* b, ...) {}
 
 bool IsEqualXUID(PlayerUID a, PlayerUID b)
 {
-#if defined(__PS3__) || defined(__ORBIS__) || defined (__PSVITA__) || defined(_DURANGO)
 	return (a == b);
-#else
-	return false;
-#endif
 }
 
 void XMemCpy(void* a, const void* b, size_t s) { memcpy(a, b, s); }
@@ -214,12 +211,7 @@ bool IQNetPlayer::IsGuest() { return false; }
 bool IQNetPlayer::IsLocal() { return !m_isRemote; }
 PlayerUID IQNetPlayer::GetXuid()
 {
-	// Compatibility model:
-	// - Preferred path: use per-player resolved XUID populated from login/add-player flow.
-	// - Fallback path: keep legacy base+smallId behavior for peers/saves still on old scheme.
-	if (m_resolvedXuid != INVALID_XUID)
-		return m_resolvedXuid;
-	return (PlayerUID)(0xe000d45248242f2e + m_smallId);
+	return m_resolvedXuid;
 }
 LPCWSTR IQNetPlayer::GetGamertag() { return m_gamertag; }
 int IQNetPlayer::GetSessionIndex() { return m_smallId; }
@@ -254,16 +246,31 @@ void Win64_SetupRemoteQNetPlayer(IQNetPlayer * player, BYTE smallId, bool isHost
 
 static bool Win64_IsActivePlayer(IQNetPlayer* p, DWORD index);
 
+static std::wstring GetAuthUsername(int slot)
+{
+	auto& mgr = MCAuthManager::Get();
+	if (mgr.IsSlotLoggedIn(slot))
+	{
+		auto session = mgr.GetSlotSession(slot);
+		if (!session.username.empty())
+			return std::wstring(session.username.begin(), session.username.end());
+	}
+	if (slot > 0)
+	{
+		wchar_t buf[32];
+		swprintf_s(buf, 32, L"Player(%d)", slot + 1);
+		return buf;
+	}
+	return L"Player";
+}
+
 HRESULT IQNet::AddLocalPlayerByUserIndex(DWORD dwUserIndex) {
 	if (dwUserIndex >= MINECRAFT_NET_MAX_PLAYERS) return E_FAIL;
 	m_player[dwUserIndex].m_isRemote = false;
 	m_player[dwUserIndex].m_isHostPlayer = false;
-	// Give the joining player a distinct gamertag
-	extern wchar_t g_Win64UsernameW[17];
-	if (dwUserIndex == 0)
-		wcscpy_s(m_player[0].m_gamertag, 32, g_Win64UsernameW);
-	else
-		swprintf_s(m_player[dwUserIndex].m_gamertag, 32, L"%s(%d)", g_Win64UsernameW, dwUserIndex + 1);
+	// Give the joining player the auth username for their slot
+	std::wstring authName = GetAuthUsername(dwUserIndex);
+	wcscpy_s(m_player[dwUserIndex].m_gamertag, 32, authName.c_str());
 	if (dwUserIndex >= s_playerCount)
 		s_playerCount = dwUserIndex + 1;
 	return S_OK;
@@ -323,7 +330,10 @@ IQNetPlayer* IQNet::GetPlayerByIndex(DWORD dwPlayerIndex)
 			found++;
 		}
 	}
-	return &m_player[0];
+	// Don't silently fall back to player[0] — callers must handle nullptr.
+	// Returning player[0] here caused the TAB list to show duplicates:
+	// any out-of-range index would alias to the host player.
+	return nullptr;
 }
 IQNetPlayer* IQNet::GetPlayerBySmallId(BYTE SmallId)
 {
@@ -335,6 +345,11 @@ IQNetPlayer* IQNet::GetPlayerBySmallId(BYTE SmallId)
 }
 IQNetPlayer* IQNet::GetPlayerByXuid(PlayerUID xuid)
 {
+	// Guard against INVALID_XUID lookups — every unresolved slot has INVALID_XUID,
+	// so searching for it would alias to the first active slot (usually the host).
+	if (xuid == INVALID_XUID)
+		return nullptr;
+
 	for (DWORD i = 0; i < s_playerCount; i++)
 	{
 		if (!Win64_IsActivePlayer(&m_player[i], i))
@@ -343,8 +358,7 @@ IQNetPlayer* IQNet::GetPlayerByXuid(PlayerUID xuid)
 		if (m_player[i].GetXuid() == xuid)
 			return &m_player[i];
 	}
-	// Keep existing stub behavior: return host slot instead of nullptr on miss.
-	return &m_player[0];
+	return nullptr;
 }
 DWORD IQNet::GetPlayerCount()
 {
@@ -362,8 +376,7 @@ void IQNet::HostGame()
 {
 	_iQNetStubState = QNET_STATE_SESSION_STARTING;
 	s_isHosting = true;
-	// Host slot keeps legacy XUID so old host player data remains addressable.
-	m_player[0].m_resolvedXuid = Win64Xuid::GetLegacyEmbeddedHostXuid();
+	m_player[0].m_resolvedXuid = INVALID_XUID; // Will be set by auth handshake
 }
 void IQNet::ClientJoinGame()
 {
@@ -394,10 +407,9 @@ void IQNet::EndGame()
 		m_player[i].m_gamertag[0] = 0;
 		m_player[i].SetCustomDataValue(0);
 	}
-	// Restore local player 0's gamertag so re-joining works correctly
-	extern wchar_t g_Win64UsernameW[17];
 	m_player[0].m_isHostPlayer = true;
-	wcscpy_s(m_player[0].m_gamertag, 32, g_Win64UsernameW);
+	std::wstring authName0 = GetAuthUsername(0);
+	wcscpy_s(m_player[0].m_gamertag, 32, authName0.c_str());
 }
 
 DWORD MinecraftDynamicConfigurations::GetTrialTime() { return DYNAMIC_CONFIG_DEFAULT_TRIAL_TIME; }
@@ -634,14 +646,8 @@ void				C_4JProfile::SetPrimaryPlayerChanged(bool bVal) {}
 bool				C_4JProfile::QuerySigninStatus(void) { return true; }
 void				C_4JProfile::GetXUID(int iPad, PlayerUID * pXuid, bool bOnlineXuid)
 {
-#ifdef _WINDOWS64
-	// Each pad gets a unique XUID derived from the persistent uid.dat value.
-	// Pad 0 uses the base XUID directly. Pads 1-3 get a deterministic hash
-	// of (base + pad) to produce fully independent IDs with no overlap risk.
-	*pXuid = Win64Xuid::DeriveXuidForPad(Win64Xuid::ResolvePersistentXuid(), iPad);
-#else
-	* pXuid = 0xe000d45248242f2e + iPad;
-#endif
+	// Stub — auth manager assigns UUID during login
+	*pXuid = INVALID_XUID;
 }
 BOOL				C_4JProfile::AreXUIDSEqual(PlayerUID xuid1, PlayerUID xuid2) { return xuid1 == xuid2; }
 BOOL				C_4JProfile::XUIDIsGuest(PlayerUID xuid) { return false; }
@@ -669,7 +675,6 @@ char fakeGamerTag[32] = "PlayerName";
 void				SetFakeGamertag(char* name) { strcpy_s(fakeGamerTag, name); }
 #else
 char* C_4JProfile::GetGamertag(int iPad) {
-	extern char g_Win64Username[17];
 	if (iPad > 0 && iPad < XUSER_MAX_COUNT && IQNet::m_player[iPad].m_gamertag[0] != 0 &&
 		!IQNet::m_player[iPad].m_isRemote)
 	{
@@ -677,14 +682,33 @@ char* C_4JProfile::GetGamertag(int iPad) {
 		WideCharToMultiByte(CP_ACP, 0, IQNet::m_player[iPad].m_gamertag, -1, s_padGamertag[iPad], 17, nullptr, nullptr);
 		return s_padGamertag[iPad];
 	}
-	return g_Win64Username;
+	// MCAuth session is the source-of-truth for player names
+	static char s_authGamertag[XUSER_MAX_COUNT][17];
+	auto& mgr = MCAuthManager::Get();
+	if (mgr.IsSlotLoggedIn(iPad))
+	{
+		auto session = mgr.GetSlotSession(iPad);
+		if (!session.username.empty())
+		{
+			strncpy_s(s_authGamertag[iPad], sizeof(s_authGamertag[iPad]), session.username.c_str(), _TRUNCATE);
+			return s_authGamertag[iPad];
+		}
+	}
+	static char s_defaultTag[] = "Player";
+	return s_defaultTag;
 }
 wstring C_4JProfile::GetDisplayName(int iPad) {
-	extern wchar_t g_Win64UsernameW[17];
 	if (iPad > 0 && iPad < XUSER_MAX_COUNT && IQNet::m_player[iPad].m_gamertag[0] != 0 &&
 		!IQNet::m_player[iPad].m_isRemote)
 		return IQNet::m_player[iPad].m_gamertag;
-	return g_Win64UsernameW;
+	auto& mgr = MCAuthManager::Get();
+	if (mgr.IsSlotLoggedIn(iPad))
+	{
+		auto session = mgr.GetSlotSession(iPad);
+		if (!session.username.empty())
+			return std::wstring(session.username.begin(), session.username.end());
+	}
+	return L"Player";
 }
 #endif
 bool				C_4JProfile::IsFullVersion() { return s_bProfileIsFullVersion; }

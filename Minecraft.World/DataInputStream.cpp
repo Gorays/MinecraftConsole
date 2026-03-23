@@ -83,7 +83,9 @@ void DataInputStream::close()
 //the boolean value read.
 bool DataInputStream::readBoolean()
 {
-	return stream->read() != 0;
+	int val = stream->read();
+	if (val == -1) return false;
+	return val != 0;
 }
 
 //Reads and returns one input byte. The byte is treated as a signed value in the range -128 through 127, inclusive.
@@ -92,12 +94,16 @@ bool DataInputStream::readBoolean()
 //the 8-bit value read.
 byte DataInputStream::readByte()
 {
-	return static_cast<byte>(stream->read());
+	int val = stream->read();
+	if (val == -1) return 0;
+	return static_cast<byte>(val);
 }
 
 unsigned char DataInputStream::readUnsignedByte()
 {
-	return static_cast<unsigned char>(stream->read());
+	int val = stream->read();
+	if (val == -1) return 0;
+	return static_cast<unsigned char>(val);
 }
 
 //Reads two input bytes and returns a char value. Let a be the first byte read and b be the second byte. The value returned is:
@@ -110,6 +116,7 @@ wchar_t DataInputStream::readChar()
 {
 	int a = stream->read();
 	int b = stream->read();
+	if (a == -1 || b == -1) return 0;
 	return static_cast<wchar_t>((a << 8) | (b & 0xff));
 }
 
@@ -201,6 +208,7 @@ int DataInputStream::readInt()
 	int b = stream->read();
 	int c = stream->read();
 	int d = stream->read();
+	if (a == -1 || b == -1 || c == -1 || d == -1) return 0;
 	int bits = (((a & 0xff) << 24) | ((b & 0xff) << 16) |
 		((c & 0xff) << 8) | (d & 0xff));
 	return bits;
@@ -231,15 +239,17 @@ int64_t DataInputStream::readLong()
 	int64_t f = stream->read();
 	int64_t g = stream->read();
 	int64_t h = stream->read();
+	if (a == -1 || b == -1 || c == -1 || d == -1 ||
+		e == -1 || f == -1 || g == -1 || h == -1) return 0;
 
-	int64_t bits = (((a & 0xff) << 56) |
-		((b & 0xff) << 48) |
-		((c & 0xff) << 40) |
-		((d & 0xff) << 32) |
-		((e & 0xff) << 24) |
-		((f & 0xff) << 16) |
-		((g & 0xff) <<  8) |
-		((h & 0xff)));
+	int64_t bits = (((a & 0xffLL) << 56) |
+		((b & 0xffLL) << 48) |
+		((c & 0xffLL) << 40) |
+		((d & 0xffLL) << 32) |
+		((e & 0xffLL) << 24) |
+		((f & 0xffLL) << 16) |
+		((g & 0xffLL) <<  8) |
+		((h & 0xffLL)));
 
 	return bits;
 }
@@ -254,6 +264,7 @@ short DataInputStream::readShort()
 {
 	int a = stream->read();
 	int b = stream->read();
+	if (a == -1 || b == -1) return 0;
 	return static_cast<short>((a << 8) | (b & 0xff));
 }
 
@@ -261,6 +272,7 @@ unsigned short DataInputStream::readUnsignedShort()
 {
 	int a = stream->read();
 	int b = stream->read();
+	if (a == -1 || b == -1) return 0;
 	return static_cast<unsigned short>((a << 8) | (b & 0xff));
 }
 
@@ -519,19 +531,12 @@ int DataInputStream::readUTFChar()
 	return returnValue;
 }
 
-// 4J Added
 PlayerUID DataInputStream::readPlayerUID()
 {
-	PlayerUID returnValue;
-#if defined(__PS3__) || defined(__ORBIS__) || defined(__PSVITA__)
-	for(int idPos=0;idPos<sizeof(PlayerUID); idPos++)
-		((char*)&returnValue)[idPos] = readByte();
-#elif defined(_DURANGO)
-	returnValue = readUTF();
-#else
-	returnValue = readLong();
-#endif // PS3
-	return returnValue;
+	PlayerUID uid;
+	uid.hi = readLong();
+	uid.lo = readLong();
+	return uid;
 }
 
 void DataInputStream::deleteChildStream()

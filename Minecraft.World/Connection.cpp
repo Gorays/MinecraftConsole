@@ -189,17 +189,22 @@ bool Connection::writeTick()
 		return didSomething;
 
 	// try {
-	if (!outgoing.empty() && (fakeLag == 0 || System::currentTimeMillis() - outgoing.front()->createTime >= fakeLag))
 	{
 		shared_ptr<Packet> packet;
+		bool hasPacket = false;
 
 		EnterCriticalSection(&writeLock);
-
-		packet = outgoing.front();
-		outgoing.pop();
-		estimatedRemaining -= packet->getEstimatedSize() + 1;
-
+		if (!outgoing.empty() && (fakeLag == 0 || System::currentTimeMillis() - outgoing.front()->createTime >= fakeLag))
+		{
+			packet = outgoing.front();
+			outgoing.pop();
+			estimatedRemaining -= packet->getEstimatedSize() + 1;
+			hasPacket = true;
+		}
 		LeaveCriticalSection(&writeLock);
+
+	if (hasPacket)
+	{
 
 		Packet::writePacket(packet, bufferedDos);
 		
@@ -231,24 +236,30 @@ bool Connection::writeTick()
 		writeSizes[packet->getId()] += packet->getEstimatedSize() + 1;
 		didSomething = true;
 	}
+	}
 
-	if ((slowWriteDelay-- <= 0) && !outgoing_slow.empty() && (fakeLag == 0 || System::currentTimeMillis() - outgoing_slow.front()->createTime >= fakeLag))
 	{
-		shared_ptr<Packet> packet;
-
-		//synchronized (writeLock) {
+		shared_ptr<Packet> slowPacket;
+		bool hasSlowPacket = false;
 
 		EnterCriticalSection(&writeLock);
-
-		packet = outgoing_slow.front();
-		outgoing_slow.pop();
-		estimatedRemaining -= packet->getEstimatedSize() + 1;
-
+		bool slowReady = (slowWriteDelay <= 0) && !outgoing_slow.empty()
+			&& (fakeLag == 0 || System::currentTimeMillis() - outgoing_slow.front()->createTime >= fakeLag);
+		if (slowReady)
+		{
+			slowPacket = outgoing_slow.front();
+			outgoing_slow.pop();
+			estimatedRemaining -= slowPacket->getEstimatedSize() + 1;
+			hasSlowPacket = true;
+		}
 		LeaveCriticalSection(&writeLock);
+		if (slowWriteDelay > 0) slowWriteDelay--;  // decrement only when positive, matching original (slowWriteDelay-- <= 0)
 
+	if (hasSlowPacket)
+	{
 		// If the shouldDelay flag is still set at this point then we want to write it to QNet as a single packet with priority flags
 		// Otherwise just buffer the packet with other outgoing packets as the java game did
-		if(packet->shouldDelay)
+		if(slowPacket->shouldDelay)
 		{
 			// Flush any buffered data BEFORE writing directly to the socket.
 			// bufferedDos and sos->writeWithFlags both write to the same underlying
@@ -258,7 +269,7 @@ bool Connection::writeTick()
 			// the TCP stream on the receiving end.
 			bufferedDos->flush();
 
-			Packet::writePacket(packet, byteArrayDos);
+			Packet::writePacket(slowPacket, byteArrayDos);
 
 			// 4J Stu - Changed this so that rather than writing to the network stream through a buffered stream we want to:
 			// a) Only push whole "game" packets to QNet, rather than amalgamated chunks of data that may include many packets, and partial packets
@@ -273,33 +284,31 @@ bool Connection::writeTick()
 		}
 		else
 		{
-			Packet::writePacket(packet, bufferedDos);
+			Packet::writePacket(slowPacket, bufferedDos);
 		}
 
 #ifndef _CONTENT_PACKAGE
 		// 4J Added for debugging
-		if( !socket->isLocal() ) 
+		if( !socket->isLocal() )
 		{
 			int playerId = 0;
-			if( !socket->isLocal() ) 
+			Socket *socket = getSocket();
+			if( socket )
 			{
-				Socket *socket = getSocket();
-				if( socket )
+				INetworkPlayer *player = socket->getPlayer();
+				if( player )
 				{
-					INetworkPlayer *player = socket->getPlayer();
-					if( player )
-					{
-						playerId = player->GetSmallId();
-					}
+					playerId = player->GetSmallId();
 				}
-				Packet::recordOutgoingPacket(packet,playerId);
 			}
+			Packet::recordOutgoingPacket(slowPacket,playerId);
 		}
-#endif	
+#endif
 
-		writeSizes[packet->getId()] += packet->getEstimatedSize() + 1;
+		writeSizes[slowPacket->getId()] += slowPacket->getEstimatedSize() + 1;
 		slowWriteDelay = 0;
 		didSomething = true;
+	}
 	}
 	/* 4J JEV, removed try/catch
 	} catch (Exception e) {
@@ -384,22 +393,9 @@ void Connection::close(DisconnectPacket::eDisconnectReason reason, ...)
 
 	disconnectReason = reason;//va_arg( input, const wstring );
 
-	vector<void *> objs = vector<void *>();
-	void *i = nullptr;
-	while (i != nullptr)
-	{
-		i = va_arg( input, void* );
-		objs.push_back(i);
-	}
-
-	if( objs.size() )
-	{
-		disconnectReasonObjects = &objs[0];
-	}
-	else
-	{
-		disconnectReasonObjects = nullptr;
-	}
+	// unused, clear for safety
+	disconnectReasonObjects = nullptr;
+	va_end(input);
 
 	//	int count = 0, sum = 0, i = first;
 	//	va_list marker;

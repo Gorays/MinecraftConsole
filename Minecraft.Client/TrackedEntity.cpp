@@ -546,13 +546,12 @@ void TrackedEntity::updatePlayer(EntityTracker *tracker, shared_ptr<ServerPlayer
 		{
 			shared_ptr<LivingEntity> living = dynamic_pointer_cast<LivingEntity>(e);
 			ServersideAttributeMap *attributeMap = static_cast<ServersideAttributeMap *>(living->getAttributes());
-			unordered_set<AttributeInstance *> *attributes = attributeMap->getSyncableAttributes();
+			std::unique_ptr<unordered_set<AttributeInstance *>> attributes(attributeMap->getSyncableAttributes());
 
 			if (!attributes->empty())
 			{
-				sp->connection->send(std::make_shared<UpdateAttributesPacket>(e->entityId, attributes));
+				sp->connection->send(std::make_shared<UpdateAttributesPacket>(e->entityId, attributes.get()));
 			}
-			delete attributes;
 		}
 
 		if (trackDelta && !isAddMobPacket)
@@ -652,14 +651,11 @@ shared_ptr<Packet> TrackedEntity::getAddEntityPacket()
 		shared_ptr<ServerPlayer> player = dynamic_pointer_cast<ServerPlayer>(e);
 
 		PlayerUID xuid = INVALID_XUID;
-		PlayerUID OnlineXuid = INVALID_XUID;
 		if( player != nullptr )
 		{
 			xuid = player->getXuid();
-			OnlineXuid = player->getOnlineXuid();
 		}
-		// 4J Added yHeadRotp param to fix #102563 - TU12: Content: Gameplay: When one of the Players is idle for a few minutes his head turns 180 degrees.
-		return std::make_shared<AddPlayerPacket>(player, xuid, OnlineXuid, xp, yp, zp, yRotp, xRotp, yHeadRotp);
+		return std::make_shared<AddPlayerPacket>(player, xuid, xp, yp, zp, yRotp, xRotp, yHeadRotp);
 	}
 	else if (e->instanceof(eTYPE_MINECART))
 	{

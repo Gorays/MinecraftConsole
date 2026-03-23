@@ -1,5 +1,8 @@
 #include "stdafx.h"
 #include "Minecraft.h"
+#ifdef _WINDOWS64
+#include "..\MCAuth\include\MCAuthManager.h"
+#endif
 #include "Common/UI/UIScene.h"
 #include "GameMode.h"
 #include "Timer.h"
@@ -54,7 +57,7 @@
 #include "..\Minecraft.World\net.minecraft.world.level.dimension.h"
 #include "..\Minecraft.World\net.minecraft.world.item.h"
 #include "..\Minecraft.World\Minecraft.World.h"
-#include "Windows64\Windows64_Xuid.h"
+#include "Windows64\Windows64_Uuid.h"
 #include "ClientConnection.h"
 #include "..\Minecraft.World\HellRandomLevelSource.h"
 #include "..\Minecraft.World\net.minecraft.world.entity.animal.h"
@@ -1040,25 +1043,8 @@ shared_ptr<MultiplayerLocalPlayer> Minecraft::createExtraLocalPlayer(int idx, co
 		//localitemInHandRenderers[idx] = new ItemInHandRenderer(this);
 		localplayers[idx] = localgameModes[idx]->createPlayer(level);
 
-		PlayerUID playerXUIDOffline = INVALID_XUID;
-		PlayerUID playerXUIDOnline = INVALID_XUID;
-		ProfileManager.GetXUID(idx,&playerXUIDOffline,false);
-		ProfileManager.GetXUID(idx,&playerXUIDOnline,true);
-#ifdef _WINDOWS64
-		// Compatibility rule for Win64 id migration
-		// host keeps legacy host XUID, non-host uses persistent uid.dat XUID.
-		INetworkPlayer *localNetworkPlayer = g_NetworkManager.GetLocalPlayerByUserIndex(idx);
-		if(localNetworkPlayer != nullptr && localNetworkPlayer->IsHost())
-		{
-			playerXUIDOffline = Win64Xuid::GetLegacyEmbeddedHostXuid();
-		}
-		else
-		{
-			playerXUIDOffline = Win64Xuid::ResolvePersistentXuid();
-		}
-#endif
-		localplayers[idx]->setXuid(playerXUIDOffline);
-		localplayers[idx]->setOnlineXuid(playerXUIDOnline);
+		PlayerUID playerXUID = GameUUID::generateOffline(std::string(localplayers[idx]->name.begin(), localplayers[idx]->name.end()));
+		localplayers[idx]->setXuid(playerXUID);
 		localplayers[idx]->setIsGuest(ProfileManager.IsGuest(idx));
 
 		localplayers[idx]->m_displayName = ProfileManager.GetDisplayName(idx);
@@ -1110,7 +1096,7 @@ void Minecraft::storeExtraLocalPlayer(int idx)
 void Minecraft::removeLocalPlayerIdx(int idx)
 {
 	bool updateXui = true;
-	if(localgameModes[idx] != nullptr)
+	if(localgameModes[idx] != nullptr && localplayers[idx] != nullptr)
 	{
 		if( getLevel( localplayers[idx]->dimension )->isClientSide )
 		{
@@ -1156,6 +1142,13 @@ void Minecraft::removeLocalPlayerIdx(int idx)
 	}
 	localplayers[idx] = nullptr;
 
+#ifdef _WINDOWS64
+	// Reset splitscreen join state so the slot can be reused
+	resetSplitJoinState(idx);
+	// Release the auth account slot so it's no longer shown as "Player N" in the picker
+	MCAuthManager::Get().ClearSlot(idx);
+#endif
+
 	if( idx == ProfileManager.GetPrimaryPad() )
 	{
 		// We should never try to remove the Primary player in this way
@@ -1189,7 +1182,25 @@ void Minecraft::createPrimaryLocalPlayer(int iPad)
 	localgameModes[iPad] = gameMode;
 	localplayers[iPad] = player;
 	//gameRenderer->itemInHandRenderer = localitemInHandRenderers[iPad];
-	// Give them the gamertag if they're signed in
+
+#ifdef _WINDOWS64
+	// Auth handshake already set user->name; don't overwrite.
+	{
+		auto& mgr = MCAuthManager::Get();
+		if (mgr.IsSlotLoggedIn(iPad))
+		{
+			auto session = mgr.GetSlotSession(iPad);
+			if (!session.username.empty())
+			{
+				// Only update user->name for primary player (it's a shared global)
+				if (iPad == 0)
+					user->name = std::wstring(session.username.begin(), session.username.end());
+				return;
+			}
+		}
+	}
+#endif
+	// Fallback: use ProfileManager gamertag (console platforms, or no auth session)
 	if(ProfileManager.IsSignedIn(ProfileManager.GetPrimaryPad()))
 	{
 		user->name = convStringToWstring( ProfileManager.GetGamertag(ProfileManager.GetPrimaryPad()) );
@@ -1203,14 +1214,19 @@ void Minecraft::applyFrameMouseLook()
 	// for the 20Hz game tick. Apply the same delta to both xRot/yRot AND xRotO/yRotO
 	// so the render interpolation instantly reflects the change without waiting for a tick.
 	if (level == nullptr) return;
+	if (!g_KBMInput.IsMouseGrabbed()) return;
+
+	// If any pad has a blocking UI open, skip mouse look but do NOT drain
+	// the delta accumulators — they are used by KeyboardMouseInput::Tick()
+	// to populate m_mouseDeltaX/Y which the inventory cursor reads.
+	for (int p = 0; p < XUSER_MAX_COUNT; ++p)
+		if (ui.GetMenuDisplayed(p)) return;
 
 	for (int i = 0; i < XUSER_MAX_COUNT; i++)
 	{
 		if (localplayers[i] == nullptr) continue;
 		int iPad = localplayers[i]->GetXboxPad();
 		if (iPad != 0) continue;  // Mouse only applies to pad 0
-
-		if (!g_KBMInput.IsMouseGrabbed()) continue;
 		if (localgameModes[iPad] == nullptr) continue;
 
 		float rawDx, rawDy;
@@ -1629,6 +1645,46 @@ void Minecraft::run_middle()
 						s_prevXButtons[i] = xCurButtons;
 					}
 					bool startJustPressed = s_startPressLatch[i] > 0;
+					// State machine: block the join flow when auth UI is open
+					if (m_splitJoinState[i] == ESplitJoinState::AuthUI)
+					{
+						s_startPressLatch[i] = 0;
+						continue;
+					}
+					// AuthDone: account selected, join immediately without waiting for button press
+					if (i > 0 && m_splitJoinState[i] == ESplitJoinState::AuthDone)
+					{
+						app.DebugPrintf("Splitscreen: slot %d auth done, joining immediately\n", i);
+						resetSplitJoinState(i);
+						ui.HidePressStart();
+
+						// Ensure the auth session is ready before joining.
+						// If still authenticating, defer to next frame instead of blocking.
+						{
+							auto slotState = MCAuthManager::Get().GetSlotState(i);
+							if (slotState == MCAuthManager::State::Authenticating ||
+								slotState == MCAuthManager::State::WaitingForCode)
+							{
+								app.DebugPrintf("Splitscreen: slot %d auth still in flight, deferring join\n", i);
+								setSplitAuthCompleted(i); // re-enter AuthDone state, retry next frame
+								continue;
+							}
+						}
+
+						if (level->isClientSide)
+						{
+							bool success = addLocalPlayer(i);
+							if (!success)
+								app.DebugPrintf("Splitscreen: addLocalPlayer(%d) failed\n", i);
+						}
+						else
+						{
+							shared_ptr<Player> pl = localplayers[i];
+							if (pl == nullptr)
+								createExtraLocalPlayer(i, (convStringToWstring(ProfileManager.GetGamertag(i))).c_str(), i, level->dimension->id);
+						}
+						continue;
+					}
 					bool tryJoin = !pause && !ui.IsIgnorePlayerJoinMenuDisplayed(ProfileManager.GetPrimaryPad()) && g_NetworkManager.SessionHasSpace() && xCurButtons != 0 && g_KBMInput.IsWindowFocused();
 #else
 					bool tryJoin = !pause && !ui.IsIgnorePlayerJoinMenuDisplayed(ProfileManager.GetPrimaryPad()) && g_NetworkManager.SessionHasSpace() && RenderManager.IsHiDef() && InputManager.ButtonPressed(i);
@@ -1695,17 +1751,35 @@ void Minecraft::run_middle()
 #endif
 										if( level->isClientSide )
 										{
-											bool success=addLocalPlayer(i);
-
-											if(!success)
+#ifdef _WINDOWS64
+											// Splitscreen: state machine for secondary controller join.
+											// Idle → open account picker → AuthUI
+											// AuthDone → Joining → addLocalPlayer → Idle
+											if (i > 0 && m_splitJoinState[i] == ESplitJoinState::Idle)
 											{
-												app.DebugPrintf("Bringing up the sign in ui\n");
-												ProfileManager.RequestSignInUI(false, g_NetworkManager.IsLocalGame(), true, false,true,&Minecraft::InGame_SignInReturned, this,i);
+												// First press: open the account picker
+												static int s_splitscreenSlots[XUSER_MAX_COUNT] = {};
+												s_splitscreenSlots[i] = i;
+												app.DebugPrintf("Splitscreen: opening account picker for slot %d\n", i);
+												setSplitAuthOpened(i);
+												s_startPressLatch[i] = 0;
+												// Use Popup layer + Fullscreen group so auth UI renders above
+												// all other players' HUDs (avoids z-order issue with per-pad groups).
+												ui.NavigateToScene(i, eUIScene_MSAuth, &s_splitscreenSlots[i],
+												                   eUILayer_Popup, eUIGroup_Fullscreen);
 											}
-											else
+											else if (i == 0)
+#endif
 											{
+												bool success=addLocalPlayer(i);
+
+												if(!success)
+												{
+													app.DebugPrintf("Bringing up the sign in ui\n");
+													ProfileManager.RequestSignInUI(false, g_NetworkManager.IsLocalGame(), true, false,true,&Minecraft::InGame_SignInReturned, this,i);
+												}
 #ifdef __ORBIS__
-												if(g_NetworkManager.IsLocalGame() == false)
+												else if(!g_NetworkManager.IsLocalGame())
 												{
 													bool chatRestricted = false;
 													ProfileManager.GetChatAndContentRestrictions(i,false,&chatRestricted,nullptr,nullptr);
@@ -2375,25 +2449,23 @@ void Minecraft::tick(bool bFirst, bool bUpdateTextures)
 	}
 
 #ifdef _WINDOWS64
-	// Mouse grab/release only for the primary (KBM) player — splitscreen
-	// players use controllers and must never fight over the cursor state.
+	// Mouse grab/release for the primary (KBM) player.
+	// Only ungrab when the PRIMARY player's own UI is blocking — other
+	// players' menus (splitscreen) should not steal KBM focus.
 	if (iPad == ProfileManager.GetPrimaryPad())
 	{
-		if ((screen != nullptr || ui.GetMenuDisplayed(iPad)) && g_KBMInput.IsMouseGrabbed())
-		{
+		int primaryPad = ProfileManager.GetPrimaryPad();
+		bool primaryUIBlocking = (screen != nullptr) || ui.GetMenuDisplayed(primaryPad);
+
+		if (primaryUIBlocking && g_KBMInput.IsMouseGrabbed())
 			g_KBMInput.SetMouseGrabbed(false);
-		}
+		else if (!primaryUIBlocking && !g_KBMInput.IsMouseGrabbed() && g_KBMInput.IsWindowFocused())
+			g_KBMInput.SetMouseGrabbed(true);
 	}
 #endif
 
 	if (screen == nullptr && !ui.GetMenuDisplayed(iPad) )
 	{
-#ifdef _WINDOWS64
-		if (iPad == ProfileManager.GetPrimaryPad() && !g_KBMInput.IsMouseGrabbed() && g_KBMInput.IsWindowFocused())
-		{
-			g_KBMInput.SetMouseGrabbed(true);
-		}
-#endif
 		// 4J-PB - add some tooltips if required
 		int iA=-1, iB=-1, iX, iY=IDS_CONTROLS_INVENTORY, iLT=-1, iRT=-1, iLB=-1, iRB=-1, iLS=-1, iRS=-1;
 
@@ -4356,32 +4428,8 @@ void Minecraft::setLevel(MultiPlayerLevel *level, int message /*=-1*/, shared_pt
 
 			player = gameMode->createPlayer(level);
 
-			PlayerUID playerXUIDOffline = INVALID_XUID;
-			PlayerUID playerXUIDOnline = INVALID_XUID;
-			ProfileManager.GetXUID(iPrimaryPlayer,&playerXUIDOffline,false);
-			ProfileManager.GetXUID(iPrimaryPlayer,&playerXUIDOnline,true);
-#ifdef __PSVITA__
-			if(CGameNetworkManager::usingAdhocMode() && playerXUIDOnline.getOnlineID()[0] == 0)
-			{
-				// player doesn't have an online UID, set it from the player name
-				playerXUIDOnline.setForAdhoc();
-			}
-#endif
-#ifdef _WINDOWS64
-			// On Windows, the implementation has been changed to use a per-client pseudo XUID based on `uid.dat`.
-			// To maintain player data compatibility with existing worlds, the world host (the first player) will use the previous embedded pseudo XUID.
-			INetworkPlayer *localNetworkPlayer = g_NetworkManager.GetLocalPlayerByUserIndex(iPrimaryPlayer);
-			if(localNetworkPlayer != nullptr && localNetworkPlayer->IsHost())
-			{
-				playerXUIDOffline = Win64Xuid::GetLegacyEmbeddedHostXuid();
-			}
-			else
-			{
-				playerXUIDOffline = Win64Xuid::ResolvePersistentXuid();
-			}
-#endif
-			player->setXuid(playerXUIDOffline);
-			player->setOnlineXuid(playerXUIDOnline);
+			PlayerUID playerXUID = GameUUID::generateOffline(std::string(player->name.begin(), player->name.end()));
+			player->setXuid(playerXUID);
 
 			player->m_displayName = ProfileManager.GetDisplayName(iPrimaryPlayer);
 
@@ -4454,6 +4502,7 @@ void Minecraft::setLevel(MultiPlayerLevel *level, int message /*=-1*/, shared_pt
 			if( m_pendingLocalConnections[i] != nullptr ) m_pendingLocalConnections[i]->close();
 			m_pendingLocalConnections[i] = nullptr;
 			localplayers[i] = nullptr;
+			delete localgameModes[i];
 			localgameModes[i] = nullptr;
 		}
 	}
@@ -4558,24 +4607,11 @@ void Minecraft::respawnPlayer(int iPad, int dimension, int newEntityId)
 	EDefaultSkins skin = localPlayer->getPlayerDefaultSkin();
 	player = localgameModes[iPad]->createPlayer(level);
 
-	PlayerUID playerXUIDOffline = INVALID_XUID;
-	PlayerUID playerXUIDOnline = INVALID_XUID;
-	ProfileManager.GetXUID(iTempPad,&playerXUIDOffline,false);
-	ProfileManager.GetXUID(iTempPad,&playerXUIDOnline,true);
-#ifdef _WINDOWS64
-	// Same compatibility rule as create/init paths.
-	INetworkPlayer *localNetworkPlayer = g_NetworkManager.GetLocalPlayerByUserIndex(iTempPad);
-	if(localNetworkPlayer != nullptr && localNetworkPlayer->IsHost())
-	{
-		playerXUIDOffline = Win64Xuid::GetLegacyEmbeddedHostXuid();
-	}
-	else
-	{
-		playerXUIDOffline = Win64Xuid::ResolvePersistentXuid();
-	}
-#endif
-	player->setXuid(playerXUIDOffline);
-	player->setOnlineXuid(playerXUIDOnline);
+	// Carry UUID from old player, or generate offline UUID
+	PlayerUID playerXUID = (localPlayer != nullptr && localPlayer->getXuid().isValid())
+		? localPlayer->getXuid()
+		: GameUUID::generateOffline(std::string(player->name.begin(), player->name.end()));
+	player->setXuid(playerXUID);
 	player->setIsGuest( ProfileManager.IsGuest(iTempPad) );
 
 	player->m_displayName = ProfileManager.GetDisplayName(iPad);
@@ -4587,6 +4623,8 @@ void Minecraft::respawnPlayer(int iPad, int dimension, int newEntityId)
 	player->setCustomSkin(localPlayer->getCustomSkin());
 	player->setPlayerDefaultSkin( skin );
 	player->setCustomCape(localPlayer->getCustomCape());
+	// Preserve Mojang skin texture key across respawn.
+	player->customTextureUrl = localPlayer->customTextureUrl;
 	player->m_sessionTimeStart = localPlayer->m_sessionTimeStart;
 	player->m_dimensionTimeStart = localPlayer->m_dimensionTimeStart;
 	player->setPlayerGamePrivilege(Player::ePlayerGamePrivilege_All, localPlayer->getAllPlayerGamePrivileges());

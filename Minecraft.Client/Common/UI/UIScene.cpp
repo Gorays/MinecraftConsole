@@ -97,13 +97,16 @@ void UIScene::reloadMovie(bool force)
 	updateComponents();
 	handleReload();
 
-	IggyDataValue result;
-	IggyDataValue value[1];
+	if (getMovie())
+	{
+		IggyDataValue result;
+		IggyDataValue value[1];
 
-	value[0].type = IGGY_DATATYPE_number;
-	value[0].number = m_iFocusControl;
+		value[0].type = IGGY_DATATYPE_number;
+		value[0].number = m_iFocusControl;
 
-	IggyResult out = IggyPlayerCallMethodRS ( getMovie() , &result, IggyPlayerRootPath( getMovie() ), m_funcSetFocus , 1 , value );
+		IggyResult out = IggyPlayerCallMethodRS ( getMovie() , &result, IggyPlayerRootPath( getMovie() ), m_funcSetFocus , 1 , value );
+	}
 
 	m_needsCacheRendered = true;
 	m_bIsReloading = false;
@@ -218,6 +221,8 @@ void UIScene::updateSafeZone()
 
 void UIScene::setSafeZone(S32 safeTop, S32 safeBottom, S32 safeLeft, S32 safeRight)
 {
+	if (!getMovie()) return;
+
 	IggyDataValue result;
 	IggyDataValue value[4];
 
@@ -245,6 +250,8 @@ void UIScene::initialiseMovie()
 #if defined(__PSVITA__) || defined(_WINDOWS64)
 void UIScene::SetFocusToElement(int iID)
 {
+	if (!getMovie()) return;
+
 	IggyDataValue result;
 	IggyDataValue value[1];
 
@@ -260,6 +267,9 @@ void UIScene::SetFocusToElement(int iID)
 
 bool UIScene::mapElementsAndNames()
 {
+	// Native scenes have no SWF; nothing to map.
+	if (!swf) return true;
+
 	m_rootPath = IggyPlayerRootPath( swf );
 
 	m_funcRemoveObject = registerFastName( L"RemoveObject" );
@@ -277,6 +287,19 @@ void UIScene::loadMovie()
 {
 	EnterCriticalSection(&UIController::ms_reloadSkinCS);		// MGH - added to prevent crash loading Iggy movies while the skins were being reloaded
 	wstring moviePath = getMoviePath();
+
+	// Native (no-SWF) scenes return an empty path.  Set up dimensions from
+	// the current screen size so render() has valid extents, mark as ticked
+	// so input handling is enabled, then bail out without touching Iggy.
+	if (moviePath.empty())
+	{
+		m_renderWidth  = m_movieWidth  = (S32)ui.getScreenWidth();
+		m_renderHeight = m_movieHeight = (S32)ui.getScreenHeight();
+		m_loadedResolution = (ui.getScreenHeight() > 720.0f) ? eSceneResolution_1080 : eSceneResolution_720;
+		m_hasTickedOnce = true;
+		LeaveCriticalSection(&UIController::ms_reloadSkinCS);
+		return;
+	}
 
 #ifdef __PS3__
 	if(RenderManager.IsWidescreen())
@@ -461,7 +484,12 @@ void UIScene::tick()
 {
 	if(m_bIsReloading) return;
 	if(m_hasTickedOnce) m_bCanHandleInput = true;
-	while(IggyPlayerReadyToTick( swf ))
+	if (!swf)
+	{
+		// Native (no-SWF) scene: run timers without touching Iggy.
+		tickTimers();
+	}
+	else while(IggyPlayerReadyToTick( swf ))
 	{
 		tickTimers();
 		for(auto & it : m_controls)
@@ -655,6 +683,7 @@ IggyName UIScene::registerFastName(const wstring &name)
 	}
 	else
 	{
+		if (!getMovie()) return 0;
 		var = IggyPlayerCreateFastName ( getMovie() , (IggyUTF16 *)name.c_str() , -1 );
 		m_fastNames[name] = var;
 	}
@@ -663,6 +692,8 @@ IggyName UIScene::registerFastName(const wstring &name)
 
 void UIScene::removeControl( UIControl_Base *control, bool centreScene)
 {
+	if (!getMovie()) return;
+
 	IggyDataValue result;
 	IggyDataValue value[2];
 
@@ -692,18 +723,21 @@ void UIScene::removeControl( UIControl_Base *control, bool centreScene)
 
 void UIScene::slideLeft()
 {
+	if (!getMovie()) return;
 	IggyDataValue result;
 	IggyResult out = IggyPlayerCallMethodRS ( getMovie() , &result, IggyPlayerRootPath( getMovie() ), m_funcSlideLeft , 0 , nullptr );
 }
 
 void UIScene::slideRight()
 {
+	if (!getMovie()) return;
 	IggyDataValue result;
 	IggyResult out = IggyPlayerCallMethodRS ( getMovie() , &result, IggyPlayerRootPath( getMovie() ), m_funcSlideRight , 0 , nullptr );
 }
 
 void UIScene::doHorizontalResizeCheck()
 {
+	if (!getMovie()) return;
 	IggyDataValue result;
 	IggyResult out = IggyPlayerCallMethodRS ( getMovie() , &result, IggyPlayerRootPath( getMovie() ), m_funcHorizontalResizeCheck , 0 , nullptr );
 }
@@ -741,12 +775,15 @@ void UIScene::setOpacity(float percent)
 		if(m_bUpdateOpacity)
 			m_bUpdateOpacity = false;
 
-		IggyDataValue result;
-		IggyDataValue value[1];
-		value[0].type = IGGY_DATATYPE_number;
-		value[0].number = percent;
+		if (getMovie())
+		{
+			IggyDataValue result;
+			IggyDataValue value[1];
+			value[0].type = IGGY_DATATYPE_number;
+			value[0].number = percent;
 
-		IggyResult out = IggyPlayerCallMethodRS ( getMovie() , &result, IggyPlayerRootPath( getMovie() ), m_funcSetAlpha , 1 , value );
+			IggyResult out = IggyPlayerCallMethodRS ( getMovie() , &result, IggyPlayerRootPath( getMovie() ), m_funcSetAlpha , 1 , value );
+		}
 	}
 }
 
@@ -1000,7 +1037,7 @@ void UIScene::gainFocus()
 		updateTooltips();
 		updateComponents();
 
-		if(!m_bFocussedOnce)
+		if(!m_bFocussedOnce && getMovie())
 		{
 			IggyDataValue result;
 			IggyDataValue value[1];

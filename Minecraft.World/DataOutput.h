@@ -16,5 +16,5 @@ public:
 	virtual void writeChar(wchar_t v) = 0;
 	virtual void writeChars(const wstring& s) = 0;
 	virtual void writeUTF(const wstring& a) = 0;
-	virtual void writePlayerUID(PlayerUID player) = 0; // 4J Added
+	virtual void writePlayerUID(PlayerUID player) = 0;
 };

@@ -36,9 +36,7 @@ namespace ServerRuntime
 				return;
 			}
 
-			// Keep both identity variants because the dedicated server checks login and online XUIDs separately.
 			AppendUniqueXuid(player->getXuid(), out);
-			AppendUniqueXuid(player->getOnlineXuid(), out);
 		}
 	}
 

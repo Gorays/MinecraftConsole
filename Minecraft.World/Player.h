@@ -8,6 +8,7 @@ using namespace std;
 #include "PlayerEnderChestContainer.h"
 #include "CommandSender.h"
 #include "ScoreHolder.h"
+#include "GameUUID.h"
 
 class AbstractContainerMenu;
 class Stats;
@@ -412,11 +413,9 @@ public:
 	static wstring getCapePathFromId(DWORD capeId);
 	static unsigned int getSkinAnimOverrideBitmask(DWORD skinId);
 
-	// 4J Added
-	void setXuid(PlayerUID xuid);
-	PlayerUID getXuid()																			{ return m_xuid; }
-	void setOnlineXuid(PlayerUID xuid)															{ m_OnlineXuid = xuid; }
-	PlayerUID getOnlineXuid()																	{ return m_OnlineXuid; }
+	// Player identity — single 128-bit UUID
+	void setXuid(PlayerUID xuid)																{ m_xuid = xuid; }
+	PlayerUID getXuid() const																	{ return m_xuid; }
 
 	void setPlayerIndex(DWORD dwIndex)														{ m_playerIndex = dwIndex; }
 	DWORD getPlayerIndex()																	{ return m_playerIndex; }
@@ -430,7 +429,6 @@ public:
 	virtual void sendMessage(const wstring& message, ChatPacket::EChatPacketMessage type = ChatPacket::e_ChatCustom, int customData = -1, const wstring& additionalMessage = L"") { }
 private:
 	PlayerUID m_xuid;
-	PlayerUID m_OnlineXuid;
 
 protected:
 	bool m_bShownOnMaps;

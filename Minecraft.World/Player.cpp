@@ -138,9 +138,7 @@ Player::Player(Level *level, const wstring &name) : LivingEntity( level )
 	m_dwSkinId = 0;
 	m_dwCapeId = 0;
 
-	// 4J Added
 	m_xuid = INVALID_XUID;
-	m_OnlineXuid = INVALID_XUID;
 	//m_bShownOnMaps = true;
 	setShowOnMaps(app.GetGameHostOption(eGameHostOption_Gamertags)!=0?true:false);
 	m_bIsGuest = false;
@@ -759,16 +757,7 @@ unsigned int Player::getSkinAnimOverrideBitmask(DWORD skinId)
 	return bitmask;
 }
 
-void Player::setXuid(PlayerUID xuid)
-{
-	m_xuid = xuid;
-#ifdef _XBOX_ONE
-	// 4J Stu - For XboxOne (and probably in the future all other platforms) we store a UUID for the player to use as the owner key for tamed animals
-	// This should just be a string version of the xuid
 
-	setUUID( xuid.toString() );
-#endif
-}
 
 void Player::setCustomCape(DWORD capeId)
 {
@@ -784,7 +773,7 @@ void Player::setCustomCape(DWORD capeId)
 	}
 	else
 	{
-		MOJANG_DATA *pMojangData=app.GetMojangDataForXuid(getOnlineXuid());
+		MOJANG_DATA *pMojangData=app.GetMojangDataForXuid(getXuid());
 		if(pMojangData)
 		{
 			// Cape
@@ -898,7 +887,7 @@ void Player::ChangePlayerSkin()
 
 void Player::prepareCustomTextures()
 {
-	MOJANG_DATA *pMojangData=app.GetMojangDataForXuid(getOnlineXuid());
+	MOJANG_DATA *pMojangData=app.GetMojangDataForXuid(getXuid());
 
 	if(pMojangData)
 	{
@@ -1094,11 +1083,6 @@ void Player::die(DamageSource *source)
 	setPos(x, y, z);
 	yd = 0.1f;
 
-	// 4J - TODO need to use a xuid
-	if ( app.isXuidNotch( m_xuid ) )
-	{
-		drop(std::make_shared<ItemInstance>(Item::apple, 1), true);
-	}
 	if (!level->getGameRules()->getBoolean(GameRules::RULE_KEEPINVENTORY))
 	{
 		inventory->dropAll();
@@ -1297,6 +1281,12 @@ void Player::readAdditionalSaveData(CompoundTag *entityTag)
 
 	// 4J Added
 	m_uiGamePrivileges = entityTag->getInt(L"GamePrivileges");
+
+	if (entityTag->contains(L"GameUuidHi"))
+	{
+		m_xuid.hi = (uint64_t)entityTag->getLong(L"GameUuidHi");
+		m_xuid.lo = (uint64_t)entityTag->getLong(L"GameUuidLo");
+	}
 }
 
 void Player::addAdditonalSaveData(CompoundTag *entityTag)
@@ -1327,6 +1317,12 @@ void Player::addAdditonalSaveData(CompoundTag *entityTag)
 
 	// 4J Added
 	entityTag->putInt(L"GamePrivileges",m_uiGamePrivileges);
+
+	if (m_xuid.isValid())
+	{
+		entityTag->putLong(L"GameUuidHi", (int64_t)m_xuid.hi);
+		entityTag->putLong(L"GameUuidLo", (int64_t)m_xuid.lo);
+	}
 
 }
 

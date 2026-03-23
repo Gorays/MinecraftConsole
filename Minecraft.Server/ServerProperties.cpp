@@ -80,7 +80,9 @@ static const ServerPropertyDefault kServerPropertyDefaults[] =
 	{ "spawn-monsters", "true" },
 	{ "spawn-npcs", "true" },
 	{ "tnt", "true" },
-	{ "trust-players", "true" }
+	{ "trust-players", "true" },
+	{ "online-mode", "true" },
+	{ "auth-provider", "mojang" }
 };
 
 static std::string BoolToString(bool value)
@@ -398,6 +400,7 @@ static bool WriteServerPropertiesFile(const char *filePath, const std::unordered
 	std::string text;
 	text += "# Minecraft server properties\n";
 	text += "# Auto-generated and normalized when missing\n";
+	text += "# Currently supported auth-provider: [mojang, elyby]\n";
 
 	std::map<std::string, std::string> sortedProperties(properties.begin(), properties.end());
 	for (std::map<std::string, std::string>::const_iterator it = sortedProperties.begin(); it != sortedProperties.end(); ++it)
@@ -826,7 +829,7 @@ ServerPropertiesConfig LoadServerPropertiesConfig()
 	config.autosaveIntervalSeconds = ReadNormalizedIntProperty(&merged, "autosave-interval", kDefaultAutosaveIntervalSeconds, 5, 3600, &shouldWrite);
 
 	config.difficulty = ReadNormalizedIntProperty(&merged, "difficulty", 1, 0, 3, &shouldWrite);
-	config.gameMode = ReadNormalizedIntProperty(&merged, "gamemode", 0, 0, 1, &shouldWrite);
+	config.gameMode = ReadNormalizedIntProperty(&merged, "gamemode", 0, 0, 2, &shouldWrite);
 	config.worldSize = ReadNormalizedWorldSizeProperty(
 		&merged,
 		"world-size",
@@ -861,6 +864,14 @@ ServerPropertiesConfig LoadServerPropertiesConfig()
 	config.doTileDrops = ReadNormalizedBoolProperty(&merged, "do-tile-drops", true, &shouldWrite);
 	config.naturalRegeneration = ReadNormalizedBoolProperty(&merged, "natural-regeneration", true, &shouldWrite);
 	config.doDaylightCycle = ReadNormalizedBoolProperty(&merged, "do-daylight-cycle", true, &shouldWrite);
+	config.onlineMode = ReadNormalizedBoolProperty(&merged, "online-mode", true, &shouldWrite);
+	config.authProvider = ReadNormalizedStringProperty(&merged, "auth-provider", "mojang", 16, &shouldWrite);
+	if (config.authProvider != "mojang" && config.authProvider != "elyby")
+	{
+		config.authProvider = "mojang";
+		merged["auth-provider"] = "mojang";
+		shouldWrite = true;
+	}
 
 	config.maxBuildHeight = ReadNormalizedIntProperty(&merged, "max-build-height", 256, 64, 256, &shouldWrite);
 	config.motd = ReadNormalizedStringProperty(&merged, "motd", "A Minecraft Server", 255, &shouldWrite);

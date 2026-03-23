@@ -14,8 +14,8 @@ function(setup_asset_folder_copy TARGET_NAME ASSET_FOLDER_PAIRS)
   )
 
   # Global folder exclusions applied to every folder copy
+  # Graphics/ must not be excluded — NativeUI loads PNGs from disk
   set(ASSET_EXCLUDE_FOLDERS
-    "Graphics"
   )
 
   # Exclude platform-specific arc media files

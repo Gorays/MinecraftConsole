@@ -18,8 +18,7 @@ public:
     bool done;
 	CRITICAL_SECTION done_cs;
 
-	// 4J Stu - Added this so that we can manage UGC privileges
-	PlayerUID m_offlineXUID, m_onlineXUID;
+	PlayerUID m_xuid;
 	bool m_friendsOnlyUGC;
 
 private:

@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "../../../MCAuth/include/MCAuthManager.h"
 #include "..\..\..\Minecraft.World\Mth.h"
 #include "..\..\..\Minecraft.World\StringHelpers.h"
 #include "..\..\..\Minecraft.World\Random.h"
@@ -43,16 +44,10 @@ UIScene_MainMenu::UIScene_MainMenu(int iPad, void *initData, UILayer *parentLaye
 	m_buttons[static_cast<int>(eControl_Leaderboards)].init(IDS_LEADERBOARDS,eControl_Leaderboards);
 	m_buttons[static_cast<int>(eControl_Achievements)].init( (UIString)IDS_ACHIEVEMENTS,eControl_Achievements);
 	m_buttons[static_cast<int>(eControl_HelpAndOptions)].init(IDS_HELP_AND_OPTIONS,eControl_HelpAndOptions);
-	if(ProfileManager.IsFullVersion())
-	{
-		m_bTrialVersion=false;
-		m_buttons[static_cast<int>(eControl_UnlockOrDLC)].init(IDS_DOWNLOADABLECONTENT,eControl_UnlockOrDLC);
-	}
-	else
-	{
-		m_bTrialVersion=true;
-		m_buttons[static_cast<int>(eControl_UnlockOrDLC)].init(IDS_UNLOCK_FULL_GAME,eControl_UnlockOrDLC);
-	}
+	m_bTrialVersion = !ProfileManager.IsFullVersion();
+	// Try to restore a saved auth session (loads accounts + refreshes active in background).
+	MCAuthManager::Get().TryRestoreActiveJavaAccount();
+	m_buttons[static_cast<int>(eControl_UnlockOrDLC)].init(L"Account Manager", eControl_UnlockOrDLC);
 
 #ifndef _DURANGO
 	m_buttons[static_cast<int>(eControl_Exit)].init(app.GetString(IDS_EXIT_GAME),eControl_Exit);
@@ -181,8 +176,7 @@ void UIScene_MainMenu::handleGainFocus(bool navBack)
 		
 	if(navBack && ProfileManager.IsFullVersion())
 	{
-		// Replace the Unlock Full Game with Downloadable Content
-		m_buttons[static_cast<int>(eControl_UnlockOrDLC)].setLabel(IDS_DOWNLOADABLECONTENT);
+		m_buttons[static_cast<int>(eControl_UnlockOrDLC)].setLabel(L"Account Manager");
 	}
 
 #if TO_BE_IMPLEMENTED
@@ -355,9 +349,7 @@ void UIScene_MainMenu::handlePress(F64 controlId, F64 childId)
 	case eControl_UnlockOrDLC:
 		//CD - Added for audio
 		ui.PlayUISFX(eSFX_Press);
-
-		m_eAction=eAction_RunUnlockOrDLC;
-		signInReturnedFunc = &UIScene_MainMenu::UnlockFullGame_SignInReturned;
+		ui.NavigateToScene(m_iPad, eUIScene_MSAuth);
 		break;
 	case eControl_Exit:
 		//CD - Added for audio
@@ -1858,6 +1850,7 @@ void UIScene_MainMenu::tick()
 {
 	UIScene::tick();
 
+
 	if ( (eNavigateWhenReady >= 0) )
 	{
 		
@@ -2129,7 +2122,7 @@ void UIScene_MainMenu::LoadTrial(void)
 
 void UIScene_MainMenu::handleUnlockFullVersion()
 {
-	m_buttons[static_cast<int>(eControl_UnlockOrDLC)].setLabel(IDS_DOWNLOADABLECONTENT,true);
+	m_buttons[static_cast<int>(eControl_UnlockOrDLC)].setLabel(L"Account Manager", true);
 }
 
 

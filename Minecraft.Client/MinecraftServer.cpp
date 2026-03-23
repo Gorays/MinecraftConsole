@@ -40,6 +40,12 @@
 #endif
 #include "..\Minecraft.World\ConsoleSaveFileOriginal.h"
 #include "..\Minecraft.World\Socket.h"
+#ifdef _WINDOWS64
+#include "..\MCAuth\include\MCAuthManager.h"
+#endif
+#if defined(_WINDOWS64) && defined(MINECRAFT_SERVER_BUILD)
+#include "..\Minecraft.Server\ServerLogger.h"
+#endif
 #include "..\Minecraft.World\net.minecraft.world.entity.h"
 #include "ProgressRenderer.h"
 #include "ServerPlayer.h"
@@ -644,8 +650,49 @@ bool MinecraftServer::initServer(int64_t seed, NetworkGameInitData *initData, DW
 
 	// 4J - Unused
 	//localIp = settings->getString(L"server-ip", L"");
-	//onlineMode = settings->getBoolean(L"online-mode", true);
-	//motd = settings->getString(L"motd", L"A Minecraft Server");
+	if (ShouldUseDedicatedServerProperties())
+	{
+		onlineMode = GetDedicatedServerBool(settings, L"online-mode", true);
+		{
+			wstring wProvider = GetDedicatedServerString(settings, L"auth-provider", L"mojang");
+			authProvider = std::string(wProvider.begin(), wProvider.end());
+			if (authProvider != "mojang" && authProvider != "elyby")
+				authProvider = "mojang";
+		}
+		app.DebugPrintf("[Auth] Dedicated server: onlineMode=%d, authProvider=%s (from server.properties)\n",
+			(int)onlineMode, authProvider.c_str());
+#if defined(_WINDOWS64) && defined(MINECRAFT_SERVER_BUILD)
+		ServerRuntime::LogInfof("auth", "Dedicated server: onlineMode=%d, authProvider=%s (from server.properties)",
+			(int)onlineMode, authProvider.c_str());
+#endif
+	}
+	else
+	{
+#ifdef _WINDOWS64
+		// Embedded server (singleplayer/LAN): derive from whether we have an online account
+		auto& mgr = MCAuthManager::Get();
+		bool isLoggedIn = mgr.IsJavaLoggedIn();
+		bool hasToken = !mgr.GetJavaSession().accessToken.empty();
+		onlineMode = isLoggedIn && hasToken;
+		// Derive auth provider from active account
+		{
+			auto accounts = mgr.GetJavaAccounts();
+			int acctIdx = mgr.GetSlot(0).accountIndex.load();
+			if (acctIdx >= 0 && acctIdx < (int)accounts.size())
+				authProvider = accounts[acctIdx].authProvider;
+			else
+				authProvider = "mojang";
+		}
+		app.DebugPrintf("[Auth] Embedded server: IsJavaLoggedIn=%d, hasAccessToken=%d -> onlineMode=%d, authProvider=%s\n",
+			(int)isLoggedIn, (int)hasToken, (int)onlineMode, authProvider.c_str());
+#else
+		// Console embedded servers: auth handled by platform (PSN/Xbox Live), not MCAuth
+		onlineMode = false;
+		authProvider = "mojang";
+		app.DebugPrintf("[Auth] Embedded server (console): onlineMode=false\n");
+#endif
+	}
+	//motd = settings->getString(L"motd", L"A Minecraft Server"); 
 	//motd.replace('�', '$');
 
 	setAnimals(GetDedicatedServerBool(settings, L"spawn-animals", true));

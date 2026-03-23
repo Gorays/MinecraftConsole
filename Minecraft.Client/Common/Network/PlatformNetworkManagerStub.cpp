@@ -5,7 +5,7 @@
 #include "..\..\Xbox\Network\NetworkPlayerXbox.h"
 #ifdef _WINDOWS64
 #include "..\..\Windows64\Network\WinsockNetLayer.h"
-#include "..\..\Windows64\Windows64_Xuid.h"
+#include "..\..\Windows64\Windows64_Uuid.h"
 #include "..\..\Minecraft.h"
 #include "..\..\User.h"
 #include "..\..\MinecraftServer.h"
@@ -332,7 +332,7 @@ bool CPlatformNetworkManagerStub::AddLocalPlayerByUserIndex( int userIndex )
 bool CPlatformNetworkManagerStub::RemoveLocalPlayerByUserIndex( int userIndex )
 {
 #ifdef _WINDOWS64
-	if (userIndex > 0 && userIndex < XUSER_MAX_COUNT && !m_pIQNet->IsHost())
+	if (userIndex > 0 && userIndex < XUSER_MAX_COUNT)
 	{
 		IQNetPlayer* qp = &IQNet::m_player[userIndex];
 
@@ -343,7 +343,15 @@ bool CPlatformNetworkManagerStub::RemoveLocalPlayerByUserIndex( int userIndex )
 		}
 
 		// Close the split-screen TCP connection and reset WinsockNetLayer state
-		WinsockNetLayer::CloseSplitScreenConnection(userIndex);
+		if (!m_pIQNet->IsHost())
+			WinsockNetLayer::CloseSplitScreenConnection(userIndex);
+
+		// Release Mojang skin memory texture for this slot
+		if (!app.m_mojangSkinKey[userIndex].empty())
+		{
+			app.RemoveMemoryTextureFile(app.m_mojangSkinKey[userIndex]);
+			app.m_mojangSkinKey[userIndex].clear();
+		}
 
 		// Clear the IQNet slot so it can be reused on rejoin
 		qp->m_smallId = 0;
@@ -418,7 +426,7 @@ bool CPlatformNetworkManagerStub::_LeaveGame(bool bMigrateHost, bool bLeaveRoom)
 	return true;
 }
 
-void CPlatformNetworkManagerStub::HostGame(int localUsersMask, bool bOnlineGame, bool bIsPrivate, unsigned char publicSlots /*= MINECRAFT_NET_MAX_PLAYERS*/, unsigned char privateSlots /*= 0*/)
+void CPlatformNetworkManagerStub::HostGame(int localUsersMask, bool bOnlineGame, bool bIsPrivate, int publicSlots /*= MINECRAFT_NET_MAX_PLAYERS*/, int privateSlots /*= 0*/)
 {
 // #ifdef _XBOX
 	// 4J Stu - We probably did this earlier as well, but just to be sure!
@@ -437,9 +445,8 @@ void CPlatformNetworkManagerStub::HostGame(int localUsersMask, bool bOnlineGame,
 #ifdef _WINDOWS64
 	IQNet::m_player[0].m_smallId = 0;
 	IQNet::m_player[0].m_isRemote = false;
-	// world host is pinned to legacy host XUID to keep old player data compatibility.
 	IQNet::m_player[0].m_isHostPlayer = true;
-	IQNet::m_player[0].m_resolvedXuid = Win64Xuid::GetLegacyEmbeddedHostXuid();
+	IQNet::m_player[0].m_resolvedXuid = INVALID_XUID;
 	IQNet::s_playerCount = 1;
 #endif
 
@@ -482,7 +489,7 @@ void CPlatformNetworkManagerStub::HostGame(int localUsersMask, bool bOnlineGame,
 //#endif
 }
 
-void CPlatformNetworkManagerStub::_HostGame(int usersMask, unsigned char publicSlots /*= MINECRAFT_NET_MAX_PLAYERS*/, unsigned char privateSlots /*= 0*/)
+void CPlatformNetworkManagerStub::_HostGame(int usersMask, int publicSlots /*= MINECRAFT_NET_MAX_PLAYERS*/, int privateSlots /*= 0*/)
 {
 }
 
@@ -511,8 +518,7 @@ int CPlatformNetworkManagerStub::JoinGame(FriendSessionInfo* searchResult, int l
 	IQNet::m_player[0].m_smallId = 0;
 	IQNet::m_player[0].m_isRemote = true;
 	IQNet::m_player[0].m_isHostPlayer = true;
-	// Remote host still maps to legacy host XUID in mixed old/new sessions.
-	IQNet::m_player[0].m_resolvedXuid = Win64Xuid::GetLegacyEmbeddedHostXuid();
+	IQNet::m_player[0].m_resolvedXuid = INVALID_XUID; // Will be set when host identity is received
 	wcsncpy_s(IQNet::m_player[0].m_gamertag, 32, searchResult->data.hostName, _TRUNCATE);
 
 	WinsockNetLayer::StopDiscovery();
@@ -528,8 +534,7 @@ int CPlatformNetworkManagerStub::JoinGame(FriendSessionInfo* searchResult, int l
 	IQNet::m_player[localSmallId].m_smallId = localSmallId;
 	IQNet::m_player[localSmallId].m_isRemote = false;
 	IQNet::m_player[localSmallId].m_isHostPlayer = false;
-	// Local non-host identity is the persistent uid.dat XUID.
-	IQNet::m_player[localSmallId].m_resolvedXuid = Win64Xuid::ResolvePersistentXuid();
+	IQNet::m_player[localSmallId].m_resolvedXuid = INVALID_XUID;
 
 	Minecraft* pMinecraft = Minecraft::GetInstance();
 	wcscpy_s(IQNet::m_player[localSmallId].m_gamertag, 32, pMinecraft->user->name.c_str());
@@ -789,7 +794,9 @@ wstring CPlatformNetworkManagerStub::GatherRTTStats()
 
 	for(unsigned int i = 0; i < GetPlayerCount(); ++i)
 	{
-		IQNetPlayer *pQNetPlayer = static_cast<NetworkPlayerXbox *>(GetPlayerByIndex(i))->GetQNetPlayer();
+		INetworkPlayer* np = GetPlayerByIndex(i);
+		if (np == nullptr) continue;
+		IQNetPlayer *pQNetPlayer = static_cast<NetworkPlayerXbox *>(np)->GetQNetPlayer();
 
 		if(!pQNetPlayer->IsLocal())
 		{
@@ -972,6 +979,8 @@ void CPlatformNetworkManagerStub::removeNetworkPlayer(IQNetPlayer *pQNetPlayer)
     {
 		if( *it == pNetworkPlayer )
 		{
+			delete *it;
+			pQNetPlayer->SetCustomDataValue(0);
 			currentNetworkPlayers.erase(it);
 			return;
 		}

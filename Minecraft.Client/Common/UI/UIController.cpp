@@ -127,6 +127,27 @@ this, Iggy allows us to install a callback that will be called
 any time ActionScript code calls trace. */
 static void RADLINK TraceCallback(void *user_callback_data, Iggy *player, char const *utf8_string, S32 length_in_bytes)
 {
+	if (length_in_bytes <= 0 || utf8_string == nullptr) return;
+
+	// Suppress per-frame HUD repositioning trace from ActionScript.
+	// The SWF emits "iSceneWidth = ..." every frame — skip any line containing it.
+	for (S32 i = 0; i <= length_in_bytes - 4; ++i) {
+		if (utf8_string[i] == 'i' && utf8_string[i+1] == 'S' &&
+		    utf8_string[i+2] == 'c' && utf8_string[i+3] == 'e')
+			return;
+	}
+
+	// Also skip whitespace-only traces (newlines, spaces)
+	bool hasContent = false;
+	for (S32 i = 0; i < length_in_bytes; ++i) {
+		char c = utf8_string[i];
+		if (c != ' ' && c != '\t' && c != '\n' && c != '\r' && c != '\0') {
+			hasContent = true;
+			break;
+		}
+	}
+	if (!hasContent) return;
+
 	app.DebugPrintf(app.USER_UI, (char *)utf8_string);
 }
 

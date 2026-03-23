@@ -110,6 +110,28 @@ public:
 	DisconnectPacket::eDisconnectReason m_connectionFailedReason[XUSER_MAX_COUNT];
 	ClientConnection *m_pendingLocalConnections[XUSER_MAX_COUNT];
 
+#ifdef _WINDOWS64
+	// Splitscreen join state machine per slot.
+	// Centralizes the auth UI lifecycle that was previously tracked
+	// via two independent booleans (m_splitscreenAuthPending/Done).
+	enum class ESplitJoinState : uint8_t {
+		Idle,           // slot free, ready for Start press to initiate join
+		AuthUI,         // account picker UI is open, block game loop join
+		AuthDone,       // user picked an account, game loop should call addLocalPlayer
+	};
+	ESplitJoinState m_splitJoinState[XUSER_MAX_COUNT] = {};
+
+	void setSplitAuthOpened(int i)   { m_splitJoinState[i] = ESplitJoinState::AuthUI; }
+	void setSplitAuthCompleted(int i){ m_splitJoinState[i] = ESplitJoinState::AuthDone; }
+	void setSplitAuthCancelled(int i){ m_splitJoinState[i] = ESplitJoinState::Idle; }
+	void resetSplitJoinState(int i)  { m_splitJoinState[i] = ESplitJoinState::Idle; }
+	bool isAnySplitAuthUIOpen() const {
+		for (int i = 0; i < XUSER_MAX_COUNT; ++i)
+			if (m_splitJoinState[i] == ESplitJoinState::AuthUI) return true;
+		return false;
+	}
+#endif
+
 	bool addLocalPlayer(int idx); // Re-arrange the screen and start the connection
 	void addPendingLocalConnection(int idx, ClientConnection *connection);
 	void connectionDisconnected(int idx, DisconnectPacket::eDisconnectReason reason) { m_connectionFailed[idx] = true; m_connectionFailedReason[idx] = reason; }
@@ -179,7 +201,7 @@ private:
 	int rightClickDelay;
 public:
 	// 4J- this should really be in localplayer
-	StatsCounter* stats[4];
+	StatsCounter* stats[XUSER_MAX_COUNT];
 
 private:
 	wstring connectToIp;

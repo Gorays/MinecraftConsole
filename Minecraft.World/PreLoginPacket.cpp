@@ -80,7 +80,7 @@ void PreLoginPacket::read(DataInputStream *dis) //throws IOException
 	m_hostIndex = dis->readByte();
 	
 	INT texturePackId = dis->readInt();
-	m_texturePackId = *(DWORD *)&texturePackId;
+	m_texturePackId = static_cast<DWORD>(texturePackId);
 
 	// Set the name of the map so we can check it for players banned lists
 	app.SetUniqueMapName((char *)m_szUniqueSaveName);
@@ -115,7 +115,9 @@ void PreLoginPacket::handle(PacketListener *listener)
 	listener->handlePreLogin(shared_from_this());
 }
 
-int PreLoginPacket::getEstimatedSize() 
+int PreLoginPacket::getEstimatedSize()
 {
-	return 4 + 4 + static_cast<int>(loginKey.length()) + 4 +14 + 4 + 1 + 4;
+	return 2 + 2 + static_cast<int>(loginKey.length()) + 1 + 4 + 1 +
+	       (static_cast<int>(m_dwPlayerCount) * static_cast<int>(sizeof(PlayerUID))) +
+	       14 + 4 + 1 + 4;
 }

@@ -69,6 +69,7 @@ void DataOutputStream::close()
 void DataOutputStream::writeByte(byte a)
 {
 	stream->write( a );
+	written += 1;
 }
 
 //Converts the double argument to a long using the doubleToLongBits method in class Double,
@@ -81,8 +82,6 @@ void DataOutputStream::writeDouble(double a)
 	int64_t bits = Double::doubleToLongBits( a );
 
 	writeLong( bits );
-	// TODO 4J Stu - Error handling?
-	written += 8;
 }
 
 //Converts the float argument to an int using the floatToIntBits method in class Float,
@@ -95,8 +94,6 @@ void DataOutputStream::writeFloat(float a)
 	int bits = Float::floatToIntBits( a );
 
 	writeInt( bits );
-	// TODO 4J Stu - Error handling?
-	written += 4;
 }
 
 //Writes an int to the underlying output stream as four bytes, high byte first. If no exception is thrown, the counter written is incremented by 4.
@@ -127,7 +124,7 @@ void DataOutputStream::writeLong(int64_t a)
 	stream->write( (a >> 8) & 0xff );
 	stream->write( a & 0xff );
 	// TODO 4J Stu - Error handling?
-	written += 4;
+	written += 8;
 }
 
 //Writes a short to the underlying output stream as two bytes, high byte first.
@@ -262,15 +259,8 @@ void DataOutputStream::writeUTF(const wstring& str)
 	delete[] bytearr.data;
 }
 
-// 4J Added
 void DataOutputStream::writePlayerUID(PlayerUID player)
 {
-#if defined(__PS3__) || defined(__ORBIS__) || defined (__PSVITA__)
-	for(int idPos=0;idPos<sizeof(PlayerUID); idPos++)
-		writeByte(((char*)&player)[idPos]);
-#elif defined(_DURANGO)
-	writeUTF(player.toString());
-#else
-	writeLong(player);
-#endif // PS3
+	writeLong(player.hi);
+	writeLong(player.lo);
 }

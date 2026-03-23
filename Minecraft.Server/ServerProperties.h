@@ -74,6 +74,11 @@ namespace ServerRuntime
 		bool naturalRegeneration;
 		bool doDaylightCycle;
 
+		/** `online-mode` — require Mojang session verification */
+		bool onlineMode;
+		/** `auth-provider` — which auth provider to use: "mojang" or "elyby" */
+		std::string authProvider = "mojang";
+
 		/** other MinecraftServer runtime settings */
 		int maxBuildHeight;
 		std::string levelType;

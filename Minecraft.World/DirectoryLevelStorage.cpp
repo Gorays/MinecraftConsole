@@ -57,7 +57,7 @@ void _MapDataMappings::setMapping(int id, PlayerUID xuid, int dimension)
 	const int offset = (2*(id%4));
 
 	// Reset it first
-	dimensions[id>>2] &= ~( 2 << offset );
+	dimensions[id>>2] &= ~( 3 << offset );
 	switch(dimension)
 	{
 	case 0: // Overworld
@@ -78,11 +78,11 @@ void _MapDataMappings::setMapping(int id, PlayerUID xuid, int dimension)
 	}
 }
 
-// Old version the only used 1 bit for dimension indexing
+// Old version that only used 1 bit for dimension indexing (legacy 64-bit XUIDs)
 _MapDataMappings_old::_MapDataMappings_old()
 {
 #ifndef _DURANGO
-	ZeroMemory(xuids,sizeof(PlayerUID)*MAXIMUM_MAP_SAVE_DATA);
+	ZeroMemory(xuids,sizeof(uint64_t)*MAXIMUM_MAP_SAVE_DATA);
 #endif
 	ZeroMemory(dimensions,sizeof(byte)*(MAXIMUM_MAP_SAVE_DATA/8));
 }
@@ -92,7 +92,7 @@ int _MapDataMappings_old::getDimension(int id)
 	return dimensions[id>>3] & (128 >> (id%8) ) ? -1 : 0;
 }
 
-void _MapDataMappings_old::setMapping(int id, PlayerUID xuid, int dimension)
+void _MapDataMappings_old::setMapping(int id, uint64_t xuid, int dimension)
 {
 	xuids[id] = xuid;
 	if( dimension == 0 )
@@ -140,7 +140,6 @@ void DirectoryLevelStorage::PlayerMappings::writeMappings(DataOutputStream *dos)
 	dos->writeInt(m_mappings.size());
 	for (const auto& it : m_mappings )
 	{
-		app.DebugPrintf("    -- %lld (0x%016llx) = %d\n", it.first, it.first, it.second);
 		dos->writeLong(it.first);
 		dos->writeInt(it.second);
 	}
@@ -149,12 +148,12 @@ void DirectoryLevelStorage::PlayerMappings::writeMappings(DataOutputStream *dos)
 void DirectoryLevelStorage::PlayerMappings::readMappings(DataInputStream *dis)
 {
 	const int count = dis->readInt();
-	for(unsigned int i = 0; i < count; ++i)
+	const unsigned int safeCount = (count < 0 || count > 10000) ? 0 : static_cast<unsigned int>(count);
+	for(unsigned int i = 0; i < safeCount; ++i)
 	{
 		int64_t index = dis->readLong();
 		const int id = dis->readInt();
 		m_mappings[index] = id;
-		app.DebugPrintf("    -- %lld (0x%016llx) = %d\n", index, index, id);
 	}
 }
 #endif
@@ -280,15 +279,10 @@ LevelData *DirectoryLevelStorage::prepareLevel()
 			ByteArrayInputStream bais(data);
 			DataInputStream dis(&bais);
 			const int count = dis.readInt();
-			app.DebugPrintf("Loading %d mappings\n", count);
-			for(unsigned int i = 0; i < count; ++i)
+			const unsigned int safeCount = (count < 0 || count > 10000) ? 0 : static_cast<unsigned int>(count);
+			for(unsigned int i = 0; i < safeCount; ++i)
 			{
 				PlayerUID playerUid = dis.readPlayerUID();
-#ifdef _WINDOWS64
-				app.DebugPrintf("  -- %d\n", playerUid);
-#else
-				app.DebugPrintf("  -- %ls\n", playerUid.toString().c_str());
-#endif
 				m_playerMappings[playerUid].readMappings(&dis);
 			}
 			dis.readFully(m_usedMappings);
@@ -296,7 +290,9 @@ LevelData *DirectoryLevelStorage::prepareLevel()
 
 			if(getSaveFile()->getSaveVersion() < END_DIMENSION_MAP_MAPPINGS_SAVE_VERSION)
 			{
+				// Very old format: 64-bit XUIDs + 1-bit dimension indexing
 				MapDataMappings_old oldMapDataMappings;
+				ZeroMemory(&oldMapDataMappings, sizeof(oldMapDataMappings));
 				getSaveFile()->readFile(	fileEntry,
 					&oldMapDataMappings, // data buffer
 					sizeof(MapDataMappings_old), // number of bytes to read
@@ -306,17 +302,58 @@ LevelData *DirectoryLevelStorage::prepareLevel()
 
 				for(unsigned int i = 0; i < MAXIMUM_MAP_SAVE_DATA; ++i)
 				{
-					m_saveableMapDataMappings.setMapping(i,oldMapDataMappings.xuids[i],oldMapDataMappings.getDimension(i));
+					// Migrate 64-bit XUID to 128-bit UUID: put old value in hi, lo=0
+					GameUUID migrated;
+					migrated.hi = oldMapDataMappings.xuids[i];
+					migrated.lo = 0;
+					m_saveableMapDataMappings.setMapping(i, migrated, oldMapDataMappings.getDimension(i));
 				}
 			}
 			else
 			{
-				getSaveFile()->readFile(	fileEntry,
-					&m_saveableMapDataMappings, // data buffer
-					sizeof(MapDataMappings), // number of bytes to read
-					&NumberOfBytesRead // number of bytes read
-					);
-				assert( NumberOfBytesRead == sizeof(MapDataMappings) );
+				// Try to detect whether this is old 64-bit or new 128-bit format
+				// by comparing file size against expected struct sizes
+				DWORD fileSize = fileEntry->getFileSize();
+				DWORD expectedNew = sizeof(MapDataMappings);
+				DWORD expectedLegacy64 = sizeof(MapDataMappings_legacy64);
+
+				if (fileSize == expectedNew)
+				{
+					// New 128-bit format
+					getSaveFile()->readFile(	fileEntry,
+						&m_saveableMapDataMappings,
+						sizeof(MapDataMappings),
+						&NumberOfBytesRead
+						);
+					assert( NumberOfBytesRead == sizeof(MapDataMappings) );
+				}
+				else if (fileSize == expectedLegacy64 || fileSize > 0)
+				{
+					// Legacy 64-bit format — migrate
+					MapDataMappings_legacy64 legacy;
+					ZeroMemory(&legacy, sizeof(legacy));
+					getSaveFile()->readFile(	fileEntry,
+						&legacy,
+						(fileSize < sizeof(legacy)) ? fileSize : sizeof(legacy),
+						&NumberOfBytesRead
+						);
+
+					for(unsigned int i = 0; i < MAXIMUM_MAP_SAVE_DATA; ++i)
+					{
+						GameUUID migrated;
+						migrated.hi = legacy.xuids[i];
+						migrated.lo = 0;
+						// Decode raw 2-bit value to Minecraft dimension ID
+						int rawDim = (legacy.dimensions[i>>2] >> (2*(i%4))) & 3;
+						int dimension = 0;
+						switch (rawDim) {
+						case 1: dimension = -1; break;  // Nether
+						case 2: dimension = 1; break;   // End
+						default: break;
+						}
+						m_saveableMapDataMappings.setMapping(i, migrated, dimension);
+					}
+				}
 			}
 
 			memcpy(&m_mapDataMappings,&m_saveableMapDataMappings,sizeof(MapDataMappings));
@@ -398,7 +435,7 @@ void DirectoryLevelStorage::save(shared_ptr<Player> player)
 #elif defined(_DURANGO)
 		ConsoleSavePath realFile = ConsoleSavePath( playerDir.getName() + player->getXuid().toString() + L".dat" );
 #else
-		const ConsoleSavePath realFile = ConsoleSavePath( playerDir.getName() + std::to_wstring( player->getXuid() ) + L".dat" );
+		const ConsoleSavePath realFile = ConsoleSavePath( playerDir.getName() + player->getXuid().toWDashed() + L".dat" );
 #endif
 		// If saves are disabled (e.g. because we are writing the save buffer to disk) then cache this player data
 		if(StorageManager.GetSaveDisabled())
@@ -447,7 +484,7 @@ CompoundTag *DirectoryLevelStorage::loadPlayerDataTag(PlayerUID xuid)
 #elif defined(_DURANGO)
 	ConsoleSavePath realFile = ConsoleSavePath( playerDir.getName() + xuid.toString() + L".dat" );
 #else
-	const ConsoleSavePath realFile = ConsoleSavePath( playerDir.getName() + std::to_wstring( xuid ) + L".dat" );
+	const ConsoleSavePath realFile = ConsoleSavePath( playerDir.getName() + xuid.toWDashed() + L".dat" );
 #endif
 	const auto it = m_cachedSaveData.find(realFile.getName());
 	if(it != m_cachedSaveData.end() )
@@ -640,6 +677,28 @@ int DirectoryLevelStorage::getAuxValueForMap(PlayerUID xuid, int dimension, int 
 			mapId = i;
 		}
 	}
+
+	// Fallback: match migrated entries where lo==0 (old 64-bit XUID stored as {xuid, 0})
+	// and update them in-place to the player's full new UUID.
+	if (!foundMapping)
+	{
+		for(unsigned int i = 0; i < MAXIMUM_MAP_SAVE_DATA; ++i)
+		{
+			if(m_mapDataMappings.xuids[i].hi == xuid.hi &&
+			   m_mapDataMappings.xuids[i].lo == 0 &&
+			   xuid.lo != 0 &&
+			   m_mapDataMappings.getDimension(i) == dimension)
+			{
+				// Update the migrated entry to the full UUID
+				m_mapDataMappings.setMapping(i, xuid, dimension);
+				m_saveableMapDataMappings.setMapping(i, xuid, dimension);
+				foundMapping = true;
+				mapId = i;
+				break;
+			}
+		}
+	}
+
 	if( !foundMapping && mapId >= 0 && mapId < MAXIMUM_MAP_SAVE_DATA )
 	{
 		m_mapDataMappings.setMapping(mapId, xuid, dimension);
@@ -681,14 +740,8 @@ void DirectoryLevelStorage::saveMapIdLookup()
 		ByteArrayOutputStream baos;
 		DataOutputStream dos(&baos);
 		dos.writeInt(m_playerMappings.size());
-		app.DebugPrintf("Saving %d mappings\n", m_playerMappings.size());
 		for ( auto& it : m_playerMappings )
 		{
-#ifdef _WINDOWS64
-			app.DebugPrintf("  -- %d\n", it.first);
-#else
-			app.DebugPrintf("  -- %ls\n", it.first.toString().c_str());
-#endif
 			dos.writePlayerUID(it.first);
 			it.second.writeMappings(&dos);
 		}

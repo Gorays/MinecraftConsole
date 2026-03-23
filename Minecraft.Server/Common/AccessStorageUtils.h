@@ -2,6 +2,7 @@
 
 #include "FileUtils.h"
 #include "StringUtils.h"
+#include "..\..\Minecraft.World\GameUUID.h"
 
 #include "..\vendor\nlohmann\json.hpp"
 
@@ -53,19 +54,21 @@ namespace ServerRuntime
 				return "";
 			}
 
-			unsigned long long numericXuid = 0;
-			if (StringUtils::TryParseUnsignedLongLong(trimmed, &numericXuid))
+			// Try parsing as a dashed 128-bit UUID (standard format)
+			GameUUID parsed = GameUUID::fromDashed(trimmed);
+			if (parsed.isValid())
 			{
-				if (numericXuid == 0ULL)
-				{
-					return "";
-				}
-
-				char buffer[32] = {};
-				sprintf_s(buffer, sizeof(buffer), "0x%016llx", numericXuid);
-				return buffer;
+				return parsed.toDashed();
 			}
 
+			// Try parsing as an undashed 128-bit UUID
+			parsed = GameUUID::fromUndashed(trimmed);
+			if (parsed.isValid())
+			{
+				return parsed.toDashed();
+			}
+
+			// Fallback: lowercase whatever was passed (e.g. player names in legacy files)
 			return StringUtils::ToLowerAscii(trimmed);
 		}
 

@@ -18,7 +18,8 @@
 #include "..\Minecraft.World\ArrayWithLength.h"
 #include "..\Minecraft.World\net.minecraft.network.packet.h"
 #include "..\Minecraft.World\net.minecraft.network.h"
-#include "Windows64\Windows64_Xuid.h"
+#include "..\Minecraft.World\GameUUID.h"
+#include "Windows64\Windows64_Uuid.h"
 #ifdef _WINDOWS64
 #include "Windows64\Network\WinsockNetLayer.h"
 #endif
@@ -90,6 +91,9 @@ bool PlayerList::placeNewPlayer(Connection *connection, shared_ptr<ServerPlayer>
 
 	bool newPlayer = playerTag == nullptr;
 
+	// UUID is now set by PendingConnection::handleAcceptedLogin using the
+	// server-verified m_authUuid — do NOT trust packet->m_mojangUuid (client-supplied).
+
 	player->setLevel(server->getLevel(player->dimension));
 	player->gameMode->setLevel(static_cast<ServerLevel *>(player->level));
 
@@ -107,7 +111,7 @@ bool PlayerList::placeNewPlayer(Connection *connection, shared_ptr<ServerPlayer>
 	{
 		if( networkPlayer != nullptr )
 		{
-			((NetworkPlayerSony *)networkPlayer)->SetUID( packet->m_onlineXuid );
+			((NetworkPlayerSony *)networkPlayer)->SetUID( packet->m_xuid );
 		}
 	}
 #endif
@@ -213,7 +217,7 @@ bool PlayerList::placeNewPlayer(Connection *connection, shared_ptr<ServerPlayer>
 			wprintf(L"Sending texture packet to get custom skin %ls from player %ls\n",player->customTextureUrl2.c_str(), player->name.c_str());
 #endif
             playerConnection->send(std::make_shared<TexturePacket>(
-                player->customTextureUrl,
+                player->customTextureUrl2,
                 nullptr,
                 static_cast<DWORD>(0)
                 ));
@@ -244,8 +248,7 @@ bool PlayerList::placeNewPlayer(Connection *connection, shared_ptr<ServerPlayer>
 
 	// 4J Added to store UGC settings
 	playerConnection->m_friendsOnlyUGC = packet->m_friendsOnlyUGC;
-	playerConnection->m_offlineXUID = packet->m_offlineXuid;
-	playerConnection->m_onlineXUID = packet->m_onlineXuid;
+	playerConnection->m_xuid = packet->m_xuid;
 
 	// This player is now added to the list, so incrementing this value invalidates all previous PreLogin packets
 	if(packet->m_friendsOnlyUGC) ++server->m_ugcPlayersVersion;
@@ -536,7 +539,15 @@ if (player->riding != nullptr)
 	{
 		players.erase(it);
 	}
-	//broadcastAll(shared_ptr<PlayerInfoPacket>( new PlayerInfoPacket(player->name, false, 9999) ) );
+	// Notify all remaining clients that this player left.
+	// The original PlayerInfoPacket removal was commented out (repurposed by 4J).
+	// Send a RemoveEntitiesPacket so clients remove the player entity from their world
+	// and from the tab/player list display.
+	{
+		intArray ids(1);
+		ids[0] = player->entityId;
+		broadcastAll(std::make_shared<RemoveEntitiesPacket>(ids));
+	}
 
 	removePlayerFromReceiving(player);
 	player->connection = nullptr;		// Must remove reference to connection, or else there is a circular dependency
@@ -547,7 +558,7 @@ if (player->riding != nullptr)
 	saveAll(nullptr,false);
 }
 
-shared_ptr<ServerPlayer> PlayerList::getPlayerForLogin(PendingConnection *pendingConnection, const wstring& userName, PlayerUID xuid, PlayerUID onlineXuid)
+shared_ptr<ServerPlayer> PlayerList::getPlayerForLogin(PendingConnection *pendingConnection, const wstring& userName, PlayerUID xuid)
 {
 	if (players.size() >= (unsigned int)maxPlayers)
 	{
@@ -556,27 +567,7 @@ shared_ptr<ServerPlayer> PlayerList::getPlayerForLogin(PendingConnection *pendin
 	}
 	shared_ptr<ServerPlayer> player = std::make_shared<ServerPlayer>(server, server->getLevel(0), userName, new ServerPlayerGameMode(server->getLevel(0)));
 	player->gameMode->player = player; // 4J added as had to remove this assignment from ServerPlayer ctor
-	player->setXuid( xuid ); // 4J Added
-	player->setOnlineXuid( onlineXuid ); // 4J Added
-#ifdef _WINDOWS64
-	{
-		// Use packet-supplied identity from LoginPacket.
-		// Do not recompute from name here: mixed-version clients must stay compatible.
-		INetworkPlayer* np = pendingConnection->connection->getSocket()->getPlayer();
-		if (np != nullptr)
-		{
-			player->setOnlineXuid(np->GetUID());
-
-			// Backward compatibility: when Minecraft.Client is hosting, keep the first
-			// host player on the legacy embedded host XUID (base + 0).
-			// This preserves pre-migration host playerdata in existing worlds.
-			if (np->IsHost())
-			{
-				player->setXuid(Win64Xuid::GetLegacyEmbeddedHostXuid());
-			}
-		}
-	}
-#endif
+	player->setXuid( xuid );
 	// Work out the base server player settings
 	INetworkPlayer *networkPlayer = pendingConnection->connection->getSocket()->getPlayer();
 	if(networkPlayer != nullptr && !networkPlayer->IsHost())
@@ -664,7 +655,6 @@ shared_ptr<ServerPlayer> PlayerList::respawn(shared_ptr<ServerPlayer> serverPlay
 	DWORD playerIndex = serverPlayer->getPlayerIndex();
 
 	PlayerUID playerXuid = serverPlayer->getXuid();
-	PlayerUID playerOnlineXuid = serverPlayer->getOnlineXuid();
 
 	shared_ptr<ServerPlayer> player = std::make_shared<ServerPlayer>(server, server->getLevel(serverPlayer->dimension), serverPlayer->getName(), new ServerPlayerGameMode(server->getLevel(serverPlayer->dimension)));
 	player->connection = serverPlayer->connection;
@@ -676,7 +666,6 @@ shared_ptr<ServerPlayer> PlayerList::respawn(shared_ptr<ServerPlayer> serverPlay
 	}
 	player->gameMode->player = player; // 4J added as had to remove this assignment from ServerPlayer ctor
 	player->setXuid( playerXuid ); // 4J Added
-	player->setOnlineXuid( playerOnlineXuid ); // 4J Added
 
 	// 4J Stu - Don't reuse the id. If we do, then the player can be re-added after being removed, but the add packet gets sent before the remove packet
 	//player->entityId = serverPlayer->entityId;
@@ -686,6 +675,8 @@ shared_ptr<ServerPlayer> PlayerList::respawn(shared_ptr<ServerPlayer> serverPlay
 	player->setPlayerIndex( playerIndex );
 	player->setCustomSkin( serverPlayer->getCustomSkin() );
 	player->setCustomCape( serverPlayer->getCustomCape() );
+	player->customTextureUrl = serverPlayer->customTextureUrl;
+	player->customTextureUrl2 = serverPlayer->customTextureUrl2;
 	player->setPlayerGamePrivilege(Player::ePlayerGamePrivilege_All, serverPlayer->getAllPlayerGamePrivileges());
 	player->gameMode->setGameRules( serverPlayer->gameMode->getGameRules() );
 	player->dimension = targetDimension;
@@ -1012,6 +1003,12 @@ void PlayerList::tick()
 		}
 
 #ifdef _WINDOWS64
+		// Kill any zombie PendingConnections that still reference this smallId.
+		// Their Socket::getPlayer() resolves by smallId, so if we recycle the id
+		// before they are gone, a stale timeout would disconnect the new player.
+		if (server->connection != nullptr)
+			server->connection->closePendingConnectionsBySmallId(smallId);
+
 		// The old Connection's read/write threads are now dead (disconnect waits
 		// for them). Safe to recycle the smallId — no stale write thread can
 		// resolve getPlayer() to a new connection that reuses this slot.
@@ -1039,7 +1036,7 @@ void PlayerList::tick()
 				for(unsigned int i = 0; i < players.size(); i++)
 				{
 					shared_ptr<ServerPlayer> p = players.at(i);
-					PlayerUID playersXuid = p->getOnlineXuid();
+					PlayerUID playersXuid = p->getXuid();
 					if (p != nullptr && ProfileManager.AreXUIDSEqual(playersXuid, xuid ) )
 					{
 						player = p;
@@ -1049,7 +1046,7 @@ void PlayerList::tick()
 
 				if (player != nullptr)
 				{
-					m_bannedXuids.push_back( player->getOnlineXuid() );
+					m_bannedXuids.push_back( player->getXuid() );
 					// 4J Stu - If we have kicked a player, make sure that they have no privileges if they later try to join the world when trust players is off
 					player->enableAllPlayerPrivileges( false );
 					player->connection->setWasKicked();
@@ -1062,7 +1059,7 @@ void PlayerList::tick()
 	LeaveCriticalSection(&m_kickPlayersCS);
 
 	// Check our receiving players, and if they are dead see if we can replace them
-	for(unsigned int dim = 0; dim < 2; ++dim)
+	for(unsigned int dim = 0; dim < DIMENSION_COUNT; ++dim)
 	{
 		for(unsigned int i = 0; i < receiveAllPlayers[dim].size(); ++i)
 		{
@@ -1160,7 +1157,7 @@ shared_ptr<ServerPlayer> PlayerList::getPlayer(PlayerUID uid)
 	for (unsigned int i = 0; i < players.size(); i++)
 	{
 		shared_ptr<ServerPlayer> p = players[i];
-		if (p->getXuid() == uid || p->getOnlineXuid() == uid)	// 4J - used to be case insensitive (using equalsIgnoreCase) - imagine we'll be shifting to XUIDs anyway
+		if (p->getXuid() == uid)
 		{
 			return p;
 		}

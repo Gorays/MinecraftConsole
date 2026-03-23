@@ -19,7 +19,7 @@ public:
 		WCHAR wNameXUID[32] = L"";
 		WCHAR wNameSkin[32] = L"";
 		WCHAR wNameCloak[32] = L"";
-		PlayerUID xuid=0LL;
+		PlayerUID xuid = INVALID_XUID;
 
 
 		if (NameLen >31)
@@ -47,7 +47,12 @@ public:
 					{
 						ZeroMemory(wTemp,sizeof(WCHAR)*35);
 						wcsncpy_s( wTemp, pAttributes[i].strValue, pAttributes[i].ValueLen);
-						xuid=_wcstoui64(wTemp,nullptr,10);					
+						// Parse UUID from wide string (dashed format)
+						{
+							char narrow[64] = {};
+							wcstombs_s(nullptr, narrow, wTemp, _TRUNCATE);
+							xuid = PlayerUID::fromDashed(std::string(narrow));
+						}
 					}
 				}
 				else if (_wcsicmp(wAttName,L"cape")==0)
@@ -68,7 +73,7 @@ public:
 			}
 
 			// if the xuid hasn't been defined, then we can't use the data
-			if(xuid!=0LL)
+			if(xuid.isValid())
 			{
 				return CConsoleMinecraftApp::RegisterMojangData(wNameXUID , xuid, wNameSkin, wNameCloak );
 			}

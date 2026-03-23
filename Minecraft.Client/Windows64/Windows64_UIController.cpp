@@ -4,6 +4,8 @@
 // Temp
 #include "..\Minecraft.h"
 #include "..\Textures.h"
+#include "..\Font.h"
+#include "..\Tesselator.h"
 
 #define _ENABLEIGGY
 

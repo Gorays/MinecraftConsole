@@ -20,7 +20,6 @@ public:
     char yRot, xRot;
     int carriedItem;
 	PlayerUID xuid; // 4J Added
-	PlayerUID OnlineXuid; // 4J Added
 	BYTE m_playerIndex; // 4J Added
 	DWORD m_skinId; // 4J Added
 	DWORD m_capeId; // 4J Added
@@ -29,7 +28,7 @@ public:
 
 	AddPlayerPacket();
 	~AddPlayerPacket();
-	AddPlayerPacket(shared_ptr<Player> player, PlayerUID xuid, PlayerUID OnlineXuid,int xp, int yp, int zp, int yRotp, int xRotp, int yHeadRotp);
+	AddPlayerPacket(shared_ptr<Player> player, PlayerUID xuid, int xp, int yp, int zp, int yRotp, int xRotp, int yHeadRotp);
 
 	virtual void read(DataInputStream *dis);
 	virtual void write(DataOutputStream *dos);

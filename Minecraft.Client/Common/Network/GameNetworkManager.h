@@ -88,7 +88,7 @@ public:
 	bool			IsLocalGame();
 	void			SetPrivateGame(bool isPrivate);
 	bool			IsPrivateGame();
-	void			HostGame(int localUsersMask, bool bOnlineGame, bool bIsPrivate, unsigned char publicSlots = MINECRAFT_NET_MAX_PLAYERS, unsigned char privateSlots = 0);
+	void			HostGame(int localUsersMask, bool bOnlineGame, bool bIsPrivate, int publicSlots = MINECRAFT_NET_MAX_PLAYERS, int privateSlots = 0);
 	bool			IsHost();
 	bool			IsInStatsEnabledSession();
 

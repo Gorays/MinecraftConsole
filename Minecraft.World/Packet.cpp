@@ -131,6 +131,11 @@ void Packet::staticCtor()
 	map(166, true, true, false, false, typeid(XZPacket), XZPacket::create);
 	map(167, false, true, false, false, typeid(GameCommandPacket), GameCommandPacket::create);
 
+	// Auth handshake packets
+	map(170, true, false, true, false, typeid(AuthSchemePacket), AuthSchemePacket::create);       // server->client
+	map(171, false, true, false, false, typeid(AuthResponsePacket), AuthResponsePacket::create);  // client->server
+	map(172, true, false, true, false, typeid(AuthResultPacket), AuthResultPacket::create);       // server->client
+
 	map(200, true, false, true, false, typeid(AwardStatPacket), AwardStatPacket::create);
 	map(201, true, true, false, false, typeid(PlayerInfoPacket), PlayerInfoPacket::create); // TODO New for 1.8.2 - Repurposed by 4J
 	map(202, true, true, true, false, typeid(PlayerAbilitiesPacket), PlayerAbilitiesPacket::create);
@@ -331,10 +336,9 @@ shared_ptr<Packet> Packet::readPacket(DataInputStream *dis, bool isServer) // th
 	id = dis->read();
 	if (id == -1) return nullptr;
 
-	// Track last few good packets for diagnosing TCP desync
+	// diagnostic: inspect in debugger on TCP desync
 	static thread_local int s_lastIds[8] = {};
 	static thread_local int s_lastIdPos = 0;
-	static thread_local int s_packetCount = 0;
 
 	if ((isServer && serverReceivedPackets.find(id) == serverReceivedPackets.end()) || (!isServer && clientReceivedPackets.find(id) == clientReceivedPackets.end()))
 	{
@@ -346,7 +350,6 @@ shared_ptr<Packet> Packet::readPacket(DataInputStream *dis, bool isServer) // th
 
 	s_lastIds[s_lastIdPos] = id;
 	s_lastIdPos = (s_lastIdPos + 1) % 8;
-	s_packetCount++;
 
 	packet->read(dis);
 	//    }
@@ -388,30 +391,36 @@ void Packet::writePacket(shared_ptr<Packet> packet, DataOutputStream *dos) // th
 
 void Packet::writeUtf(const wstring& value, DataOutputStream *dos) // throws IOException TODO 4J JEV, should this declare a throws?
 {
-#if 0
-	if (value.length() > Short::MAX_VALUE)
-	{
-		throw new IOException(L"String too big");
-	}
-#endif
+	// Clamp string length to prevent short overflow and stream desynchronization
+	size_t len = value.length();
+	if (len > 32767) len = 32767;
 
-	dos->writeShort(static_cast<short>(value.length()));
-	dos->writeChars(value);
+	dos->writeShort(static_cast<short>(len));
+	for (size_t i = 0; i < len; i++)
+	{
+		dos->writeChar(value[i]);
+	}
 }
 
 wstring Packet::readUtf(DataInputStream *dis, int maxLength) // throws IOException TODO 4J JEV, should this declare a throws?
 {
 
 	short stringLength = dis->readShort();
-	if (stringLength > maxLength || stringLength <= 0)
+	if (stringLength <= 0)
 	{
-        return L"";
-		//        throw new IOException( stream.str() );
+		return L"";
 	}
-	if (stringLength < 0)
+	if (stringLength > 32767)
 	{
-		assert(false);
-		//        throw new IOException(L"Received string length is less than zero! Weird string!");
+		// Unreasonably large — stream is likely corrupted, don't try to consume
+		return L"";
+	}
+	if (stringLength > maxLength)
+	{
+		// Consume the string data to keep the stream synchronized
+		for (int i = 0; i < stringLength; i++)
+			dis->readChar();
+		return L"";
 	}
 
 	wstring builder = L"";
@@ -514,17 +523,26 @@ shared_ptr<ItemInstance> Packet::readItem(DataInputStream *dis)
 {
 	shared_ptr<ItemInstance> item = nullptr;
 	int id = dis->readShort();
-    if (id >= 0 && id < 32000) // todo: should turn Item::ITEM_NUM_COUNT into a global define 
+	if (id == -1)
 	{
-		int count = dis->readByte();
-		int damage = dis->readShort();
+		// No item — sentinel value, no additional data to consume
+		return nullptr;
+	}
 
+	// Always consume count, damage, and NBT tag to keep stream synchronized
+	int count = dis->readByte();
+	int damage = dis->readShort();
+	CompoundTag *tag = readNbt(dis);
+
+	if (id >= 0 && id < 32000)
+	{
 		item = std::make_shared<ItemInstance>(id, count, damage);
-		// 4J Stu - Always read/write the tag
-		//if (Item.items[id].canBeDepleted() || Item.items[id].shouldOverrideMultiplayerNBT())
-		{
-			item->tag = readNbt(dis);
-		}
+		item->tag = tag;
+	}
+	else
+	{
+		// Invalid item ID — data consumed but item discarded
+		delete tag;
 	}
 
 	return item;
@@ -576,6 +594,13 @@ void Packet::writeNbt(CompoundTag *tag, DataOutputStream *dos)
 	else
 	{
 		byteArray buff = NbtIo::compress(tag);
+		if (buff.length > 32767)
+		{
+			// NBT too large for wire format — write -1 (null) to keep stream in sync
+			dos->writeShort(-1);
+			delete[] buff.data;
+			return;
+		}
 		dos->writeShort(static_cast<short>(buff.length));
 		dos->write(buff);
 		delete [] buff.data;

@@ -95,6 +95,11 @@ class LevelParticlesPacket;
 class UpdateAttributesPacket;
 class TileEditorOpenPacket;
 
+// Auth handshake
+class AuthSchemePacket;
+class AuthResponsePacket;
+class AuthResultPacket;
+
 // 4J Added
 class CraftItemPacket;
 class TradeItemPacket;
@@ -227,4 +232,9 @@ public:
 	virtual void handleKickPlayer(shared_ptr<KickPlayerPacket> packet);
 	virtual void handleXZ(shared_ptr<XZPacket> packet);
 	virtual void handleGameCommand(shared_ptr<GameCommandPacket> packet);
+
+	// Auth handshake
+	virtual void handleAuthScheme(shared_ptr<AuthSchemePacket> packet);
+	virtual void handleAuthResponse(shared_ptr<AuthResponsePacket> packet);
+	virtual void handleAuthResult(shared_ptr<AuthResultPacket> packet);
 };

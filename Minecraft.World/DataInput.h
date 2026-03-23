@@ -17,6 +17,6 @@ public:
 	virtual short readShort() = 0;
 	virtual wchar_t readChar() = 0;
 	virtual wstring readUTF() = 0;
-	virtual PlayerUID readPlayerUID() = 0; // 4J Added
+	virtual PlayerUID readPlayerUID() = 0;
 	virtual int skipBytes(int n) = 0;
 };

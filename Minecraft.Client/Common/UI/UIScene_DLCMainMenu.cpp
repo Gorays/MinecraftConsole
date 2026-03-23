@@ -1,9 +1,28 @@
+#define _CRT_SECURE_NO_WARNINGS
 #include "stdafx.h"
 #include "UI.h"
 #if defined(__PS3__) || defined(__ORBIS__)
 #include "Common\Network\Sony\SonyCommerce.h"
 #endif
 #include "UIScene_DLCMainMenu.h"
+#include "../../../MCAuth/include/MCAuthManager.h"
+#include <cstdio>
+#include <cstdarg>
+
+#if !defined(_FINAL_BUILD) && defined(_DEBUG)
+static void DLCMenuLog(const char* fmt, ...) {
+    char buf[512];
+    va_list ap;
+    va_start(ap, fmt);
+    vsnprintf(buf, sizeof(buf), fmt, ap);
+    va_end(ap);
+#ifdef _WIN32
+    OutputDebugStringA(buf);
+#endif
+}
+#else
+static void DLCMenuLog(const char* /*fmt*/, ...) {}
+#endif
 
 #define PLAYER_ONLINE_TIMER_ID 0
 #define PLAYER_ONLINE_TIMER_TIME 100
@@ -30,13 +49,38 @@ UIScene_DLCMainMenu::UIScene_DLCMainMenu(int iPad, void *initData, UILayer *pare
  	m_bCategoriesShown=false;
 #endif
 
-	if(m_loadedResolution == eSceneResolution_1080)
+	// Try to restore a previously saved Java auth session (background refresh).
+	MCAuthManager::Get().TryRestoreActiveJavaAccount();
+	DLCMenuLog("[DLCMainMenu] After TryRestore: IsJavaLoggedIn=%d, State=%d\n",
+		(int)MCAuthManager::Get().IsJavaLoggedIn(),
+		(int)MCAuthManager::Get().GetState());
+
+	// Pre-warm: proactively refresh token if it's expiring soon
+	if (MCAuthManager::Get().IsJavaLoggedIn() && MCAuthManager::Get().IsTokenExpiringSoon(0))
+	{
+		MCAuthManager::Get().RefreshSlot(0);
+	}
+
 	{
 #ifdef _DURANGO
 		m_labelXboxStore.init(IDS_XBOX_STORE);
 #else
-		m_labelXboxStore.init( L"" );
+		m_labelXboxStore.init(L"");
 #endif
+		// Show Minecraft username if already signed in, otherwise show generic label
+		if(MCAuthManager::Get().IsJavaLoggedIn())
+		{
+			MCAuth::JavaSession session = MCAuthManager::Get().GetJavaSession();
+			std::wstring name(session.username.begin(), session.username.end());
+			DLCMenuLog("[DLCMainMenu] Constructor: Already logged in as '%s'\n",
+				session.username.c_str());
+			m_labelXboxStore.init(name);
+			m_authLabelUpdated = true;
+		}
+		else
+		{
+			m_labelXboxStore.init(L"Sign in with Microsoft");
+		}
 	}
 
 #if defined(_DURANGO)
@@ -130,7 +174,7 @@ void UIScene_DLCMainMenu::handlePress(F64 controlId, F64 childId)
 			param->iPad = m_iPad;
 
 			param->iType = iIndex;
-			// promote the DLC content request type 
+			// promote the DLC content request type
 
 			// Xbox One will have requested the marketplace content - there is only that type
 #ifndef _XBOX_ONE
@@ -138,6 +182,12 @@ void UIScene_DLCMainMenu::handlePress(F64 controlId, F64 childId)
 #endif
 			killTimer(PLAYER_ONLINE_TIMER_ID);
 			ui.NavigateToScene(m_iPad, eUIScene_DLCOffersMenu, param);
+			break;
+		}
+	case eControl_MSSignIn:
+		{
+			// Open the Microsoft Account sign-in dialog
+			ui.NavigateToScene(m_iPad, eUIScene_MSAuth, nullptr, eUILayer_Popup, eUIGroup_Fullscreen);
 			break;
 		}
 	};
@@ -182,8 +232,25 @@ void UIScene_DLCMainMenu::handleGainFocus(bool navBack)
 
 	updateTooltips();
 
+	// Allow tick() to re-check auth state after navigating back.
+	m_authLabelUpdated = false;
+
 	if(navBack)
 	{
+		// Refresh the sign-in button label after returning from MSAuth.
+		if(MCAuthManager::Get().IsJavaLoggedIn())
+		{
+			MCAuth::JavaSession s = MCAuthManager::Get().GetJavaSession();
+			std::wstring name(s.username.begin(), s.username.end());
+			DLCMenuLog("[DLCMainMenu] handleGainFocus: logged in as '%s'\n",
+				s.username.c_str());
+			m_labelXboxStore.setLabel(name);
+		}
+		else
+		{
+			m_labelXboxStore.setLabel(L"Sign in with Microsoft");
+		}
+
 		// add the timer back in
 #if ( defined __PS3__ || defined __ORBIS__ || defined __PSVITA__ )
 		addTimer( PLAYER_ONLINE_TIMER_ID, PLAYER_ONLINE_TIMER_TIME );
@@ -194,6 +261,32 @@ void UIScene_DLCMainMenu::handleGainFocus(bool navBack)
 void UIScene_DLCMainMenu::tick()
 {
 	UIScene::tick();
+
+	// Update sign-in label when background session restore completes.
+	if(!m_authLabelUpdated)
+	{
+		auto state = MCAuthManager::Get().GetState();
+		bool loggedIn = MCAuthManager::Get().IsJavaLoggedIn();
+
+		if(loggedIn)
+		{
+			MCAuth::JavaSession s = MCAuthManager::Get().GetJavaSession();
+			std::wstring name(s.username.begin(), s.username.end());
+			DLCMenuLog("[DLCMainMenu] tick: Auth restored! username='%s', setting label\n",
+				s.username.c_str());
+			m_labelXboxStore.setLabel(name);
+			m_authLabelUpdated = true;
+		}
+		else if(state == MCAuthManager::State::Idle ||
+		        state == MCAuthManager::State::Failed)
+		{
+			DLCMenuLog("[DLCMainMenu] tick: Restore finished without login (state=%d), stop polling\n",
+				(int)state);
+			// Restore attempt finished but failed — stop checking.
+			m_authLabelUpdated = true;
+		}
+		// else: still authenticating in background, keep polling
+	}
 
 #if defined(__PS3__) || defined(__ORBIS__) || defined (__PSVITA__)
 	if((m_bCategoriesShown==false) && (app.GetCommerceCategoriesRetrieved()))

@@ -32,7 +32,7 @@ AddPlayerPacket::~AddPlayerPacket()
 	if(unpack != nullptr) delete unpack;
 }
 
-AddPlayerPacket::AddPlayerPacket(shared_ptr<Player> player, PlayerUID xuid, PlayerUID OnlineXuid,int xp, int yp, int zp, int yRotp, int xRotp, int yHeadRotp) 
+AddPlayerPacket::AddPlayerPacket(shared_ptr<Player> player, PlayerUID xuid, int xp, int yp, int zp, int yRotp, int xRotp, int yHeadRotp)
 {
 	id = player->entityId;
 	name = player->getName();
@@ -54,7 +54,6 @@ AddPlayerPacket::AddPlayerPacket(shared_ptr<Player> player, PlayerUID xuid, Play
 	carriedItem = itemInstance == nullptr ? 0 : itemInstance->id;
 
 	this->xuid = xuid;
-	this->OnlineXuid = OnlineXuid;
 	m_playerIndex = static_cast<BYTE>(player->getPlayerIndex());
 	m_skinId = player->getCustomSkin();
 	m_capeId = player->getCustomCape();
@@ -72,18 +71,17 @@ void AddPlayerPacket::read(DataInputStream *dis) //throws IOException
 	y = dis->readInt();
 	z = dis->readInt();
 	yRot = dis->readByte();
-	xRot = dis->readByte();	
+	xRot = dis->readByte();
 	yHeadRot = dis->readByte(); // 4J Added
 	carriedItem = dis->readShort();
 	xuid = dis->readPlayerUID();
-	OnlineXuid = dis->readPlayerUID();
 	m_playerIndex = dis->readByte();
 	INT skinId = dis->readInt();
-	m_skinId = *(DWORD *)&skinId;	
+	m_skinId = static_cast<DWORD>(skinId);
 	INT capeId = dis->readInt();
-	m_capeId = *(DWORD *)&capeId;
+	m_capeId = static_cast<DWORD>(capeId);
 	INT privileges = dis->readInt();
-	m_uiGamePrivileges = *(unsigned int *)&privileges;
+	m_uiGamePrivileges = static_cast<unsigned int>(privileges);
 	MemSect(1);
 	unpack = SynchedEntityData::unpack(dis);
 	MemSect(0);
@@ -101,7 +99,6 @@ void AddPlayerPacket::write(DataOutputStream *dos) //throws IOException
 	dos->writeByte(yHeadRot); // 4J Added
 	dos->writeShort(carriedItem);
 	dos->writePlayerUID(xuid);
-	dos->writePlayerUID(OnlineXuid);
 	dos->writeByte(m_playerIndex);
 	dos->writeInt(m_skinId);
 	dos->writeInt(m_capeId);
@@ -117,7 +114,7 @@ void AddPlayerPacket::handle(PacketListener *listener)
 
 int AddPlayerPacket::getEstimatedSize()
 {
-	int iSize= sizeof(int) + Player::MAX_NAME_LENGTH + sizeof(int) + sizeof(int) + sizeof(int) + sizeof(BYTE) + sizeof(BYTE) +sizeof(short) + sizeof(PlayerUID) + sizeof(PlayerUID) + sizeof(int) + sizeof(BYTE) + sizeof(unsigned int) + sizeof(byte);
+	int iSize= sizeof(int) + Player::MAX_NAME_LENGTH + sizeof(int) + sizeof(int) + sizeof(int) + sizeof(BYTE) + sizeof(BYTE) +sizeof(short) + sizeof(PlayerUID) + sizeof(int) + sizeof(BYTE) + sizeof(unsigned int) + sizeof(byte);
 
 	if( entityData != nullptr )
 	{
@@ -132,7 +129,7 @@ int AddPlayerPacket::getEstimatedSize()
 	return iSize;
 }
 
-vector<shared_ptr<SynchedEntityData::DataItem> > *AddPlayerPacket::getUnpackedData() 
+vector<shared_ptr<SynchedEntityData::DataItem> > *AddPlayerPacket::getUnpackedData()
 {
 	if (unpack == nullptr)
 	{

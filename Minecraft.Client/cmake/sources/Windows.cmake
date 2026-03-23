@@ -19,6 +19,8 @@ set(_MINECRAFT_CLIENT_WINDOWS_COMMON_NETWORK
 source_group("Common/Network" FILES ${_MINECRAFT_CLIENT_WINDOWS_COMMON_NETWORK})
 
 set(_MINECRAFT_CLIENT_WINDOWS_COMMON_UI
+  "${CMAKE_CURRENT_SOURCE_DIR}/Common/UI/NativeUIRenderer.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/Common/UI/NativeUIRenderer.h"
   "${CMAKE_CURRENT_SOURCE_DIR}/Common/UI/UI.h"
   "${CMAKE_CURRENT_SOURCE_DIR}/Common/UI/UIBitmapFont.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/Common/UI/UIBitmapFont.h"
@@ -167,6 +169,8 @@ set(_MINECRAFT_CLIENT_WINDOWS_COMMON_UI_SCENES_FRONTEND_MENU_SCREENS
   "${CMAKE_CURRENT_SOURCE_DIR}/Common/UI/UIScene_LoadOrJoinMenu.h"
   "${CMAKE_CURRENT_SOURCE_DIR}/Common/UI/UIScene_MainMenu.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/Common/UI/UIScene_MainMenu.h"
+  "${CMAKE_CURRENT_SOURCE_DIR}/Common/UI/UIScene_MSAuth.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/Common/UI/UIScene_MSAuth.h"
   "${CMAKE_CURRENT_SOURCE_DIR}/Common/UI/UIScene_NewUpdateMessage.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/Common/UI/UIScene_NewUpdateMessage.h"
   "${CMAKE_CURRENT_SOURCE_DIR}/Common/UI/UIScene_SaveMessage.cpp"
@@ -354,6 +358,7 @@ set(_MINECRAFT_CLIENT_WINDOWS_WINDOWS64
   "${BASE_DIR}/Minecraft_Macros.h"
   "${BASE_DIR}/PostProcesser.cpp"
   "${BASE_DIR}/Windows64_Minecraft.cpp"
+  "${BASE_DIR}/Windows64_Uuid.h"
 )
 source_group("Windows64" FILES ${_MINECRAFT_CLIENT_WINDOWS_WINDOWS64})
 

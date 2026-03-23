@@ -24,6 +24,7 @@ const WCHAR *UIScene_SkinSelectMenu::wchDefaultNamesA[]=
 	L"Prisoner Steve",
 	L"Cyclist Steve",
 	L"Boxer Steve",
+	L"Mojang Skin",
 };
 
 UIScene_SkinSelectMenu::UIScene_SkinSelectMenu(int iPad, void *initData, UILayer *parentLayer) : UIScene(iPad, parentLayer)
@@ -407,8 +408,16 @@ void UIScene_SkinSelectMenu::InputActionOK(unsigned int iPad)
 	switch(m_packIndex)
 	{
 	case SKIN_SELECT_PACK_DEFAULT:
-		app.SetPlayerSkin(iPad, m_skinIndex);
-		app.SetPlayerCape(iPad, 0);
+		if (m_skinIndex == eDefaultSkins_MojangSkin && !app.m_mojangSkinKey[m_iPad].empty())
+		{
+			app.SetPlayerMojangSkin(iPad);
+			app.SetPlayerCape(iPad, 0);
+		}
+		else
+		{
+			app.SetPlayerSkin(iPad, m_skinIndex);
+			app.SetPlayerCape(iPad, 0);
+		}
 		m_currentSkinPath = app.GetPlayerSkinName(iPad);
 		m_originalSkinId = app.GetPlayerSkinId(iPad);
 		setCharacterSelected(true);
@@ -684,8 +693,17 @@ void UIScene_SkinSelectMenu::handleSkinIndexChanged()
 			{
 				skinName = app.GetString(IDS_DEFAULT_SKINS);
 			}
+			else if( m_skinIndex == eDefaultSkins_MojangSkin )
+			{
+				skinName = wchDefaultNamesA[m_skinIndex];
+				// Use the Mojang skin from memory textures
+				if (!app.m_mojangSkinKey[m_iPad].empty())
+				{
+					m_selectedSkinPath = app.m_mojangSkinKey[m_iPad];
+				}
+			}
 			else
-			{			
+			{
 				skinName = wchDefaultNamesA[m_skinIndex];
 			}
 
@@ -693,10 +711,16 @@ void UIScene_SkinSelectMenu::handleSkinIndexChanged()
 			{
 				setCharacterSelected(true);
 			}
+			// Hide Mojang skin entry if no Mojang skin is available
+			if( m_skinIndex == eDefaultSkins_MojangSkin && app.m_mojangSkinKey[m_iPad].empty() )
+			{
+				m_characters[eCharacter_Current].setVisible(false);
+			}
+			else
+			{
+				m_characters[eCharacter_Current].setVisible(true);
+			}
 			setCharacterLocked(false);
-			setCharacterLocked(false);
-
-			m_characters[eCharacter_Current].setVisible(true);
 			m_controlSkinNamePlate.setVisible( true );
 
 			break;
@@ -837,7 +861,7 @@ void UIScene_SkinSelectMenu::handleSkinIndexChanged()
 				backupTexture = TN_MOB_CHAR;
 			}
 			else
-			{	
+			{
 				otherSkinPath = L"";
 				otherCapePath = L"";
 				othervAdditionalSkinBoxes=nullptr;
@@ -845,16 +869,18 @@ void UIScene_SkinSelectMenu::handleSkinIndexChanged()
 				{
 				case SKIN_SELECT_PACK_DEFAULT:
 					backupTexture = getTextureId(nextIndex);
+					if(nextIndex == eDefaultSkins_MojangSkin && !app.m_mojangSkinKey[m_iPad].empty())
+						otherSkinPath = app.m_mojangSkinKey[m_iPad];
 					break;
 				case SKIN_SELECT_PACK_FAVORITES:
 					if(uiCurrentFavoriteC>0)
-					{				
+					{
 						// get the pack number from the skin id
 						swprintf(chars, 256, L"dlcskin%08d.png", app.GetPlayerFavoriteSkin(m_iPad,nextIndex));
 
-						Pack=app.m_dlcManager.getPackContainingSkin(chars);	
+						Pack=app.m_dlcManager.getPackContainingSkin(chars);
 						if(Pack)
-						{				
+						{
 							skinFile = Pack->getSkinFile(chars);
 
 							otherSkinPath = skinFile->getPath();
@@ -916,14 +942,16 @@ void UIScene_SkinSelectMenu::handleSkinIndexChanged()
 				{
 				case SKIN_SELECT_PACK_DEFAULT:
 					backupTexture = getTextureId(previousIndex);
+					if(previousIndex == eDefaultSkins_MojangSkin && !app.m_mojangSkinKey[m_iPad].empty())
+						otherSkinPath = app.m_mojangSkinKey[m_iPad];
 					break;
 				case SKIN_SELECT_PACK_FAVORITES:
 					if(uiCurrentFavoriteC>0)
-					{	
+					{
 						// get the pack number from the skin id
 						swprintf(chars, 256, L"dlcskin%08d.png", app.GetPlayerFavoriteSkin(m_iPad,previousIndex));
 
-						Pack=app.m_dlcManager.getPackContainingSkin(chars);	
+						Pack=app.m_dlcManager.getPackContainingSkin(chars);
 						if(Pack)
 						{
 							skinFile = Pack->getSkinFile(chars);
@@ -993,6 +1021,9 @@ TEXTURE_NAME UIScene_SkinSelectMenu::getTextureId(int skinIndex)
 	case eDefaultSkins_Skin7:
 		texture = TN_MOB_CHAR7;
 		break;
+	case eDefaultSkins_MojangSkin:
+		texture = TN_MOB_CHAR;  // fallback if memory texture not loaded yet
+		break;
 	};
 
 	return texture;
@@ -1017,14 +1048,18 @@ int UIScene_SkinSelectMenu::getNextSkinIndex(DWORD sourceIndex)
 	default:
 		++nextSkin;
 
-		if(m_packIndex == SKIN_SELECT_PACK_DEFAULT && nextSkin >= eDefaultSkins_Count)
+		if(m_packIndex == SKIN_SELECT_PACK_DEFAULT)
 		{
-			nextSkin = eDefaultSkins_ServerSelected;
+			// Skip Mojang skin entry if no Mojang skin is available
+			if(nextSkin == eDefaultSkins_MojangSkin && app.m_mojangSkinKey[m_iPad].empty())
+				++nextSkin;
+			if(nextSkin >= eDefaultSkins_Count)
+				nextSkin = eDefaultSkins_ServerSelected;
 		}
 		else if(m_currentPack != nullptr && nextSkin>=m_currentPack->getSkinCount())
 		{
 			nextSkin = 0;
-		}		
+		}
 		break;
 	}
 
@@ -1046,7 +1081,7 @@ int UIScene_SkinSelectMenu::getPreviousSkinIndex(DWORD sourceIndex)
 		else
 		{
 			--previousSkin;
-		}		
+		}
 		break;
 	default:
 		if(previousSkin==0)
@@ -1054,6 +1089,9 @@ int UIScene_SkinSelectMenu::getPreviousSkinIndex(DWORD sourceIndex)
 			if(m_packIndex == SKIN_SELECT_PACK_DEFAULT)
 			{
 				previousSkin = eDefaultSkins_Count - 1;
+				// Skip Mojang skin entry if no Mojang skin is available
+				if(previousSkin == eDefaultSkins_MojangSkin && app.m_mojangSkinKey[m_iPad].empty())
+					--previousSkin;
 			}
 			else if(m_currentPack != nullptr)
 			{
@@ -1063,7 +1101,10 @@ int UIScene_SkinSelectMenu::getPreviousSkinIndex(DWORD sourceIndex)
 		else
 		{
 			--previousSkin;
-		}			
+			// Skip Mojang skin entry if no Mojang skin is available
+			if(m_packIndex == SKIN_SELECT_PACK_DEFAULT && previousSkin == eDefaultSkins_MojangSkin && app.m_mojangSkinKey[m_iPad].empty())
+				--previousSkin;
+		}
 		break;
 	}
 

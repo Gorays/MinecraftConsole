@@ -109,3 +109,8 @@
 #include "XZPacket.h"
 #include "GameCommandPacket.h"
 
+// Auth handshake
+#include "AuthSchemePacket.h"
+#include "AuthResponsePacket.h"
+#include "AuthResultPacket.h"
+

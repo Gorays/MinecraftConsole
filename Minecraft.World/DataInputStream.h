@@ -30,7 +30,7 @@ public:
 	virtual wstring readUTF();
 	void deleteChildStream();
 	virtual int readUTFChar();
-	virtual PlayerUID readPlayerUID(); // 4J Added
+	virtual PlayerUID readPlayerUID();
 	virtual int64_t skip(int64_t n);
 	virtual int skipBytes(int n);
 };

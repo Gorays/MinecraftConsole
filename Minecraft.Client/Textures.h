@@ -290,8 +290,10 @@ public:
 public:
 	void clearLastBoundId();
 
-private:
+public:
 	int loadTexture(TEXTURE_NAME texId, const wstring& resourceName);
+	// Narrow public accessor for ad-hoc path-based texture loading (used by NativeUIRenderer)
+	int loadTextureByPath(const wstring& resourceName) { return loadTexture(TN_COUNT, resourceName); }
 public:
 	int loadTexture(int idx);			// 4J added
 	int getTexture(BufferedImage *img, C4JRender::eTextureFormat format = C4JRender::TEXTURE_FORMAT_RxGyBzAw, bool mipmap = true);

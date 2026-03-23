@@ -80,8 +80,7 @@ PlayerConnection::PlayerConnection(MinecraftServer *server, Connection *connecti
 	m_bWasKicked = false;
 
 	m_friendsOnlyUGC = false;
-	m_offlineXUID = INVALID_XUID;
-	m_onlineXUID = INVALID_XUID;
+	m_xuid = INVALID_XUID;
 	m_bHasClientTickedOnce = false;
 	m_logSmallId = 0;
 
@@ -1631,7 +1630,12 @@ bool PlayerConnection::isDisconnected()
 
 void PlayerConnection::handleDebugOptions(shared_ptr<DebugOptionsPacket> packet)
 {
-	//Player player = dynamic_pointer_cast<Player>( player->shared_from_this() );
+	// Only allow debug options if the player is an operator (host or moderator with cheats enabled).
+	// Without this check, any client could send a DebugOptionsPacket to any server and
+	// grant themselves debug privileges like "Craft Anything" - even on servers they don't own.
+	if (!server->getPlayers()->isOp(player))
+		return;
+
 	player->SetDebugOptions(packet->m_uiVal);
 }
 

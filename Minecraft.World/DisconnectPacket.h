@@ -32,24 +32,25 @@ public:
 		eDisconnect_NoMultiplayerPrivilegesHost,
 		eDisconnect_NoMultiplayerPrivilegesJoin,
 
-		eDisconnect_NoUGC_AllLocal,
-		eDisconnect_NoUGC_Single_Local,
-		eDisconnect_ContentRestricted_AllLocal,
-		eDisconnect_ContentRestricted_Single_Local,
+		eDisconnect_NoUGC_AllLocal = 20,
+		eDisconnect_NoUGC_Single_Local = 21,
+		eDisconnect_ContentRestricted_AllLocal = 22,
+		eDisconnect_ContentRestricted_Single_Local = 23,
 #ifndef __PS3__
-		eDisconnect_NoUGC_Remote,
+		eDisconnect_NoUGC_Remote = 24,
 #endif
 
-		eDisconnect_NoFriendsInGame,
-		eDisconnect_Banned,
-		eDisconnect_NotFriendsWithHost,
-		eDisconnect_NATMismatch,
+		eDisconnect_NoFriendsInGame = 25,
+		eDisconnect_Banned = 26,
+		eDisconnect_NotFriendsWithHost = 27,
+		eDisconnect_NATMismatch = 28,
 #ifdef __ORBIS__
-		eDisconnect_NetworkError,
+		eDisconnect_NetworkError = 29,
 #endif
 #ifdef _XBOX_ONE
-		eDisconnect_ExitedGame,
+		eDisconnect_ExitedGame = 30,
 #endif
+		eDisconnect_AuthFailed = 31,
 	};
 
 	// 4J Stu - The reason was a string, but we need to send a non-locale specific reason

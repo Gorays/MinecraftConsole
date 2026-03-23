@@ -349,13 +349,16 @@ public:
 	virtual void StoreLaunchData();
 	virtual void ExitGame();
 
-	bool isXuidNotch(PlayerUID xuid);
 	bool isXuidDeadmau5(PlayerUID xuid);
 
 	void AddMemoryTextureFile(const wstring &wName, PBYTE pbData, DWORD dwBytes);
 	void RemoveMemoryTextureFile(const wstring &wName);
 	void GetMemFileDetails(const wstring &wName,PBYTE *ppbData,DWORD *pdwBytes);
 	bool IsFileInMemoryTextures(const wstring &wName);
+
+	// Mojang skin key per player slot (set after auth, e.g. "mojang_skin_{uuid}.png")
+	wstring m_mojangSkinKey[XUSER_MAX_COUNT];
+	void SetPlayerMojangSkin(int iPad);
 
 	// Texture Pack Data files (icon, banner, comparison shot & text)
 	void AddMemoryTPDFile(int iConfig,PBYTE pbData,DWORD dwBytes);
@@ -378,7 +381,6 @@ public:
 	void AddCreditText(LPCWSTR lpStr);
 
 private:
-	PlayerUID m_xuidNotch;
 #ifdef _DURANGO
 	unordered_map<PlayerUID, PBYTE, PlayerUID::Hash> m_GTS_Files;
 #else

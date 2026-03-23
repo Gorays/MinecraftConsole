@@ -293,6 +293,11 @@ bool UILayer::NavigateToScene(int iPad, EUIScene scene, void *initData)
 	case eUIScene_LanguageSelector:
 		newScene = new UIScene_LanguageSelector(iPad, initData, this);
 		break;
+#ifndef MINECRAFT_SERVER_BUILD
+	case eUIScene_MSAuth:
+		newScene = new UIScene_MSAuth(iPad, initData, this);
+		break;
+#endif
 	case eUIScene_HowToPlay:
 		newScene = new UIScene_HowToPlay(iPad, initData, this);
 		break;

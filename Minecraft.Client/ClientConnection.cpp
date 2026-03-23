@@ -28,6 +28,11 @@
 #include "..\Minecraft.World\net.minecraft.world.level.tile.h"
 #include "..\Minecraft.World\net.minecraft.world.inventory.h"
 #include "..\Minecraft.World\net.minecraft.world.h"
+#ifdef _WINDOWS64
+#include "..\..\MCAuth\include\MCAuth.h"
+#include "..\..\MCAuth\include\MCAuthManager.h"
+#include "..\Minecraft.World\GameUUID.h"
+#endif
 #include "..\Minecraft.World\net.minecraft.world.level.saveddata.h"
 #include "..\Minecraft.World\net.minecraft.world.level.dimension.h"
 #include "..\Minecraft.World\net.minecraft.world.effect.h"
@@ -365,7 +370,14 @@ void ClientConnection::handleLogin(shared_ptr<LoginPacket> packet)
 		}
 
 		minecraft->player->setPlayerIndex( packet->m_playerIndex );
-		minecraft->player->setCustomSkin( app.GetPlayerSkinId(m_userIndex) );
+		if (!m_mojangSkinUrl.empty())
+		{
+			minecraft->player->customTextureUrl = m_mojangSkinUrl;
+		}
+		else
+		{
+			minecraft->player->setCustomSkin( app.GetPlayerSkinId(m_userIndex) );
+		}
 		minecraft->player->setCustomCape( app.GetPlayerCapeId(m_userIndex) );
 
 
@@ -441,7 +453,14 @@ void ClientConnection::handleLogin(shared_ptr<LoginPacket> packet)
 		player->entityId = packet->clientVersion;
 
 		player->setPlayerIndex( packet->m_playerIndex );
-		player->setCustomSkin( app.GetPlayerSkinId(m_userIndex) );
+		if (!m_mojangSkinUrl.empty())
+		{
+			player->customTextureUrl = m_mojangSkinUrl;
+		}
+		else
+		{
+			player->setCustomSkin( app.GetPlayerSkinId(m_userIndex) );
+		}
 		player->setCustomCape( app.GetPlayerCapeId(m_userIndex) );
 
 
@@ -840,22 +859,42 @@ void ClientConnection::handleAddPlayer(shared_ptr<AddPlayerPacket> packet)
 			return;
 		}
 	}
-#endif
-/*#ifdef _WINDOWS64
-	// On Windows64 all XUIDs are INVALID_XUID so the XUID check above never fires.
-	// packet->m_playerIndex is the server-assigned sequential index (set via LoginPacket),
-	// NOT the controller slot — so we must scan all local player slots and match by
-	// their stored server index rather than using it directly as an array subscript.
-	for(unsigned int idx = 0; idx < XUSER_MAX_COUNT; ++idx)
+
+	// Additional check: compare against MCAuth session UUIDs for all slots.
+	// This catches the case where the AddPlayerPacket arrives BEFORE the local player
+	// entity is created (race condition during splitscreen join), preventing ghost entities.
 	{
-		if(minecraft->localplayers[idx] != nullptr &&
-		   minecraft->localplayers[idx]->getPlayerIndex() == packet->m_playerIndex)
+		auto& mgr = MCAuthManager::Get();
+		for (int slot = 0; slot < XUSER_MAX_COUNT; ++slot)
 		{
-			app.DebugPrintf("AddPlayerPacket received for local player (controller %d, server index %d), skipping RemotePlayer creation\n", idx, packet->m_playerIndex);
-			return;
+			if (!mgr.IsSlotLoggedIn(slot)) continue;
+			auto session = mgr.GetSlotSession(slot);
+			if (session.uuid.empty()) continue;
+			PlayerUID authXuid = GameUUID::fromDashed(session.uuid);
+			if (authXuid != INVALID_XUID && authXuid == packet->xuid)
+			{
+				app.DebugPrintf("AddPlayerPacket for local auth slot %d ('%s'), skipping RemotePlayer creation\n",
+					slot, session.username.c_str());
+				return;
+			}
 		}
 	}
-#endif*/
+
+	// Also check by local player entity XUID (set during createExtraLocalPlayer)
+	for (unsigned int idx = 0; idx < XUSER_MAX_COUNT; ++idx)
+	{
+		if (minecraft->localplayers[idx] != nullptr)
+		{
+			PlayerUID localXuid = minecraft->localplayers[idx]->getXuid();
+			if (localXuid != INVALID_XUID && localXuid == packet->xuid)
+			{
+				app.DebugPrintf("AddPlayerPacket matched local player %ls by XUID, skipping\n",
+					minecraft->localplayers[idx]->name.c_str());
+				return;
+			}
+		}
+	}
+#endif
 
 	double x = packet->x / 32.0;
 	double y = packet->y / 32.0;
@@ -884,21 +923,8 @@ void ClientConnection::handleAddPlayer(shared_ptr<AddPlayerPacket> packet)
 	{
 		IQNetPlayer* matchedQNetPlayer = nullptr;
 		PlayerUID pktXuid = player->getXuid();
-		const PlayerUID WIN64_XUID_BASE = (PlayerUID)0xe000d45248242f2e;
-		// Legacy compatibility path for peers still using embedded smallId XUIDs.
-		if (pktXuid >= WIN64_XUID_BASE && pktXuid < WIN64_XUID_BASE + MINECRAFT_NET_MAX_PLAYERS)
-		{
-			BYTE smallId = (BYTE)(pktXuid - WIN64_XUID_BASE);
-			INetworkPlayer* np = g_NetworkManager.GetPlayerBySmallId(smallId);
-			if (np != nullptr)
-			{
-				NetworkPlayerXbox* npx = (NetworkPlayerXbox*)np;
-				matchedQNetPlayer = npx->GetQNetPlayer();
-			}
-		}
 
-		// Current Win64 path: identify QNet player by name and attach packet XUID.
-		if (matchedQNetPlayer == nullptr)
+		// Identify QNet player by name and attach packet XUID.
 		{
 			for (int i = 0; i < MINECRAFT_NET_MAX_PLAYERS; ++i)
 			{
@@ -919,8 +945,7 @@ void ClientConnection::handleAddPlayer(shared_ptr<AddPlayerPacket> packet)
 
 		if (matchedQNetPlayer != nullptr)
 		{
-			// Store packet-authoritative XUID on this network slot so later lookups by XUID
-			// (e.g. remove player, display mapping) work for both legacy and uid.dat clients.
+			// Store packet-authoritative UUID on this network slot so later lookups work.
 			matchedQNetPlayer->m_resolvedXuid = pktXuid;
 			if (matchedQNetPlayer->m_gamertag[0] == 0)
 			{
@@ -997,6 +1022,13 @@ void ClientConnection::handleAddPlayer(shared_ptr<AddPlayerPacket> packet)
 		player->getEntityData()->assignValues(unpackedData);
 	}
 
+	// Retry any SetEntityLinkPackets that were waiting for this player to be added.
+	// Critical for splitscreen: when player 2 joins, the server may broadcast a
+	// SetEntityLinkPacket for player 1 (e.g. riding a horse) before player 2's
+	// connection has received the AddPlayerPacket for player 1.  Without this call,
+	// the deferred packet would never be resolved and the riding state would be lost
+	// (the original code only called this from handleAddEntity, not handleAddPlayer).
+	checkDeferredEntityLinkPackets(packet->id);
 }
 
 void ClientConnection::handleTeleportEntity(shared_ptr<TeleportEntityPacket> packet)
@@ -1403,6 +1435,7 @@ void ClientConnection::handleTileUpdate(shared_ptr<TileUpdatePacket> packet)
 
 void ClientConnection::handleDisconnect(shared_ptr<DisconnectPacket> packet)
 {
+	app.DebugPrintf("[Auth-Client] Received DisconnectPacket: reason=%d\n", (int)packet->reason);
 	connection->close(DisconnectPacket::eDisconnect_Kicked);
 	done = true;
 
@@ -1418,6 +1451,7 @@ void ClientConnection::handleDisconnect(shared_ptr<DisconnectPacket> packet)
 
 void ClientConnection::onDisconnect(DisconnectPacket::eDisconnectReason reason, void *reasonObjects)
 {
+	app.DebugPrintf("[Auth-Client] onDisconnect called: reason=%d, done=%d\n", (int)reason, (int)done);
 	if (done) return;
 	done = true;
 
@@ -2417,39 +2451,18 @@ void ClientConnection::handlePreLogin(shared_ptr<PreLoginPacket> packet)
 		{
 			Minecraft::GetInstance()->progressRenderer->progressStagePercentage((eCCPreLoginReceived * 100)/ (eCCConnected));
 		}
-		// need to use the XUID here
-		PlayerUID offlineXUID = INVALID_XUID;
-		PlayerUID onlineXUID = INVALID_XUID;
-		if( ProfileManager.IsSignedInLive(m_userIndex) )
-		{
-			// Guest don't have an offline XUID as they cannot play offline, so use their online one
-			ProfileManager.GetXUID(m_userIndex,&onlineXUID,true);
-		}
-#ifdef __PSVITA__
-		if(CGameNetworkManager::usingAdhocMode() && onlineXUID.getOnlineID()[0] == 0)
-		{
-			// player doesn't have an online UID, set it from the player name
-			onlineXUID.setForAdhoc();
-		}
-#endif
+		// Cache ugcPlayersVersion for later LoginPacket
+		m_cachedUgcPlayersVersion = packet->m_ugcPlayersVersion;
 
-		// On PS3, all non-signed in players (even guests) can get a useful offlineXUID
-#if !(defined __PS3__ || defined _DURANGO )
-		if( !ProfileManager.IsGuest( m_userIndex ) )
-#endif
+		// If auth already completed (e.g., UGC version mismatch re-send from server),
+		// re-send LoginPacket immediately instead of waiting for AuthSchemePacket.
+		if (!m_assignedUuid.empty())
 		{
-			// All other players we use their offline XUID so that they can play the game offline
-			ProfileManager.GetXUID(m_userIndex,&offlineXUID,false);
+			app.DebugPrintf("[Auth-Client] Auth already completed, re-sending LoginPacket (UGC resync)\n");
+			sendLoginPacketAfterAuth();
+			return;
 		}
-		BOOL allAllowed, friendsAllowed;
-		ProfileManager.AllowedPlayerCreatedContent(m_userIndex,true,&allAllowed,&friendsAllowed);
-		send(std::make_shared<LoginPacket>(minecraft->user->name, SharedConstants::NETWORK_PROTOCOL_VERSION, offlineXUID, onlineXUID, (allAllowed != TRUE && friendsAllowed == TRUE),
-                                           packet->m_ugcPlayersVersion, app.GetPlayerSkinId(m_userIndex), app.GetPlayerCapeId(m_userIndex), ProfileManager.IsGuest(m_userIndex)));
-
-		if(!g_NetworkManager.IsHost() )
-		{
-			Minecraft::GetInstance()->progressRenderer->progressStagePercentage((eCCLoginSent * 100)/ (eCCConnected));
-		}
+		// LoginPacket sent after auth completes in sendLoginPacketAfterAuth()
 	}
 #else
 	// 4J - removed
@@ -2484,6 +2497,261 @@ void ClientConnection::close()
 	m_visibleChunks.clear();
 	connection->flush();
 	connection->close(DisconnectPacket::eDisconnect_Closed);
+}
+
+void ClientConnection::disconnectWithReason(DisconnectPacket::eDisconnectReason reason)
+{
+	if (done) return;
+	connection->close(reason);
+	done = true;
+
+	Minecraft *pMinecraft = Minecraft::GetInstance();
+	pMinecraft->connectionDisconnected(m_userIndex, reason);
+	app.SetDisconnectReason(reason);
+	app.SetAction(m_userIndex, eAppAction_ExitWorld, (void *)TRUE);
+}
+
+void ClientConnection::handleAuthScheme(shared_ptr<AuthSchemePacket> packet)
+{
+#ifdef _WINDOWS64
+	auto& mgr = MCAuthManager::Get();
+
+	// Safety net: primary gate is in StartGameFromSave; this 10s wait should rarely trigger
+	if (mgr.GetSlotState(m_userIndex) == MCAuthManager::State::Authenticating)
+	{
+		app.DebugPrintf("[Auth-Client] Token refresh still in progress, waiting (max 10s)...\n");
+		mgr.WaitForSlotReady(m_userIndex, 10000);
+		app.DebugPrintf("[Auth-Client] Auth settled, state=%d\n", (int)mgr.GetSlotState(m_userIndex));
+	}
+
+	auto session = mgr.GetSlotSession(m_userIndex);
+	bool isLoggedIn = mgr.IsSlotLoggedIn(m_userIndex);
+	bool hasToken = !session.accessToken.empty();
+	bool tokenExpired = mgr.IsTokenExpiringSoon(m_userIndex);
+	bool hasOnlineAccount = isLoggedIn && hasToken && !tokenExpired;
+
+	string serverId(packet->serverId.begin(), packet->serverId.end());
+
+	app.DebugPrintf("[Auth-Client] Received AuthSchemePacket: serverId='%s'\n", serverId.c_str());
+	app.DebugPrintf("[Auth-Client] Session: username='%s', uuid='%s'\n",
+		session.username.c_str(), session.uuid.c_str());
+
+	bool serverHasMojang = false, serverHasOffline = false, serverHasElyby = false;
+	for (auto& s : packet->schemes)
+	{
+		if (s == L"mojang") serverHasMojang = true;
+		if (s == L"offline") serverHasOffline = true;
+		if (s == L"elyby") serverHasElyby = true;
+	}
+
+	// Determine account's auth provider
+	std::string provider = "mojang";
+	{
+		int acctIdx = mgr.GetSlot(m_userIndex).accountIndex.load();
+		if (acctIdx >= 0) {
+			auto accounts = mgr.GetJavaAccounts();
+			if (acctIdx < (int)accounts.size())
+				provider = accounts[acctIdx].authProvider;
+		}
+	}
+
+	app.DebugPrintf("[Auth-Client] Server offers: mojang=%d, offline=%d, elyby=%d (account provider=%s)\n",
+		(int)serverHasMojang, (int)serverHasOffline, (int)serverHasElyby, provider.c_str());
+
+	// Block connection if no account is configured at all (empty username/uuid).
+	// The player should sign in or create an offline account first.
+	if (session.username.empty() || session.uuid.empty())
+	{
+		app.DebugPrintf("[Auth-Client] REJECTED: No account configured (username/uuid empty). Player must sign in first.\n");
+		disconnectWithReason(DisconnectPacket::eDisconnect_AuthFailed);
+		return;
+	}
+
+	wstring wUuid(session.uuid.begin(), session.uuid.end());
+	wstring wName(session.username.begin(), session.username.end());
+
+	if (hasOnlineAccount && provider == "mojang" && serverHasMojang)
+	{
+		app.DebugPrintf("[Auth-Client] Choosing 'mojang' auth scheme\n");
+		string token = session.accessToken;
+		if (token.size() > 7 && token.substr(0, 7) == "Bearer ") token = token.substr(7);
+		string uuid = MCAuth::UndashUuid(session.uuid);
+
+		app.DebugPrintf("[Auth-Client] Calling JoinServer for uuid='%s'...\n", uuid.c_str());
+		string error;
+		bool ok = MCAuth::JoinServer(token, uuid, serverId, error);
+		if (!ok)
+		{
+			app.DebugPrintf("[Auth-Client] JoinServer FAILED: %s\n", error.c_str());
+			disconnectWithReason(DisconnectPacket::eDisconnect_AuthFailed);
+			return;
+		}
+		app.DebugPrintf("[Auth-Client] JoinServer succeeded, sending AuthResponse(mojang)\n");
+
+		send(make_shared<AuthResponsePacket>(L"mojang", wUuid, wName));
+	}
+	else if (hasOnlineAccount && provider == "elyby" && serverHasElyby)
+	{
+		app.DebugPrintf("[Auth-Client] Choosing 'elyby' auth scheme\n");
+		string token = session.accessToken;
+		string uuid = MCAuth::UndashUuid(session.uuid);
+
+		string error;
+		bool ok = MCAuth::ElybyJoinServer(token, uuid, serverId, error);
+		if (!ok)
+		{
+			app.DebugPrintf("[Auth-Client] ElybyJoinServer FAILED: %s\n", error.c_str());
+			disconnectWithReason(DisconnectPacket::eDisconnect_AuthFailed);
+			return;
+		}
+		app.DebugPrintf("[Auth-Client] ElybyJoinServer succeeded, sending AuthResponse(elyby)\n");
+
+		send(make_shared<AuthResponsePacket>(L"elyby", wUuid, wName));
+	}
+	else if (serverHasOffline)
+	{
+		app.DebugPrintf("[Auth-Client] Choosing 'offline' auth scheme\n");
+		send(make_shared<AuthResponsePacket>(L"offline", wUuid, wName));
+	}
+	else
+	{
+		app.DebugPrintf("[Auth-Client] No compatible auth scheme. Your account uses '%s' but the server requires%s%s%s. Switch account or ask the server admin to enable your provider.\n",
+			provider.c_str(),
+			serverHasMojang ? " mojang" : "",
+			serverHasElyby ? " elyby" : "",
+			serverHasOffline ? " offline" : "");
+		disconnectWithReason(DisconnectPacket::eDisconnect_AuthFailed);
+		return;
+	}
+#else
+	// Non-Windows64 platforms: MCAuth not available, try offline scheme only
+	bool serverHasOffline = false;
+	for (auto& s : packet->schemes)
+	{
+		if (s == L"offline") serverHasOffline = true;
+	}
+
+	if (serverHasOffline)
+	{
+		wstring wName = minecraft->user->name;
+		send(make_shared<AuthResponsePacket>(L"offline", L"", wName));
+	}
+	else
+	{
+		disconnectWithReason(DisconnectPacket::eDisconnect_AuthFailed);
+		return;
+	}
+#endif
+}
+
+
+void ClientConnection::handleAuthResult(shared_ptr<AuthResultPacket> packet)
+{
+	app.DebugPrintf("[Auth-Client] Received AuthResultPacket: success=%d\n", (int)packet->success);
+
+	if (!packet->success)
+	{
+		string err(packet->errorMessage.begin(), packet->errorMessage.end());
+		app.DebugPrintf("[Auth-Client] Auth REJECTED by server: '%s'\n", err.c_str());
+		disconnectWithReason(DisconnectPacket::eDisconnect_AuthFailed);
+		return;
+	}
+
+	m_assignedUuid = string(packet->assignedUuid.begin(), packet->assignedUuid.end());
+	m_assignedUsername = string(packet->assignedUsername.begin(), packet->assignedUsername.end());
+	app.DebugPrintf("[Auth-Client] Auth SUCCESS: assigned username='%s', uuid='%s'\n",
+		m_assignedUsername.c_str(), m_assignedUuid.c_str());
+
+	// Update the IQNet gamertag for THIS connection's slot so the TAB player list
+	// shows the auth-verified name. Each slot writes to its OWN m_player entry.
+	// user->name is only updated for the primary player (slot 0) since it's a
+	// shared global — splitscreen players must not clobber it.
+	if (!m_assignedUsername.empty())
+	{
+		wstring wName(m_assignedUsername.begin(), m_assignedUsername.end());
+		if (m_userIndex < MINECRAFT_NET_MAX_PLAYERS)
+			wcsncpy_s(IQNet::m_player[m_userIndex].m_gamertag, 32, wName.c_str(), _TRUNCATE);
+		if (m_userIndex == 0)
+			minecraft->user->name = wName;
+	}
+
+#ifdef _WINDOWS64
+	// Store the Mojang skin received inline from the server (no separate download needed)
+	if (!packet->skinKey.empty() && !packet->skinData.empty() &&
+		MCAuth::ValidateSkinPng(packet->skinData.data(), packet->skinData.size()))
+	{
+		m_mojangSkinUrl = packet->skinKey;
+		if (m_userIndex < XUSER_MAX_COUNT)
+			app.m_mojangSkinKey[m_userIndex] = m_mojangSkinUrl;
+
+		DWORD skinSize = (DWORD)packet->skinData.size();
+		PBYTE skinBuf = new BYTE[skinSize];
+		memcpy(skinBuf, packet->skinData.data(), skinSize);
+		app.AddMemoryTextureFile(m_mojangSkinUrl, skinBuf, skinSize);
+		app.DebugPrintf("Client received Mojang skin inline: %zu bytes\n", packet->skinData.size());
+	}
+	else if (!packet->skinData.empty())
+	{
+		app.DebugPrintf("[Auth-Client] Rejected invalid skin data (%zu bytes)\n", packet->skinData.size());
+	}
+#endif
+
+	// Send LoginPacket immediately — it serves as the auth handshake acknowledgement
+	sendLoginPacketAfterAuth();
+}
+
+void ClientConnection::sendLoginPacketAfterAuth()
+{
+	// Priority: auth-assigned > MCAuth session > user->name (shared global, always player 1 in splitscreen)
+	wstring loginName;
+	if (!m_assignedUsername.empty())
+	{
+		loginName = wstring(m_assignedUsername.begin(), m_assignedUsername.end());
+	}
+#ifdef _WINDOWS64
+	else
+	{
+		auto& mgr = MCAuthManager::Get();
+		if (mgr.IsSlotLoggedIn(m_userIndex))
+		{
+			auto session = mgr.GetSlotSession(m_userIndex);
+			if (!session.username.empty())
+				loginName = wstring(session.username.begin(), session.username.end());
+		}
+	}
+#endif
+	if (loginName.empty())
+	{
+		loginName = minecraft->user->name;
+	}
+
+	PlayerUID loginUuid = INVALID_XUID;
+	if (!m_assignedUuid.empty())
+	{
+		loginUuid = GameUUID::fromDashed(m_assignedUuid);
+	}
+	if (!loginUuid.isValid())
+	{
+		loginUuid = GameUUID::generateOffline(std::string(loginName.begin(), loginName.end()));
+	}
+
+	BOOL allAllowed, friendsAllowed;
+	ProfileManager.AllowedPlayerCreatedContent(m_userIndex,true,&allAllowed,&friendsAllowed);
+
+	auto loginPacket = std::make_shared<LoginPacket>(loginName, SharedConstants::NETWORK_PROTOCOL_VERSION, loginUuid, (allAllowed != TRUE && friendsAllowed == TRUE),
+                                           m_cachedUgcPlayersVersion, app.GetPlayerSkinId(m_userIndex), app.GetPlayerCapeId(m_userIndex), ProfileManager.IsGuest(m_userIndex));
+
+	if (!m_assignedUuid.empty())
+	{
+		loginPacket->m_mojangUuid = wstring(m_assignedUuid.begin(), m_assignedUuid.end());
+	}
+
+	send(loginPacket);
+
+	if(!g_NetworkManager.IsHost() )
+	{
+		Minecraft::GetInstance()->progressRenderer->progressStagePercentage((eCCLoginSent * 100)/ (eCCConnected));
+	}
 }
 
 void ClientConnection::handleAddMob(shared_ptr<AddMobPacket> packet)
@@ -2536,6 +2804,12 @@ void ClientConnection::handleAddMob(shared_ptr<AddMobPacket> packet)
 		shared_ptr<Slime> slime = dynamic_pointer_cast<Slime>(mob);
 		slime->setSize( slime->getSize() );
 	}
+
+	// Retry any SetEntityLinkPackets that were waiting for this mob to be added.
+	// Without this, a deferred link where this mob is the source or dest would
+	// never be resolved (the original code only called this from handleAddEntity,
+	// missing mobs added via AddMobPacket).
+	checkDeferredEntityLinkPackets(packet->id);
 }
 
 void ClientConnection::handleSetTime(shared_ptr<SetTimePacket> packet)
@@ -2557,13 +2831,31 @@ void ClientConnection::handleEntityLinkPacket(shared_ptr<SetEntityLinkPacket> pa
 	shared_ptr<Entity> sourceEntity = getEntity(packet->sourceId);
 	shared_ptr<Entity> destEntity = getEntity(packet->destId);
 
-	// 4J: If the destination entity couldn't be found, defer handling of this packet
-	// This was added to support leashing (the entity link packet is sent before the add entity packet)
-	if (destEntity == nullptr && packet->destId >= 0)
+	// 4J: If either entity couldn't be found, defer handling of this packet.
+	//
+	// With real TCP splitscreen connections, the server's EntityTracker can send
+	// a SetEntityLinkPacket (e.g. villager riding a boat, player on a horse)
+	// BEFORE the AddEntityPacket/AddMobPacket/AddPlayerPacket for one of the
+	// linked entities has been received by this connection.  This happens because:
+	//   - TrackedEntity::tick() broadcasts riding state every 3 seconds to all
+	//     connections currently tracking the entity.
+	//   - TrackedEntity::updatePlayer() sends AddEntity then SetEntityLink, but
+	//     processes entities in arbitrary order, so entity A's link to entity B
+	//     can arrive before entity B's AddEntity.
+	//   - A dead splitscreen player's connection may have stale entity tracking
+	//     state, causing gaps when entity updates resume.
+	//
+	// Original 4J code only deferred when destEntity was missing (for leashing).
+	// Extended to also defer when sourceEntity is missing, since the same race
+	// occurs for the source (observed crash during splitscreen with a dead player
+	// and AFK player in a village — villager/mob entity link arrived before the
+	// source entity was added to this connection's world).
+	//
+	// The deferred packet is retried when the missing entity arrives
+	// (see checkDeferredEntityLinkPackets), or dropped after 1000ms timeout.
+	if ((destEntity == nullptr && packet->destId >= 0) ||
+	    (sourceEntity == nullptr && packet->sourceId >= 0))
 	{
-		// We don't handle missing source entities because it shouldn't happen
-		assert(!(sourceEntity == nullptr && packet->sourceId >= 0));
-
 		deferredEntityLinkPackets.push_back(DeferredEntityLinkPacket(packet));
 		return;
 	}
@@ -2728,6 +3020,16 @@ void ClientConnection::handleTextureAndGeometry(shared_ptr<TextureAndGeometryPac
 #ifndef _CONTENT_PACKAGE
 		wprintf(L"Client received custom TextureAndGeometry %ls\n",packet->textureName.c_str());
 #endif
+		// Validate mojang skin PNGs before loading into memory
+		bool isMojangSkin = (packet->textureName.length() > 6 &&
+			packet->textureName.substr(0, 6) == L"mojang");
+		if (isMojangSkin && !MCAuth::ValidateSkinPng(packet->pbData, packet->dwTextureBytes))
+		{
+			app.DebugPrintf("Rejected invalid mojang skin texture %ls (%u bytes)\n",
+				packet->textureName.c_str(), packet->dwTextureBytes);
+			return;
+		}
+
 		// Add the texture data
 		app.AddMemoryTextureFile(packet->textureName,packet->pbData,packet->dwTextureBytes);
 		// Add the geometry data
@@ -2823,6 +3125,12 @@ void ClientConnection::handleTextureAndGeometryChange(shared_ptr<TextureAndGeome
 
 
 	player->setCustomSkin( app.getSkinIdFromPath( packet->path ) );
+
+	// Override customTextureUrl for Mojang skins (setCustomSkin resolves to a DLC path)
+	if (!packet->path.empty() && packet->path.substr(0, 3).compare(L"def") != 0)
+	{
+		player->customTextureUrl = packet->path;
+	}
 
 #ifndef _CONTENT_PACKAGE
 		wprintf(L"Skin for remote player %ls has changed to %ls (%d)\n", player->name.c_str(), player->customTextureUrl.c_str(), player->getPlayerDefaultSkin() );
@@ -4090,31 +4398,48 @@ void ClientConnection::handleUpdateAttributes(shared_ptr<UpdateAttributesPacket>
 	}
 }
 
-// 4J: Check for deferred entity link packets related to this entity ID and handle them
+// Called when a new entity is added to the world (from handleAddEntity,
+// handleAddMob, or handleAddPlayer).  Checks whether any previously deferred
+// SetEntityLinkPackets were waiting for this entity and retries them.
+//
+// Original 4J code only matched on destId (the destination/mount entity).
+// Extended to also match sourceId so that packets deferred because the
+// *source* entity was missing (e.g. a player not yet added during splitscreen
+// join) are also retried when that entity arrives.
+//
+// Snapshot vector size before iterating -- handleEntityLinkPacket may re-defer (push_back).
+// Without the snapshot limit we would process the newly pushed entry in the
+// same pass, match it again on the same newEntityId, and loop forever.
+// Newly deferred entries will be picked up on the next entity arrival.
 void ClientConnection::checkDeferredEntityLinkPackets(int newEntityId)
 {
 	if (deferredEntityLinkPackets.empty()) return;
 
-	for (size_t i = 0; i < deferredEntityLinkPackets.size(); i++)
-	{
-		DeferredEntityLinkPacket *deferred = &deferredEntityLinkPackets[i];
+	size_t originalCount = deferredEntityLinkPackets.size();
 
+	for (size_t i = 0; i < originalCount; i++)
+	{
 		bool remove = false;
 
-		// Only consider recently deferred packets
-		int tickInterval = GetTickCount() - deferred->m_recievedTick;
+		// Only consider recently deferred packets (within 1000ms)
+		int tickInterval = GetTickCount() - deferredEntityLinkPackets[i].m_recievedTick;
 		if (tickInterval < MAX_ENTITY_LINK_DEFERRAL_INTERVAL)
 		{
-			// Note: we assume it's the destination entity
-			if (deferred->m_packet->destId == newEntityId)
+			// Match on both source and dest — either could be the newly arrived entity
+			shared_ptr<SetEntityLinkPacket> pkt = deferredEntityLinkPackets[i].m_packet;
+			if (pkt->destId == newEntityId || pkt->sourceId == newEntityId)
 			{
-				handleEntityLinkPacket(deferred->m_packet);
+				// Retry the packet.  If the OTHER entity is still missing,
+				// handleEntityLinkPacket will re-defer it (appended past
+				// originalCount, so we won't re-process it in this pass).
+				handleEntityLinkPacket(pkt);
 				remove = true;
 			}
 		}
 		else
 		{
-			// This is an old packet, remove (shouldn't really come up but seems prudent)
+			// Timed out — drop the packet.  The entity link will be corrected
+			// by the server's periodic 3-second riding/leash broadcast.
 			remove = true;
 		}
 
@@ -4122,6 +4447,7 @@ void ClientConnection::checkDeferredEntityLinkPackets(int newEntityId)
 		{
 			deferredEntityLinkPackets.erase(deferredEntityLinkPackets.begin() + i);
 			i--;
+			originalCount--;  // the range we're iterating over just shrunk
 		}
 	}
 }

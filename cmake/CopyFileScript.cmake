@@ -4,6 +4,8 @@
 #   COPY_SOURCE – pipe-separated list of source file paths
 #   COPY_DEST  – destination directory
 
+cmake_policy(SET CMP0057 NEW)
+
 if(NOT COPY_SOURCE OR NOT COPY_DEST)
   message(FATAL_ERROR "COPY_SOURCE and COPY_DEST must be set.")
 endif()

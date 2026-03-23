@@ -3,6 +3,9 @@
 #include "UIScene_CreateWorldMenu.h"
 #include "..\..\MinecraftServer.h"
 #include "..\..\Minecraft.h"
+#ifdef _WINDOWS64
+#include "..\..\..\MCAuth\include\MCAuthManager.h"
+#endif
 #include "..\..\Options.h"
 #include "..\..\TexturePackRepository.h"
 #include "..\..\TexturePack.h"
@@ -520,6 +523,21 @@ void UIScene_CreateWorldMenu::checkPrivilegeCallback(LPVOID lpParam, bool hasPri
 
 void UIScene_CreateWorldMenu::StartSharedLaunchFlow()
 {
+#ifdef _WINDOWS64
+	// Block world creation if no account is configured (empty username/uuid).
+	{
+		auto session = MCAuthManager::Get().GetSlotSession(0);
+		if (session.username.empty() || session.uuid.empty())
+		{
+			app.DebugPrintf("[Auth] No account configured, returning to main menu for auth\n");
+			m_bIgnoreInput = false;
+			ui.NavigateToHomeMenu();
+			ui.NavigateToScene(m_iPad, eUIScene_MSAuth);
+			return;
+		}
+	}
+#endif
+
 	Minecraft *pMinecraft=Minecraft::GetInstance();
 	// Check if we need to upsell the texture pack
 	if(m_MoreOptionsParams.dwTexturePack!=0)

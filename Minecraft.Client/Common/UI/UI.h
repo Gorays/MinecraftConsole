@@ -88,6 +88,9 @@
 #include "UIScene_SkinSelectMenu.h"
 #include "UIScene_HowToPlayMenu.h"
 #include "UIScene_LanguageSelector.h"
+#ifndef MINECRAFT_SERVER_BUILD
+#include "UIScene_MSAuth.h"
+#endif
 #include "UIScene_HowToPlay.h"
 #include "UIScene_ControlsMenu.h"
 #include "UIScene_Credits.h"

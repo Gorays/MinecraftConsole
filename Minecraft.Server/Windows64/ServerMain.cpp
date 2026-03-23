@@ -410,6 +410,8 @@ int main(int argc, char **argv)
 	LogInfof("startup", "LAN advertise: %s", serverProperties.lanAdvertise ? "enabled" : "disabled");
 	LogInfof("startup", "Whitelist: %s", serverProperties.whiteListEnabled ? "enabled" : "disabled");
 	LogInfof("startup", "Spawn protection radius: %d", serverProperties.spawnProtectionRadius);
+	LogInfof("startup", "Online mode: %s", serverProperties.onlineMode ? "enabled" : "disabled");
+	LogInfof("startup", "Auth provider: %s", serverProperties.authProvider.c_str());
 #ifdef _LARGE_WORLDS
 	LogInfof(
 		"startup",
@@ -589,7 +591,7 @@ int main(int argc, char **argv)
 	param->dedicatedNoLocalHostPlayer = true;
 
 	LogStartupStep("starting hosted network game thread");
-	g_NetworkManager.HostGame(0, true, false, (unsigned char)config.maxPlayers, 0);
+	g_NetworkManager.HostGame(0, true, false, config.maxPlayers, 0);
 	g_NetworkManager.FakeLocalPlayerJoined();
 
 	C4JThread *startThread = new C4JThread(&CGameNetworkManager::RunNetworkGameThreadProc, (LPVOID)param, "RunNetworkGame");

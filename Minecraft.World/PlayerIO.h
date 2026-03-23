@@ -7,7 +7,7 @@ using namespace std;
 
 class Player;
 
-class PlayerIO 
+class PlayerIO
 {
 public:
 	virtual void save(shared_ptr<Player> player) = 0;

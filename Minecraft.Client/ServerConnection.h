@@ -40,6 +40,7 @@ private:
 public:
 	void stop();
     void tick();
+	void closePendingConnectionsBySmallId(BYTE smallId);
 
 	// 4J Added
 	bool addPendingTextureRequest(const wstring &textureName);

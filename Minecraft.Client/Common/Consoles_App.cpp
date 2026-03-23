@@ -32,6 +32,9 @@
 #include "..\Xbox\XML\xmlFilesCallback.h"
 #endif
 #include "Minecraft_Macros.h"
+#ifdef _WINDOWS64
+#include "..\..\MCAuth\include\MCAuthManager.h"
+#endif
 #include "..\PlayerList.h"
 #include "..\ServerPlayer.h"
 #include "GameRules\ConsoleGameRules.h"
@@ -153,8 +156,6 @@ CMinecraftApp::CMinecraftApp()
 
 	//ZeroMemory(m_PreviewBuffer,sizeof(XSOCIAL_PREVIEWIMAGE)*XUSER_MAX_COUNT);
 
-	m_xuidNotch = INVALID_XUID;
-
 	ZeroMemory(&m_InviteData,sizeof(JoinFromInviteData) );
 
 	// 	m_bRead_TMS_XUIDS_XML=false;
@@ -258,6 +259,7 @@ void CMinecraftApp::DebugPrintf(const char *szFormat, ...)
     vsnprintf(buf, sizeof(buf), szFormat, ap);
     va_end(ap);
     OutputDebugStringA(buf);
+    fputs(buf, stdout);
 #endif
 
 }
@@ -1639,6 +1641,18 @@ void CMinecraftApp::SetPlayerSkin(int iPad,DWORD dwSkinId)
 	if(Minecraft::GetInstance()->localplayers[iPad]!=nullptr) Minecraft::GetInstance()->localplayers[iPad]->setAndBroadcastCustomSkin(dwSkinId);
 }
 
+
+void CMinecraftApp::SetPlayerMojangSkin(int iPad)
+{
+	SetPlayerSkin(iPad, (DWORD)eDefaultSkins_MojangSkin);
+
+	// Override customTextureUrl to point to this player's Mojang memory texture
+	if (iPad >= 0 && iPad < XUSER_MAX_COUNT &&
+		!m_mojangSkinKey[iPad].empty() && Minecraft::GetInstance()->localplayers[iPad] != nullptr)
+	{
+		Minecraft::GetInstance()->localplayers[iPad]->customTextureUrl = m_mojangSkinKey[iPad];
+	}
+}
 
 wstring CMinecraftApp::GetPlayerSkinName(int iPad)
 {
@@ -3298,6 +3312,14 @@ void CMinecraftApp::HandleXuiActions(void)
 						// 4J Stu - Fix for #13257 - CRASH: Gameplay: Title crashed after exiting the tutorial
 						// It doesn't matter if they were in the tutorial already
 						pMinecraft->playerLeftTutorial( idx );
+
+#ifdef _WINDOWS64
+						// Clear splitscreen auth slots when leaving the world so the
+						// account picker doesn't show stale "Player N" badges in the
+						// main menu.  Keep slot 0 (primary player) intact.
+						if (idx != (unsigned int)ProfileManager.GetPrimaryPad())
+							MCAuthManager::Get().ClearSlot(idx);
+#endif
 					}
 
 					LoadingInputParams *loadingParams = new LoadingInputParams();
@@ -4560,6 +4582,8 @@ int CMinecraftApp::SignoutExitWorldThreadProc( void* lpParameter )
 	int exitReasonStringId = -1;
 
 	bool saveStats = false;
+	app.DebugPrintf("[Auth-Client] ExitWorld: isClientSide=%d, IsInSession=%d, lpParameter=%p, disconnectReason=%d\n",
+		(int)pMinecraft->isClientSide(), (int)g_NetworkManager.IsInSession(), lpParameter, (int)app.GetDisconnectReason());
 	if (pMinecraft->isClientSide() || g_NetworkManager.IsInSession() )
 	{
 		if(lpParameter != nullptr )
@@ -4592,6 +4616,7 @@ int CMinecraftApp::SignoutExitWorldThreadProc( void* lpParameter )
 			default:
 				exitReasonStringId = IDS_DISCONNECTED;
 			}
+			app.DebugPrintf("[Auth-Client] ExitWorld: showing exitReasonStringId=%d\n", exitReasonStringId);
 			pMinecraft->progressRenderer->progressStartNoAbort( exitReasonStringId );
 			// 4J - Force a disconnection, this handles the situation that the server has already disconnected
 			if( pMinecraft->levels[0] != nullptr ) pMinecraft->levels[0]->disconnect(false);
@@ -4599,6 +4624,7 @@ int CMinecraftApp::SignoutExitWorldThreadProc( void* lpParameter )
 		}
 		else
 		{
+			app.DebugPrintf("[Auth-Client] ExitWorld: lpParameter=null, showing IDS_EXITING_GAME\n");
 			exitReasonStringId = IDS_EXITING_GAME;
 			pMinecraft->progressRenderer->progressStartNoAbort( IDS_EXITING_GAME );
 
@@ -4649,6 +4675,7 @@ int CMinecraftApp::SignoutExitWorldThreadProc( void* lpParameter )
 				break;
 			case DisconnectPacket::eDisconnect_OutdatedClient:
 				exitReasonStringId = IDS_DISCONNECTED_CLIENT_OLD;
+				break;
 			default:
 				exitReasonStringId = IDS_DISCONNECTED;
 			}
@@ -5694,14 +5721,6 @@ void CMinecraftApp::UpdateTime()
     m_Time.fAppTime = m_Time.fSecsPerTick * static_cast<FLOAT>(m_Time.qwAppTime.QuadPart);
 }
 
-bool CMinecraftApp::isXuidNotch(PlayerUID xuid)
-{
-	if(m_xuidNotch != INVALID_XUID && xuid != INVALID_XUID)
-	{
-		return ProfileManager.AreXUIDSEqual(xuid, m_xuidNotch) == TRUE;
-	}
-	return false;
-}
 
 bool CMinecraftApp::isXuidDeadmau5(PlayerUID xuid)
 {

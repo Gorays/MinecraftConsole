@@ -819,7 +819,13 @@ void UIScene_HUD::repositionHud(S32 tileWidth, S32 tileHeight, F32 scale, bool n
 	S32 visibleW = static_cast<S32>(tileWidth / scale);
 	S32 visibleH = static_cast<S32>(tileHeight / scale);
 
-	app.DebugPrintf(app.USER_SR, "Reposition HUD: tile %dx%d, scale %.3f, visible SWF %dx%d\n", tileWidth, tileHeight, scale, visibleW, visibleH );
+	// Log only when values actually change to avoid per-frame spam.
+	static S32 s_lastVisibleW = 0, s_lastVisibleH = 0;
+	if (visibleW != s_lastVisibleW || visibleH != s_lastVisibleH) {
+		app.DebugPrintf(app.USER_SR, "Reposition HUD: tile %dx%d, scale %.3f, visible SWF %dx%d\n", tileWidth, tileHeight, scale, visibleW, visibleH );
+		s_lastVisibleW = visibleW;
+		s_lastVisibleH = visibleH;
+	}
 
 	IggyDataValue result;
 	IggyDataValue value[2];

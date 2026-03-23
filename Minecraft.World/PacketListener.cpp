@@ -491,3 +491,20 @@ void PacketListener::handleGameCommand(shared_ptr<GameCommandPacket> packet)
 {
 	onUnhandledPacket( (shared_ptr<Packet> ) packet);
 }
+
+// Auth handshake
+void PacketListener::handleAuthScheme(shared_ptr<AuthSchemePacket> packet)
+{
+	onUnhandledPacket( (shared_ptr<Packet> ) packet);
+}
+
+void PacketListener::handleAuthResponse(shared_ptr<AuthResponsePacket> packet)
+{
+	onUnhandledPacket( (shared_ptr<Packet> ) packet);
+}
+
+void PacketListener::handleAuthResult(shared_ptr<AuthResultPacket> packet)
+{
+	onUnhandledPacket( (shared_ptr<Packet> ) packet);
+}
+

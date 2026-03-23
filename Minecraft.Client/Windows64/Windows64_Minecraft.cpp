@@ -46,7 +46,7 @@
 #include "Common/PostProcesser.h"
 #include "..\GameRenderer.h"
 #include "Network\WinsockNetLayer.h"
-#include "Windows64_Xuid.h"
+#include "Windows64_Uuid.h"
 #include "Common/UI/UI.h"
 
 // Forward-declare the internal Renderer class and its global instance from 4J_Render_PC_d.lib.
@@ -1302,6 +1302,13 @@ int APIENTRY _tWinMain(_In_ HINSTANCE hInstance,
 	UNREFERENCED_PARAMETER(hPrevInstance);
 	UNREFERENCED_PARAMETER(lpCmdLine);
 
+	// Allocate a console window so DebugPrintf output is visible when
+	// launching from a terminal (or attach to the parent console).
+	if (!AttachConsole(ATTACH_PARENT_PROCESS))
+		AllocConsole();
+	freopen("CONOUT$", "w", stdout);
+	freopen("CONOUT$", "w", stderr);
+
 	// 4J-Win64: set CWD to exe dir so asset paths resolve correctly
 	{
 		char szExeDir[MAX_PATH] = {};
@@ -1319,50 +1326,19 @@ int APIENTRY _tWinMain(_In_ HINSTANCE hInstance,
 	g_rScreenWidth = GetSystemMetrics(SM_CXSCREEN);
 	g_rScreenHeight = GetSystemMetrics(SM_CYSCREEN);
 
-	// Load username from username.txt
-    char exePath[MAX_PATH] = {};
-    GetModuleFileNameA(nullptr, exePath, MAX_PATH);
-    char *lastSlash = strrchr(exePath, '\\');
-    if (lastSlash)
-    {
-        *(lastSlash + 1) = '\0';
-    }
+	// username.txt is DEPRECATED — player identity comes from MCAuthManager.
+	// The -name launch arg is still supported as a pre-auth default.
 
-    char filePath[MAX_PATH] = {};
-    _snprintf_s(filePath, sizeof(filePath), _TRUNCATE, "%susername.txt", exePath);
-
-    FILE *f = nullptr;
-    if (fopen_s(&f, filePath, "r") == 0 && f)
-    {
-        char buf[128] = {};
-        if (fgets(buf, sizeof(buf), f))
-        {
-            int len = static_cast<int>(strlen(buf));
-            while (len > 0 && (buf[len - 1] == '\n' || buf[len - 1] == '\r' || buf[len - 1] == ' '))
-            {
-                buf[--len] = '\0';
-            }
-
-            if (len > 0)
-            {
-                strncpy_s(g_Win64Username, sizeof(g_Win64Username), buf, _TRUNCATE);
-            }
-        }
-        fclose(f);
-    }
-
-	// Load stuff from launch options, including username
+	// Load stuff from launch options, including -name override
 	const Win64LaunchOptions launchOptions = ParseLaunchOptions();
 	ApplyScreenMode(launchOptions.screenMode);
 
-	// Ensure uid.dat exists from startup (before any multiplayer/login path).
-	Win64Xuid::ResolvePersistentXuid();
+	// Player identity is resolved by MCAuthManager during login — no local uid.dat needed.
 
-	// If no username, let's fall back
+	// If no username, fall back to "Player"
 	if (g_Win64Username[0] == 0)
 	{
-        // Default username will be "Player"
-        strncpy_s(g_Win64Username, sizeof(g_Win64Username), "Player", _TRUNCATE);
+		strncpy_s(g_Win64Username, sizeof(g_Win64Username), "Player", _TRUNCATE);
 	}
 
 	MultiByteToWideChar(CP_ACP, 0, g_Win64Username, -1, g_Win64UsernameW, 17);
@@ -1644,7 +1620,18 @@ int APIENTRY _tWinMain(_In_ HINSTANCE hInstance,
 		{
 			pMinecraft->applyFrameMouseLook();  // Per-frame mouse look (before ticks + render)
 			pMinecraft->run_middle();
-			app.SetAppPaused( g_NetworkManager.IsLocalGame() && g_NetworkManager.GetPlayerCount() == 1 && ui.IsPauseMenuDisplayed(ProfileManager.GetPrimaryPad()) );
+			{
+				bool shouldPause = false;
+				// Freeze ticks ONLY in local single player with pause menu open.
+				// Never freeze online — the server keeps running regardless.
+				if (g_NetworkManager.IsLocalGame() && g_NetworkManager.GetPlayerCount() == 1
+					&& ui.IsPauseMenuDisplayed(ProfileManager.GetPrimaryPad()))
+					shouldPause = true;
+				// Also freeze ticks in local game when account picker is open
+				if (g_NetworkManager.IsLocalGame() && pMinecraft->isAnySplitAuthUIOpen())
+					shouldPause = true;
+				app.SetAppPaused(shouldPause);
+			}
 		}
 		else
 		{

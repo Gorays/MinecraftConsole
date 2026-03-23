@@ -30,9 +30,7 @@ using namespace std;
 #include "ConsoleSavePath.h"
 class ConsoleSaveFile;
 
-// 4J Stu - Added this which we will write out as a file. Map id's are stored in itemInstances
-// as the auxValue, so we can have at most 65536 maps. As we currently have a limit of 80 players
-// with 3 maps each we should not hit this limit.
+// Map data mappings — current format uses 128-bit GameUUID
 typedef struct _MapDataMappings
 {
 	PlayerUID xuids[MAXIMUM_MAP_SAVE_DATA];
@@ -43,15 +41,22 @@ typedef struct _MapDataMappings
 	void setMapping(int id, PlayerUID xuid, int dimension);
 } MapDataMappings;
 
-// Old version the only used 1 bit for dimension indexing
+// Legacy binary format with 64-bit XUIDs — used ONLY for reading old save files
+typedef struct _MapDataMappings_legacy64
+{
+	uint64_t xuids[MAXIMUM_MAP_SAVE_DATA];
+	byte dimensions[MAXIMUM_MAP_SAVE_DATA/4];
+} MapDataMappings_legacy64;
+
+// Even older format with 1-bit dimension indexing and 64-bit XUIDs
 typedef struct _MapDataMappings_old
 {
-	PlayerUID xuids[MAXIMUM_MAP_SAVE_DATA];
+	uint64_t xuids[MAXIMUM_MAP_SAVE_DATA];
 	byte dimensions[MAXIMUM_MAP_SAVE_DATA/8];
 
 	_MapDataMappings_old();
 	int getDimension(int id);
-	void setMapping(int id, PlayerUID xuid, int dimension);
+	void setMapping(int id, uint64_t xuid, int dimension);
 } MapDataMappings_old;
 
 class DirectoryLevelStorage : public LevelStorage, public PlayerIO
@@ -83,11 +88,7 @@ private:
 		void writeMappings(DataOutputStream *dos);
 		void readMappings(DataInputStream *dis);
 	};
-#if defined(__PS3__) || defined(__ORBIS__) || defined(__PSVITA__) || defined(_DURANGO)
 	unordered_map<PlayerUID, PlayerMappings, PlayerUID::Hash> m_playerMappings;
-#else
-	unordered_map<PlayerUID, PlayerMappings> m_playerMappings;
-#endif
 	byteArray m_usedMappings;
 #else
 	MapDataMappings m_mapDataMappings;

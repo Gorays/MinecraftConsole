@@ -44,6 +44,23 @@ void ServerConnection::handleConnection(shared_ptr<PendingConnection> uc)
 	LeaveCriticalSection(&pending_cs);
 }
 
+void ServerConnection::closePendingConnectionsBySmallId(BYTE smallId)
+{
+	EnterCriticalSection(&pending_cs);
+	for (auto& pc : pending)
+	{
+		if (pc && !pc->done && pc->connection != nullptr)
+		{
+			Socket *pcSocket = pc->connection->getSocket();
+			if (pcSocket != nullptr && pcSocket->getSmallId() == smallId)
+			{
+				pc->done = true;
+			}
+		}
+	}
+	LeaveCriticalSection(&pending_cs);
+}
+
 void ServerConnection::stop()
 {
 	std::vector<shared_ptr<PendingConnection> > pendingSnapshot;

@@ -82,10 +82,6 @@ namespace ServerRuntime
 			{
 				AppendUniqueXuid(onlineTarget->getXuid(), &xuidsToRemove);
 			}
-			if (ServerRuntime::Access::IsPlayerBanned(onlineTarget->getOnlineXuid()))
-			{
-				AppendUniqueXuid(onlineTarget->getOnlineXuid(), &xuidsToRemove);
-			}
 		}
 
 		std::vector<ServerRuntime::Access::BannedPlayerEntry> entries;
