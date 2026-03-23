@@ -1,5 +1,7 @@
 namespace Minecraft.Server.FourKit.Entity;
 
+using Minecraft.Server.FourKit.Util;
+
 /// <summary>
 /// Represents a base entity in the world
 /// </summary>
@@ -11,6 +13,8 @@ public abstract class Entity
     private int _dimensionId;
     private int _entityId;
     private EntityType _entityType = EntityType.UNKNOWN;
+    private bool _onGround;
+    private double _velocityX, _velocityY, _velocityZ;
 
     /// <summary>
     /// Gets the entity's current position.
@@ -72,6 +76,31 @@ public abstract class Entity
     /// <returns>World containing this entity.</returns>
     public World getWorld() => FourKit.getWorld(_dimensionId);
 
+    /// <summary>
+    /// Returns true if the entity is supported by a block. This value is a
+    /// state updated by the server and is not recalculated unless the entity moves.
+    /// </summary>
+    /// <returns>True if entity is on ground.</returns>
+    public bool isOnGround() => _onGround;
+
+    /// <summary>
+    /// Gets this entity's current velocity.
+    /// </summary>
+    /// <returns>Current travelling velocity of this entity.</returns>
+    public Vector getVelocity() => new Vector(_velocityX, _velocityY, _velocityZ);
+
+    /// <summary>
+    /// Sets this entity's velocity.
+    /// </summary>
+    /// <param name="velocity">New velocity to travel with.</param>
+    public void setVelocity(Vector velocity)
+    {
+        _velocityX = velocity.getX();
+        _velocityY = velocity.getY();
+        _velocityZ = velocity.getZ();
+        NativeBridge.SetVelocity?.Invoke(getEntityId(), velocity.getX(), velocity.getY(), velocity.getZ());
+    }
+
     // INTERNAL
     internal void SetLocation(Location location)
     {
@@ -88,4 +117,11 @@ public abstract class Entity
     internal void SetDimensionInternal(int dimensionId) => _dimensionId = dimensionId;
     internal void SetEntityIdInternal(int entityId) => _entityId = entityId;
     internal void SetEntityTypeInternal(EntityType entityType) => _entityType = entityType;
+    internal void SetOnGroundInternal(bool onGround) => _onGround = onGround;
+    internal void SetVelocityInternal(double x, double y, double z)
+    {
+        _velocityX = x;
+        _velocityY = y;
+        _velocityZ = z;
+    }
 }

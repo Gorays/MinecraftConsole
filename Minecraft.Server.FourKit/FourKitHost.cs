@@ -595,6 +595,21 @@ public static class FourKitHost
     }
 
     [UnmanagedCallersOnly]
+    public static void SetEntityCallbacks(IntPtr setSneaking, IntPtr setVelocity, IntPtr setAllowFlight)
+    {
+        // setsneaking and setallowflight here cuz i am lazy
+        // should be under player stuff ill do that later
+        try
+        {
+            NativeBridge.SetEntityCallbacks(setSneaking, setVelocity, setAllowFlight);
+        }
+        catch (Exception ex)
+        {
+            ServerLog.Error("fourkit", $"SetEntityCallbacks error: {ex}");
+        }
+    }
+
+    [UnmanagedCallersOnly]
     public static long FirePlayerDropItem(int entityId, int itemId, int itemCount, int itemAux,
         IntPtr outItemIdPtr, IntPtr outItemCountPtr, IntPtr outItemAuxPtr)
     {
@@ -948,12 +963,12 @@ public static class FourKitHost
         };
     }
 
-    // double[13] = { x, y, z, health, maxHealth, fallDistance, gameMode, walkSpeed, yaw, pitch, dimension, isSleeping, sleepTimer }
+    // double[20] = { x, y, z, health, maxHealth, fallDistance, gameMode, walkSpeed, yaw, pitch, dimension, isSleeping, sleepTimer, sneaking, sprinting, onGround, velocityX, velocityY, velocityZ, allowFlight }
     private static void SyncPlayerFromNative(Player player)
     {
         if (NativeBridge.GetPlayerSnapshot == null)
             return;
-        double[] buf = new double[13];
+        double[] buf = new double[20];
         var gh = GCHandle.Alloc(buf, GCHandleType.Pinned);
         try
         {
@@ -974,6 +989,11 @@ public static class FourKitHost
         player.SetWalkSpeedInternal((float)buf[7]);
         player.SetSleepingInternal(buf[11] != 0.0);
         player.SetSleepTicksInternal((int)buf[12]);
+        player.SetSneakingInternal(buf[13] != 0.0);
+        player.SetSprintingInternal(buf[14] != 0.0);
+        player.SetOnGroundInternal(buf[15] != 0.0);
+        player.SetVelocityInternal(buf[16], buf[17], buf[18]);
+        player.SetAllowFlightInternal(buf[19] != 0.0);
     }
 
     private static void BroadcastNativeMessage(string message)

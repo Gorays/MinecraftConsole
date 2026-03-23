@@ -117,6 +117,15 @@ internal static class NativeBridge
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     internal delegate void NativeSetHeldItemSlotDelegate(int entityId, int slot);
 
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate void NativeSetSneakingDelegate(int entityId, int sneak);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate void NativeSetVelocityDelegate(int entityId, double x, double y, double z);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate void NativeSetAllowFlightDelegate(int entityId, int allowFlight);
+
 
     internal static NativeDamageDelegate? DamagePlayer;
     internal static NativeSetHealthDelegate? SetPlayerHealth;
@@ -156,6 +165,9 @@ internal static class NativeBridge
     internal static NativeGetItemMetaDelegate? GetItemMeta;
     internal static NativeSetItemMetaDelegate? SetItemMeta;
     internal static NativeSetHeldItemSlotDelegate? SetHeldItemSlot;
+    internal static NativeSetSneakingDelegate? SetSneaking;
+    internal static NativeSetVelocityDelegate? SetVelocity;
+    internal static NativeSetAllowFlightDelegate? SetAllowFlight;
 
     internal static void SetCallbacks(IntPtr damage, IntPtr setHealth, IntPtr teleport, IntPtr setGameMode, IntPtr broadcastMessage, IntPtr setFallDistance, IntPtr getPlayerSnapshot, IntPtr sendMessage, IntPtr setWalkSpeed, IntPtr teleportEntity)
     {
@@ -208,5 +220,12 @@ internal static class NativeBridge
         GetItemMeta = Marshal.GetDelegateForFunctionPointer<NativeGetItemMetaDelegate>(getItemMeta);
         SetItemMeta = Marshal.GetDelegateForFunctionPointer<NativeSetItemMetaDelegate>(setItemMeta);
         SetHeldItemSlot = Marshal.GetDelegateForFunctionPointer<NativeSetHeldItemSlotDelegate>(setHeldItemSlot);
+    }
+
+    internal static void SetEntityCallbacks(IntPtr setSneaking, IntPtr setVelocity, IntPtr setAllowFlight)
+    {
+        SetSneaking = Marshal.GetDelegateForFunctionPointer<NativeSetSneakingDelegate>(setSneaking);
+        SetVelocity = Marshal.GetDelegateForFunctionPointer<NativeSetVelocityDelegate>(setVelocity);
+        SetAllowFlight = Marshal.GetDelegateForFunctionPointer<NativeSetAllowFlightDelegate>(setAllowFlight);
     }
 }

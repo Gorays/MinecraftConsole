@@ -14,6 +14,9 @@ public class Player : HumanEntity, OfflinePlayer, CommandSender
     private float _walkSpeed = 0.2f;
     private Guid _playerUniqueId;
     private string? _displayName;
+    private bool _sneaking;
+    private bool _sprinting;
+    private bool _allowFlight;
 
     internal bool IsOnline { get; set; }
 
@@ -93,6 +96,36 @@ public class Player : HumanEntity, OfflinePlayer, CommandSender
     {
         _walkSpeed = value;
         NativeBridge.SetWalkSpeed?.Invoke(getEntityId(), value);
+    }
+
+    /// <summary>
+    /// Returns if the player is in sneak mode.
+    /// </summary>
+    /// <returns>True if player is in sneak mode.</returns>
+    public bool isSneaking() => _sneaking;
+
+    /// <summary>
+    /// Gets whether the player is sprinting or not.
+    /// </summary>
+    /// <returns>True if player is sprinting.</returns>
+    public bool isSprinting() => _sprinting;
+
+    /// <summary>
+    /// Determines if the Player is allowed to fly via jump key double-tap
+    /// like in creative mode.
+    /// </summary>
+    /// <returns>True if the player is allowed to fly.</returns>
+    public bool getAllowFlight() => _allowFlight;
+
+    /// <summary>
+    /// Sets if the Player is allowed to fly via jump key double-tap like
+    /// in creative mode.
+    /// </summary>
+    /// <param name="flight">If flight should be allowed.</param>
+    public void setAllowFlight(bool flight)
+    {
+        _allowFlight = flight;
+        NativeBridge.SetAllowFlight?.Invoke(getEntityId(), flight ? 1 : 0);
     }
 
     /// <inheritdoc/>
@@ -206,4 +239,7 @@ public class Player : HumanEntity, OfflinePlayer, CommandSender
     internal void SetSaturationInternal(float saturation) => _saturation = saturation;
     internal void SetWalkSpeedInternal(float walkSpeed) => _walkSpeed = walkSpeed;
     internal void SetPlayerUniqueIdInternal(Guid id) => _playerUniqueId = id;
+    internal void SetSneakingInternal(bool sneaking) => _sneaking = sneaking;
+    internal void SetSprintingInternal(bool sprinting) => _sprinting = sprinting;
+    internal void SetAllowFlightInternal(bool allowFlight) => _allowFlight = allowFlight;
 }
