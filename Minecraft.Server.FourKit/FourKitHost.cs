@@ -538,6 +538,9 @@ public static class FourKitHost
         Marshal.Copy(lens, 0, ptr, 4);
     }
 
+
+    // todo: rework callback funcs due to it being messy
+
     [UnmanagedCallersOnly]
     public static void SetNativeCallbacks(IntPtr damage, IntPtr setHealth, IntPtr teleport, IntPtr setGameMode, IntPtr broadcastMessage, IntPtr setFallDistance, IntPtr getPlayerSnapshot, IntPtr sendMessage, IntPtr setWalkSpeed, IntPtr teleportEntity)
     {
@@ -595,13 +598,13 @@ public static class FourKitHost
     }
 
     [UnmanagedCallersOnly]
-    public static void SetEntityCallbacks(IntPtr setSneaking, IntPtr setVelocity, IntPtr setAllowFlight)
+    public static void SetEntityCallbacks(IntPtr setSneaking, IntPtr setVelocity, IntPtr setAllowFlight, IntPtr playSound, IntPtr setSleepingIgnored)
     {
         // setsneaking and setallowflight here cuz i am lazy
         // should be under player stuff ill do that later
         try
         {
-            NativeBridge.SetEntityCallbacks(setSneaking, setVelocity, setAllowFlight);
+            NativeBridge.SetEntityCallbacks(setSneaking, setVelocity, setAllowFlight, playSound, setSleepingIgnored);
         }
         catch (Exception ex)
         {
@@ -963,12 +966,12 @@ public static class FourKitHost
         };
     }
 
-    // double[20] = { x, y, z, health, maxHealth, fallDistance, gameMode, walkSpeed, yaw, pitch, dimension, isSleeping, sleepTimer, sneaking, sprinting, onGround, velocityX, velocityY, velocityZ, allowFlight }
+    // double[21] = { x, y, z, health, maxHealth, fallDistance, gameMode, walkSpeed, yaw, pitch, dimension, isSleeping, sleepTimer, sneaking, sprinting, onGround, velocityX, velocityY, velocityZ, allowFlight, sleepingIgnored }
     private static void SyncPlayerFromNative(Player player)
     {
         if (NativeBridge.GetPlayerSnapshot == null)
             return;
-        double[] buf = new double[20];
+        double[] buf = new double[21];
         var gh = GCHandle.Alloc(buf, GCHandleType.Pinned);
         try
         {
@@ -994,6 +997,7 @@ public static class FourKitHost
         player.SetOnGroundInternal(buf[15] != 0.0);
         player.SetVelocityInternal(buf[16], buf[17], buf[18]);
         player.SetAllowFlightInternal(buf[19] != 0.0);
+        player.SetSleepingIgnoredInternal(buf[20] != 0.0);
     }
 
     private static void BroadcastNativeMessage(string message)
