@@ -1,5 +1,7 @@
 namespace Minecraft.Server.FourKit.Inventory;
 
+using Minecraft.Server.FourKit.Inventory.Meta;
+
 /// <summary>
 /// Represents a stack of items.
 /// </summary>
@@ -8,6 +10,7 @@ public class ItemStack
     private Material _type;
     private int _amount;
     private short _durability;
+    private ItemMeta? _meta;
 
     /// <summary>
     /// Creates a new ItemStack of the specified material with amount 1.
@@ -99,4 +102,31 @@ public class ItemStack
     /// </summary>
     /// <param name="durability">Durability of this item.</param>
     public void setDurability(short durability) => _durability = durability;
+
+    /// <summary>
+    /// Get a copy of this ItemStack's ItemMeta.
+    /// </summary>
+    /// <returns>A copy of the current ItemStack's ItemMeta.</returns>
+    public ItemMeta getItemMeta() => _meta?.clone() ?? new ItemMeta();
+
+    /// <summary>
+    /// Checks to see if any meta data has been defined.
+    /// </summary>
+    /// <returns>Returns true if some meta data has been set for this item.</returns>
+    public bool hasItemMeta() => _meta != null && !_meta.isEmpty();
+
+    /// <summary>
+    /// Set the ItemMeta of this ItemStack.
+    /// </summary>
+    /// <param name="itemMeta">New ItemMeta, or null to indicate meta data be cleared.</param>
+    /// <returns>True if successfully applied ItemMeta.</returns>
+    public bool setItemMeta(ItemMeta? itemMeta)
+    {
+        _meta = itemMeta?.clone();
+        return true;
+    }
+
+    internal ItemMeta? getItemMetaInternal() => _meta;
+
+    internal void setItemMetaInternal(ItemMeta? meta) => _meta = meta;
 }

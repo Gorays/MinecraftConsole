@@ -1,7 +1,9 @@
 namespace Minecraft.Server.FourKit.Inventory;
 
 using System.Runtime.InteropServices;
+using System.Text;
 using Minecraft.Server.FourKit.Entity;
+using Minecraft.Server.FourKit.Inventory.Meta;
 
 /// <summary>
 /// Represents a player's inventory, including armor slots and the held item.
@@ -43,9 +45,17 @@ public class PlayerInventory : Inventory
             int count = buf[i * 3 + 1];
             int aux = buf[i * 3 + 2];
             if (id > 0 && count > 0)
-                _items[i] = new ItemStack(id, count, (short)aux);
+            {
+                var stack = new ItemStack(id, count, (short)aux);
+                var meta = ReadMetaFromNative(entityId, i);
+                if (meta != null)
+                    stack.setItemMetaInternal(meta);
+                _items[i] = stack;
+            }
             else
+            {
                 _items[i] = null;
+            }
         }
         _heldItemSlot = buf[120];
     }
@@ -62,6 +72,7 @@ public class PlayerInventory : Inventory
             int count = item?.getAmount() ?? 0;
             int aux = item?.getDurability() ?? 0;
             NativeBridge.SetPlayerInventorySlot(_holder.getEntityId(), index, id, count, aux);
+            WriteMetaToNative(_holder.getEntityId(), index, item?.getItemMetaInternal());
         }
     }
 
@@ -147,7 +158,11 @@ public class PlayerInventory : Inventory
     /// Sets the item in the player's hand.
     /// </summary>
     /// <param name="stack">The ItemStack to set.</param>
-    public void setItemInHand(ItemStack? stack) => setItem(_heldItemSlot, stack);
+    public void setItemInHand(ItemStack? stack)
+    {
+        EnsureSynced();
+        setItem(_heldItemSlot, stack);
+    }
 
     /// <summary>
     /// Gets the slot number of the currently held item.
@@ -168,6 +183,8 @@ public class PlayerInventory : Inventory
         if (slot < 0 || slot >= QUICKBAR_SIZE)
             throw new ArgumentException($"Slot must be between 0 and {QUICKBAR_SIZE - 1} inclusive.");
         _heldItemSlot = slot;
+        if (_holder != null)
+            NativeBridge.SetHeldItemSlot?.Invoke(_holder.getEntityId(), slot);
     }
 
     /// <summary>
@@ -199,4 +216,128 @@ public class PlayerInventory : Inventory
     /// </summary>
     /// <returns>The HumanEntity that owns this inventory.</returns>
     public HumanEntity? getHolder() => _holder;
+
+    private static ItemMeta? ReadMetaFromNative(int entityId, int slot)
+    {
+        if (NativeBridge.GetItemMeta == null)
+            return null;
+
+        byte[] buf = new byte[4096];
+        int bytesWritten;
+        var gh = GCHandle.Alloc(buf, GCHandleType.Pinned);
+        try
+        {
+            bytesWritten = NativeBridge.GetItemMeta(entityId, slot, gh.AddrOfPinnedObject(), buf.Length);
+        }
+        finally
+        {
+            gh.Free();
+        }
+
+        if (bytesWritten <= 0)
+            return null;
+
+        int offset = 0;
+        int nameLen = BitConverter.ToInt32(buf, offset);
+        offset += 4;
+
+        string? displayName = null;
+        if (nameLen > 0)
+        {
+            displayName = Encoding.UTF8.GetString(buf, offset, nameLen);
+            offset += nameLen;
+        }
+
+        int loreCount = 0;
+        if (offset + 4 <= bytesWritten)
+        {
+            loreCount = BitConverter.ToInt32(buf, offset);
+            offset += 4;
+        }
+
+        List<string>? lore = null;
+        if (loreCount > 0)
+        {
+            lore = new List<string>(loreCount);
+            for (int i = 0; i < loreCount; i++)
+            {
+                if (offset + 4 > bytesWritten) break;
+                int lineLen = BitConverter.ToInt32(buf, offset);
+                offset += 4;
+                if (lineLen > 0 && offset + lineLen <= bytesWritten)
+                {
+                    lore.Add(Encoding.UTF8.GetString(buf, offset, lineLen));
+                    offset += lineLen;
+                }
+                else
+                {
+                    lore.Add(string.Empty);
+                }
+            }
+        }
+
+        if (displayName == null && (lore == null || lore.Count == 0))
+            return null;
+
+        var meta = new ItemMeta();
+        if (displayName != null)
+            meta.setDisplayName(displayName);
+        if (lore != null && lore.Count > 0)
+            meta.setLore(lore);
+        return meta;
+    }
+
+    private static void WriteMetaToNative(int entityId, int slot, ItemMeta? meta)
+    {
+        if (NativeBridge.SetItemMeta == null)
+            return;
+
+        if (meta == null || meta.isEmpty())
+        {
+            NativeBridge.SetItemMeta(entityId, slot, IntPtr.Zero, 0);
+            return;
+        }
+
+        using var ms = new System.IO.MemoryStream(512);
+        using var bw = new System.IO.BinaryWriter(ms);
+
+        if (meta.hasDisplayName())
+        {
+            byte[] nameBytes = Encoding.UTF8.GetBytes(meta.getDisplayName());
+            bw.Write(nameBytes.Length);
+            bw.Write(nameBytes);
+        }
+        else
+        {
+            bw.Write(0);
+        }
+
+        if (meta.hasLore())
+        {
+            var lore = meta.getLore();
+            bw.Write(lore.Count);
+            foreach (var line in lore)
+            {
+                byte[] lineBytes = Encoding.UTF8.GetBytes(line ?? string.Empty);
+                bw.Write(lineBytes.Length);
+                bw.Write(lineBytes);
+            }
+        }
+        else
+        {
+            bw.Write(0);
+        }
+
+        bw.Flush();
+        byte[] data = ms.ToArray();
+        var gh = GCHandle.Alloc(data, GCHandleType.Pinned);
+        try
+        {
+            NativeBridge.SetItemMeta(entityId, slot, gh.AddrOfPinnedObject(), data.Length);
+        }
+        finally
+        {
+            gh.Free();
+        }
+    }
 }
