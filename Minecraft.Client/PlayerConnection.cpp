@@ -1630,13 +1630,9 @@ bool PlayerConnection::isDisconnected()
 
 void PlayerConnection::handleDebugOptions(shared_ptr<DebugOptionsPacket> packet)
 {
-	// Only allow debug options if the player is an operator (host or moderator with cheats enabled).
-	// Without this check, any client could send a DebugOptionsPacket to any server and
-	// grant themselves debug privileges like "Craft Anything" - even on servers they don't own.
-	if (!server->getPlayers()->isOp(player))
-		return;
-
-	player->SetDebugOptions(packet->m_uiVal);
+#ifdef _DEBUG
+    player->SetDebugOptions(packet->m_uiVal);
+#endif
 }
 
 void PlayerConnection::handleCraftItem(shared_ptr<CraftItemPacket> packet)
