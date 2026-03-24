@@ -97,6 +97,41 @@ public static class FourKit
         }
     }
 
+    internal static Entity.Entity? GetEntityByEntityId(int entityId)
+    {
+        var player = GetPlayerByEntityId(entityId);
+        if (player != null) return player;
+
+        if (NativeBridge.GetEntityInfo == null) return null;
+
+        IntPtr buf = System.Runtime.InteropServices.Marshal.AllocHGlobal(5 * sizeof(double));
+        try
+        {
+            NativeBridge.GetEntityInfo(entityId, buf);
+            double[] data = new double[5];
+            System.Runtime.InteropServices.Marshal.Copy(buf, data, 0, 5);
+
+            int typeId = (int)data[0];
+            if (typeId < 0) return null;
+
+            var entityType = Enum.IsDefined(typeof(Entity.EntityType), typeId)
+                ? (Entity.EntityType)typeId
+                : Entity.EntityType.UNKNOWN;
+            int dimId = (int)data[4];
+
+            var entity = new Entity.Entity();
+            entity.SetEntityIdInternal(entityId);
+            entity.SetEntityTypeInternal(entityType);
+            entity.SetDimensionInternal(dimId);
+            entity.SetLocation(new Location(getWorld(dimId), data[1], data[2], data[3]));
+            return entity;
+        }
+        finally
+        {
+            System.Runtime.InteropServices.Marshal.FreeHGlobal(buf);
+        }
+    }
+
     internal static Player TrackPlayer(int entityId, string name)
     {
         lock (_playerLock)

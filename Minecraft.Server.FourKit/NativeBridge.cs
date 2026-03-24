@@ -156,6 +156,24 @@ internal static class NativeBridge
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     internal delegate void NativeSpawnParticleDelegate(int entityId, int particleId, float x, float y, float z, float offsetX, float offsetY, float offsetZ, float speed, int count);
 
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate int NativeSetPassengerDelegate(int entityId, int passengerEntityId);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate int NativeLeaveVehicleDelegate(int entityId);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate int NativeEjectDelegate(int entityId);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate int NativeGetVehicleIdDelegate(int entityId);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate int NativeGetPassengerIdDelegate(int entityId);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate void NativeGetEntityInfoDelegate(int entityId, IntPtr outBuf);
+
 
     internal static NativeDamageDelegate? DamagePlayer;
     internal static NativeSetHealthDelegate? SetPlayerHealth;
@@ -208,6 +226,12 @@ internal static class NativeBridge
     internal static NativeSetSaturationDelegate? SetSaturation;
     internal static NativeSetExhaustionDelegate? SetExhaustion;
     internal static NativeSpawnParticleDelegate? SpawnParticle;
+    internal static NativeSetPassengerDelegate? SetPassenger;
+    internal static NativeLeaveVehicleDelegate? LeaveVehicle;
+    internal static NativeEjectDelegate? Eject;
+    internal static NativeGetVehicleIdDelegate? GetVehicleId;
+    internal static NativeGetPassengerIdDelegate? GetPassengerId;
+    internal static NativeGetEntityInfoDelegate? GetEntityInfo;
 
     internal static void SetCallbacks(IntPtr damage, IntPtr setHealth, IntPtr teleport, IntPtr setGameMode, IntPtr broadcastMessage, IntPtr setFallDistance, IntPtr getPlayerSnapshot, IntPtr sendMessage, IntPtr setWalkSpeed, IntPtr teleportEntity)
     {
@@ -285,5 +309,15 @@ internal static class NativeBridge
     internal static void SetParticleCallbacks(IntPtr spawnParticle)
     {
         SpawnParticle = Marshal.GetDelegateForFunctionPointer<NativeSpawnParticleDelegate>(spawnParticle);
+    }
+
+    internal static void SetVehicleCallbacks(IntPtr setPassenger, IntPtr leaveVehicle, IntPtr eject, IntPtr getVehicleId, IntPtr getPassengerId, IntPtr getEntityInfo)
+    {
+        SetPassenger = Marshal.GetDelegateForFunctionPointer<NativeSetPassengerDelegate>(setPassenger);
+        LeaveVehicle = Marshal.GetDelegateForFunctionPointer<NativeLeaveVehicleDelegate>(leaveVehicle);
+        Eject = Marshal.GetDelegateForFunctionPointer<NativeEjectDelegate>(eject);
+        GetVehicleId = Marshal.GetDelegateForFunctionPointer<NativeGetVehicleIdDelegate>(getVehicleId);
+        GetPassengerId = Marshal.GetDelegateForFunctionPointer<NativeGetPassengerIdDelegate>(getPassengerId);
+        GetEntityInfo = Marshal.GetDelegateForFunctionPointer<NativeGetEntityInfoDelegate>(getEntityInfo);
     }
 }

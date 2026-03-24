@@ -639,6 +639,19 @@ public static class FourKitHost
     }
 
     [UnmanagedCallersOnly]
+    public static void SetVehicleCallbacks(IntPtr setPassenger, IntPtr leaveVehicle, IntPtr eject, IntPtr getVehicleId, IntPtr getPassengerId, IntPtr getEntityInfo)
+    {
+        try
+        {
+            NativeBridge.SetVehicleCallbacks(setPassenger, leaveVehicle, eject, getVehicleId, getPassengerId, getEntityInfo);
+        }
+        catch (Exception ex)
+        {
+            ServerLog.Error("fourkit", $"SetVehicleCallbacks error: {ex}");
+        }
+    }
+
+    [UnmanagedCallersOnly]
     public static long FirePlayerDropItem(int entityId, int itemId, int itemCount, int itemAux,
         IntPtr outItemIdPtr, IntPtr outItemCountPtr, IntPtr outItemAuxPtr)
     {

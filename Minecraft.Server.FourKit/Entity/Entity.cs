@@ -5,7 +5,7 @@ using Minecraft.Server.FourKit.Util;
 /// <summary>
 /// Represents a base entity in the world
 /// </summary>
-public abstract class Entity
+public class Entity
 {
     private Location _location = new();
     private Guid _uniqueId = Guid.NewGuid();
@@ -99,6 +99,70 @@ public abstract class Entity
         _velocityY = velocity.getY();
         _velocityZ = velocity.getZ();
         NativeBridge.SetVelocity?.Invoke(getEntityId(), velocity.getX(), velocity.getY(), velocity.getZ());
+    }
+
+    /// <summary>
+    /// Returns whether this entity is inside a vehicle.
+    /// </summary>
+    /// <returns><c>true</c> if the entity is in a vehicle.</returns>
+    public bool isInsideVehicle()
+    {
+        return (NativeBridge.GetVehicleId?.Invoke(getEntityId()) ?? -1) >= 0;
+    }
+
+    /// <summary>
+    /// Leave the current vehicle. If the entity is currently in a vehicle
+    /// (and is removed from it), <c>true</c> will be returned, otherwise
+    /// <c>false</c> will be returned.
+    /// </summary>
+    /// <returns><c>true</c> if the entity was in a vehicle.</returns>
+    public bool leaveVehicle()
+    {
+        return NativeBridge.LeaveVehicle?.Invoke(getEntityId()) != 0;
+    }
+
+    /// <summary>
+    /// Get the vehicle that this entity is inside. If there is no vehicle,
+    /// <c>null</c> will be returned.
+    /// </summary>
+    /// <returns>The current vehicle, or <c>null</c>.</returns>
+    public Entity? getVehicle()
+    {
+        int vehicleId = NativeBridge.GetVehicleId?.Invoke(getEntityId()) ?? -1;
+        if (vehicleId < 0) return null;
+        return FourKit.GetEntityByEntityId(vehicleId);
+    }
+
+    /// <summary>
+    /// Eject any passenger.
+    /// </summary>
+    /// <returns><c>true</c> if there was a passenger.</returns>
+    public bool eject()
+    {
+        return NativeBridge.Eject?.Invoke(getEntityId()) != 0;
+    }
+
+    /// <summary>
+    /// Gets the primary passenger of a vehicle. For vehicles that could
+    /// have multiple passengers, this will only return the primary passenger.
+    /// </summary>
+    /// <returns>The passenger entity, or <c>null</c>.</returns>
+    public Entity? getPassenger()
+    {
+        int passengerId = NativeBridge.GetPassengerId?.Invoke(getEntityId()) ?? -1;
+        if (passengerId < 0) return null;
+        return FourKit.GetEntityByEntityId(passengerId);
+    }
+
+    /// <summary>
+    /// Set the passenger of a vehicle.
+    /// </summary>
+    /// <param name="passenger">The new passenger.</param>
+    /// <returns><c>false</c> if it could not be done for whatever reason.</returns>
+    public bool setPassenger(Entity passenger)
+    {
+        if (passenger == null || NativeBridge.SetPassenger == null) return false;
+        return NativeBridge.SetPassenger(getEntityId(), passenger.getEntityId()) != 0;
     }
 
     // INTERNAL

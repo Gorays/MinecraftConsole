@@ -6,6 +6,7 @@ using Minecraft.Server.FourKit.Inventory;
 /// <summary>
 /// An abstract base class for events that describe an interaction between a
 /// <see cref="HumanEntity"/> and the contents of an <see cref="Inventory"/>.
+/// This is currently not emitted anywhere, use <see cref="InventoryClickEvent"/> instead.
 /// </summary>
 public abstract class InventoryInteractEvent : InventoryEvent, Cancellable
 {
