@@ -12,6 +12,11 @@ public class Player : HumanEntity, OfflinePlayer, CommandSender
 {
     private float _saturation = 5.0f;
     private float _walkSpeed = 0.2f;
+    private float _exhaustion;
+    private int _foodLevel = 20;
+    private int _level;
+    private float _exp;
+    private int _totalExperience;
     private Guid _playerUniqueId;
     private string? _displayName;
     private bool _sneaking;
@@ -270,6 +275,104 @@ public class Player : HumanEntity, OfflinePlayer, CommandSender
         }
     }
 
+    /// <summary>
+    /// Gets the players current experience level.
+    /// </summary>
+    /// <returns>Current experience level.</returns>
+    public int getLevel() => _level;
+
+    /// <summary>
+    /// Sets the players current experience level.
+    /// </summary>
+    /// <param name="level">New experience level.</param>
+    public void setLevel(int level)
+    {
+        _level = level;
+        NativeBridge.SetLevel?.Invoke(getEntityId(), level);
+    }
+
+    /// <summary>
+    /// Gets the players current experience points towards the next level.
+    /// This is a percentage value. 0 is "no progress" and 1 is "next level".
+    /// </summary>
+    /// <returns>Current experience points.</returns>
+    public float getExp() => _exp;
+
+    /// <summary>
+    /// Sets the players current experience points towards the next level.
+    /// This is a percentage value. 0 is "no progress" and 1 is "next level".
+    /// </summary>
+    /// <param name="exp">New experience points.</param>
+    public void setExp(float exp)
+    {
+        _exp = exp;
+        NativeBridge.SetExp?.Invoke(getEntityId(), exp);
+    }
+
+    /// <summary>
+    /// Gives the player the amount of experience specified.
+    /// </summary>
+    /// <param name="amount">Exp amount to give.</param>
+    public void giveExp(int amount)
+    {
+        NativeBridge.GiveExp?.Invoke(getEntityId(), amount);
+    }
+
+    /// <summary>
+    /// Gives the player the amount of experience levels specified.
+    /// Levels can be taken by specifying a negative amount.
+    /// </summary>
+    /// <param name="amount">Amount of experience levels to give or take.</param>
+    public void giveExpLevels(int amount)
+    {
+        NativeBridge.GiveExpLevels?.Invoke(getEntityId(), amount);
+    }
+
+    /// <summary>
+    /// Gets the players current exhaustion level.
+    /// Exhaustion controls how fast the food level drops. While you have a
+    /// certain amount of exhaustion, your saturation will drop to zero, and
+    /// then your food will drop to zero.
+    /// </summary>
+    /// <returns>Exhaustion level.</returns>
+    public float getExhaustion() => _exhaustion;
+
+    /// <summary>
+    /// Sets the players current exhaustion level.
+    /// </summary>
+    /// <param name="value">Exhaustion level.</param>
+    public void setExhaustion(float value)
+    {
+        _exhaustion = value;
+        NativeBridge.SetExhaustion?.Invoke(getEntityId(), value);
+    }
+
+    /// <summary>
+    /// Sets the players current saturation level.
+    /// </summary>
+    /// <param name="value">Saturation level.</param>
+    public void setSaturation(float value)
+    {
+        _saturation = value;
+        NativeBridge.SetSaturation?.Invoke(getEntityId(), value);
+    }
+
+    /// <summary>
+    /// Gets the players current food level.
+    /// </summary>
+    /// <returns>Food level.</returns>
+    public int getFoodLevel() => _foodLevel;
+
+    /// <summary>
+    /// Sets the players current food level.
+    /// </summary>
+    /// <param name="value">New food level.</param>
+    public void setFoodLevel(int value)
+    {
+        _foodLevel = value;
+        NativeBridge.SetFoodLevel?.Invoke(getEntityId(), value);
+    }
+
     // INTERNAL
     internal void SetSaturationInternal(float saturation) => _saturation = saturation;
     internal void SetWalkSpeedInternal(float walkSpeed) => _walkSpeed = walkSpeed;
@@ -278,4 +381,9 @@ public class Player : HumanEntity, OfflinePlayer, CommandSender
     internal void SetSprintingInternal(bool sprinting) => _sprinting = sprinting;
     internal void SetAllowFlightInternal(bool allowFlight) => _allowFlight = allowFlight;
     internal void SetSleepingIgnoredInternal(bool ignored) => _sleepingIgnored = ignored;
+    internal void SetLevelInternal(int level) => _level = level;
+    internal void SetExpInternal(float exp) => _exp = exp;
+    internal void SetTotalExperienceInternal(int totalExp) => _totalExperience = totalExp;
+    internal void SetFoodLevelInternal(int foodLevel) => _foodLevel = foodLevel;
+    internal void SetExhaustionInternal(float exhaustion) => _exhaustion = exhaustion;
 }

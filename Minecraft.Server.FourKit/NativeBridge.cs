@@ -132,6 +132,27 @@ internal static class NativeBridge
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     internal delegate void NativeSetSleepingIgnoredDelegate(int entityId, int ignored);
 
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate void NativeSetLevelDelegate(int entityId, int level);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate void NativeSetExpDelegate(int entityId, float exp);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate void NativeGiveExpDelegate(int entityId, int amount);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate void NativeGiveExpLevelsDelegate(int entityId, int amount);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate void NativeSetFoodLevelDelegate(int entityId, int foodLevel);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate void NativeSetSaturationDelegate(int entityId, float saturation);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate void NativeSetExhaustionDelegate(int entityId, float exhaustion);
+
 
     internal static NativeDamageDelegate? DamagePlayer;
     internal static NativeSetHealthDelegate? SetPlayerHealth;
@@ -176,6 +197,13 @@ internal static class NativeBridge
     internal static NativeSetAllowFlightDelegate? SetAllowFlight;
     internal static NativePlaySoundDelegate? PlaySound;
     internal static NativeSetSleepingIgnoredDelegate? SetSleepingIgnored;
+    internal static NativeSetLevelDelegate? SetLevel;
+    internal static NativeSetExpDelegate? SetExp;
+    internal static NativeGiveExpDelegate? GiveExp;
+    internal static NativeGiveExpLevelsDelegate? GiveExpLevels;
+    internal static NativeSetFoodLevelDelegate? SetFoodLevel;
+    internal static NativeSetSaturationDelegate? SetSaturation;
+    internal static NativeSetExhaustionDelegate? SetExhaustion;
 
     internal static void SetCallbacks(IntPtr damage, IntPtr setHealth, IntPtr teleport, IntPtr setGameMode, IntPtr broadcastMessage, IntPtr setFallDistance, IntPtr getPlayerSnapshot, IntPtr sendMessage, IntPtr setWalkSpeed, IntPtr teleportEntity)
     {
@@ -237,5 +265,16 @@ internal static class NativeBridge
         SetAllowFlight = Marshal.GetDelegateForFunctionPointer<NativeSetAllowFlightDelegate>(setAllowFlight);
         PlaySound = Marshal.GetDelegateForFunctionPointer<NativePlaySoundDelegate>(playSound);
         SetSleepingIgnored = Marshal.GetDelegateForFunctionPointer<NativeSetSleepingIgnoredDelegate>(setSleepingIgnored);
+    }
+
+    internal static void SetExperienceCallbacks(IntPtr setLevel, IntPtr setExp, IntPtr giveExp, IntPtr giveExpLevels, IntPtr setFoodLevel, IntPtr setSaturation, IntPtr setExhaustion)
+    {
+        SetLevel = Marshal.GetDelegateForFunctionPointer<NativeSetLevelDelegate>(setLevel);
+        SetExp = Marshal.GetDelegateForFunctionPointer<NativeSetExpDelegate>(setExp);
+        GiveExp = Marshal.GetDelegateForFunctionPointer<NativeGiveExpDelegate>(giveExp);
+        GiveExpLevels = Marshal.GetDelegateForFunctionPointer<NativeGiveExpLevelsDelegate>(giveExpLevels);
+        SetFoodLevel = Marshal.GetDelegateForFunctionPointer<NativeSetFoodLevelDelegate>(setFoodLevel);
+        SetSaturation = Marshal.GetDelegateForFunctionPointer<NativeSetSaturationDelegate>(setSaturation);
+        SetExhaustion = Marshal.GetDelegateForFunctionPointer<NativeSetExhaustionDelegate>(setExhaustion);
     }
 }

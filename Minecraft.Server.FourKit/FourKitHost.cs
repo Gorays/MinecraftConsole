@@ -613,6 +613,19 @@ public static class FourKitHost
     }
 
     [UnmanagedCallersOnly]
+    public static void SetExperienceCallbacks(IntPtr setLevel, IntPtr setExp, IntPtr giveExp, IntPtr giveExpLevels, IntPtr setFoodLevel, IntPtr setSaturation, IntPtr setExhaustion)
+    {
+        try
+        {
+            NativeBridge.SetExperienceCallbacks(setLevel, setExp, giveExp, giveExpLevels, setFoodLevel, setSaturation, setExhaustion);
+        }
+        catch (Exception ex)
+        {
+            ServerLog.Error("fourkit", $"SetExperienceCallbacks error: {ex}");
+        }
+    }
+
+    [UnmanagedCallersOnly]
     public static long FirePlayerDropItem(int entityId, int itemId, int itemCount, int itemAux,
         IntPtr outItemIdPtr, IntPtr outItemCountPtr, IntPtr outItemAuxPtr)
     {
@@ -966,12 +979,12 @@ public static class FourKitHost
         };
     }
 
-    // double[21] = { x, y, z, health, maxHealth, fallDistance, gameMode, walkSpeed, yaw, pitch, dimension, isSleeping, sleepTimer, sneaking, sprinting, onGround, velocityX, velocityY, velocityZ, allowFlight, sleepingIgnored }
+    // double[27] = { x, y, z, health, maxHealth, fallDistance, gameMode, walkSpeed, yaw, pitch, dimension, isSleeping, sleepTimer, sneaking, sprinting, onGround, velocityX, velocityY, velocityZ, allowFlight, sleepingIgnored, experienceLevel, experienceProgress, totalExperience, foodLevel, saturation, exhaustion }
     private static void SyncPlayerFromNative(Player player)
     {
         if (NativeBridge.GetPlayerSnapshot == null)
             return;
-        double[] buf = new double[21];
+        double[] buf = new double[27];
         var gh = GCHandle.Alloc(buf, GCHandleType.Pinned);
         try
         {
@@ -998,6 +1011,12 @@ public static class FourKitHost
         player.SetVelocityInternal(buf[16], buf[17], buf[18]);
         player.SetAllowFlightInternal(buf[19] != 0.0);
         player.SetSleepingIgnoredInternal(buf[20] != 0.0);
+        player.SetLevelInternal((int)buf[21]);
+        player.SetExpInternal((float)buf[22]);
+        player.SetTotalExperienceInternal((int)buf[23]);
+        player.SetFoodLevelInternal((int)buf[24]);
+        player.SetSaturationInternal((float)buf[25]);
+        player.SetExhaustionInternal((float)buf[26]);
     }
 
     private static void BroadcastNativeMessage(string message)
