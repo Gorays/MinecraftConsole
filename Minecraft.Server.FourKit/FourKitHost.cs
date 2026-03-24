@@ -626,6 +626,19 @@ public static class FourKitHost
     }
 
     [UnmanagedCallersOnly]
+    public static void SetParticleCallbacks(IntPtr spawnParticle)
+    {
+        try
+        {
+            NativeBridge.SetParticleCallbacks(spawnParticle);
+        }
+        catch (Exception ex)
+        {
+            ServerLog.Error("fourkit", $"SetParticleCallbacks error: {ex}");
+        }
+    }
+
+    [UnmanagedCallersOnly]
     public static long FirePlayerDropItem(int entityId, int itemId, int itemCount, int itemAux,
         IntPtr outItemIdPtr, IntPtr outItemCountPtr, IntPtr outItemAuxPtr)
     {

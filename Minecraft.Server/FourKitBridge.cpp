@@ -39,6 +39,7 @@
 #include "..\Minecraft.World\SetExperiencePacket.h"
 #include "..\Minecraft.World\SetHealthPacket.h"
 #include "..\Minecraft.World\LevelSoundPacket.h"
+#include "..\Minecraft.World\LevelParticlesPacket.h"
 #include "..\Minecraft.World\SimpleContainer.h"
 #include "..\Minecraft.World\Slot.h"
 #include "..\Minecraft.World\Tile.h"
@@ -180,6 +181,7 @@ typedef int(__stdcall *fn_fire_bed_enter)(int entityId, int dimId, int bedX, int
 typedef void(__stdcall *fn_fire_bed_leave)(int entityId, int dimId, int bedX, int bedY, int bedZ);
 typedef void(__stdcall *fn_set_entity_callbacks)(void *setSneaking, void *setVelocity, void *setAllowFlight, void *playSound, void *setSleepingIgnored);
 typedef void(__stdcall *fn_set_experience_callbacks)(void *setLevel, void *setExp, void *giveExp, void *giveExpLevels, void *setFoodLevel, void *setSaturation, void *setExhaustion);
+typedef void(__stdcall *fn_set_particle_callbacks)(void *spawnParticle);
 
 struct OpenContainerInfo
 {
@@ -222,6 +224,7 @@ static fn_fire_bed_enter s_managedFireBedEnter = nullptr;
 static fn_fire_bed_leave s_managedFireBedLeave = nullptr;
 static fn_set_entity_callbacks s_managedSetEntityCallbacks = nullptr;
 static fn_set_experience_callbacks s_managedSetExperienceCallbacks = nullptr;
+static fn_set_particle_callbacks s_managedSetParticleCallbacks = nullptr;
 
 static bool s_initialized = false;
 
@@ -1432,6 +1435,16 @@ static void __cdecl NativeSetExhaustion(int entityId, float exhaustion)
     fd->setExhaustion(exhaustion);
 }
 
+static void __cdecl NativeSpawnParticle(int entityId, int particleId, float x, float y, float z, float offsetX, float offsetY, float offsetZ, float speed, int count)
+{
+    // todo(SYLV): i glaub des geht a gscheider
+    auto player = FindPlayer(entityId);
+    if (!player || !player->connection) return;
+    wchar_t buf[32];
+    swprintf_s(buf, L"%d", particleId);
+    player->connection->send(std::make_shared<LevelParticlesPacket>(std::wstring(buf), x, y, z, offsetX, offsetY, offsetZ, speed, count));
+}
+
 static std::wstring FindNet10SystemRoot()
 {
     // overengineered
@@ -1676,6 +1689,7 @@ void Initialize()
     ok = ok && GetManagedEntryPoint(loadAssembly, assemblyPath.c_str(), typeName, L"FireBedLeave", (void **)&s_managedFireBedLeave);
     ok = ok && GetManagedEntryPoint(loadAssembly, assemblyPath.c_str(), typeName, L"SetEntityCallbacks", (void **)&s_managedSetEntityCallbacks);
     ok = ok && GetManagedEntryPoint(loadAssembly, assemblyPath.c_str(), typeName, L"SetExperienceCallbacks", (void **)&s_managedSetExperienceCallbacks);
+    ok = ok && GetManagedEntryPoint(loadAssembly, assemblyPath.c_str(), typeName, L"SetParticleCallbacks", (void **)&s_managedSetParticleCallbacks);
 
     if (!ok)
     {
@@ -1747,6 +1761,9 @@ void Initialize()
         (void *)&NativeSetFoodLevel,
         (void *)&NativeSetSaturation,
         (void *)&NativeSetExhaustion);
+
+    s_managedSetParticleCallbacks(
+        (void *)&NativeSpawnParticle);
 
     LogInfo("fourkit", "FourKit initialized successfully.");
 }

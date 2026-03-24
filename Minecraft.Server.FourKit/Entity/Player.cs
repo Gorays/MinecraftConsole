@@ -373,6 +373,238 @@ public class Player : HumanEntity, OfflinePlayer, CommandSender
         NativeBridge.SetFoodLevel?.Invoke(getEntityId(), value);
     }
 
+    /// <summary>
+    /// Spawns the particle (the number of times specified by count)
+    /// at the target location. Only this player will see the particle.
+    /// </summary>
+    /// <param name="particle">The particle to spawn.</param>
+    /// <param name="location">The location to spawn at.</param>
+    /// <param name="count">The number of particles.</param>
+    public void spawnParticle(Particle particle, Location location, int count)
+    {
+        spawnParticleInternal(particle, location.X, location.Y, location.Z, count, 0, 0, 0, 0, null);
+    }
+
+    /// <summary>
+    /// Spawns the particle (the number of times specified by count)
+    /// at the target location. Only this player will see the particle.
+    /// </summary>
+    /// <param name="particle">The particle to spawn.</param>
+    /// <param name="x">The position on the x axis to spawn at.</param>
+    /// <param name="y">The position on the y axis to spawn at.</param>
+    /// <param name="z">The position on the z axis to spawn at.</param>
+    /// <param name="count">The number of particles.</param>
+    public void spawnParticle(Particle particle, double x, double y, double z, int count)
+    {
+        spawnParticleInternal(particle, x, y, z, count, 0, 0, 0, 0, null);
+    }
+
+    /// <summary>
+    /// Spawns the particle (the number of times specified by count)
+    /// at the target location. Only this player will see the particle.
+    /// </summary>
+    /// <param name="particle">The particle to spawn.</param>
+    /// <param name="location">The location to spawn at.</param>
+    /// <param name="count">The number of particles.</param>
+    /// <param name="data">The data to use for the particle or null.</param>
+    /// <typeparam name="T">The type of the particle data.</typeparam>
+    public void spawnParticle<T>(Particle particle, Location location, int count, T? data)
+    {
+        spawnParticleInternal(particle, location.X, location.Y, location.Z, count, 0, 0, 0, 0, data);
+    }
+
+    /// <summary>
+    /// Spawns the particle (the number of times specified by count)
+    /// at the target location. Only this player will see the particle.
+    /// </summary>
+    /// <param name="particle">The particle to spawn.</param>
+    /// <param name="x">The position on the x axis to spawn at.</param>
+    /// <param name="y">The position on the y axis to spawn at.</param>
+    /// <param name="z">The position on the z axis to spawn at.</param>
+    /// <param name="count">The number of particles.</param>
+    /// <param name="data">The data to use for the particle or null.</param>
+    /// <typeparam name="T">The type of the particle data.</typeparam>
+    public void spawnParticle<T>(Particle particle, double x, double y, double z, int count, T? data)
+    {
+        spawnParticleInternal(particle, x, y, z, count, 0, 0, 0, 0, data);
+    }
+
+    /// <summary>
+    /// Spawns the particle (the number of times specified by count)
+    /// at the target location. The position of each particle will be
+    /// randomized positively and negatively by the offset parameters
+    /// on each axis. Only this player will see the particle.
+    /// </summary>
+    /// <param name="particle">The particle to spawn.</param>
+    /// <param name="location">The location to spawn at.</param>
+    /// <param name="count">The number of particles.</param>
+    /// <param name="offsetX">The maximum random offset on the X axis.</param>
+    /// <param name="offsetY">The maximum random offset on the Y axis.</param>
+    /// <param name="offsetZ">The maximum random offset on the Z axis.</param>
+    public void spawnParticle(Particle particle, Location location, int count, double offsetX, double offsetY, double offsetZ)
+    {
+        spawnParticleInternal(particle, location.X, location.Y, location.Z, count, offsetX, offsetY, offsetZ, 0, null);
+    }
+
+    /// <summary>
+    /// Spawns the particle (the number of times specified by count)
+    /// at the target location. The position of each particle will be
+    /// randomized positively and negatively by the offset parameters
+    /// on each axis. Only this player will see the particle.
+    /// </summary>
+    /// <param name="particle">The particle to spawn.</param>
+    /// <param name="x">The position on the x axis to spawn at.</param>
+    /// <param name="y">The position on the y axis to spawn at.</param>
+    /// <param name="z">The position on the z axis to spawn at.</param>
+    /// <param name="count">The number of particles.</param>
+    /// <param name="offsetX">The maximum random offset on the X axis.</param>
+    /// <param name="offsetY">The maximum random offset on the Y axis.</param>
+    /// <param name="offsetZ">The maximum random offset on the Z axis.</param>
+    public void spawnParticle(Particle particle, double x, double y, double z, int count, double offsetX, double offsetY, double offsetZ)
+    {
+        spawnParticleInternal(particle, x, y, z, count, offsetX, offsetY, offsetZ, 0, null);
+    }
+
+    /// <summary>
+    /// Spawns the particle (the number of times specified by count)
+    /// at the target location. The position of each particle will be
+    /// randomized positively and negatively by the offset parameters
+    /// on each axis. Only this player will see the particle.
+    /// </summary>
+    /// <param name="particle">The particle to spawn.</param>
+    /// <param name="location">The location to spawn at.</param>
+    /// <param name="count">The number of particles.</param>
+    /// <param name="offsetX">The maximum random offset on the X axis.</param>
+    /// <param name="offsetY">The maximum random offset on the Y axis.</param>
+    /// <param name="offsetZ">The maximum random offset on the Z axis.</param>
+    /// <param name="data">The data to use for the particle or null.</param>
+    /// <typeparam name="T">The type of the particle data.</typeparam>
+    public void spawnParticle<T>(Particle particle, Location location, int count, double offsetX, double offsetY, double offsetZ, T? data)
+    {
+        spawnParticleInternal(particle, location.X, location.Y, location.Z, count, offsetX, offsetY, offsetZ, 0, data);
+    }
+
+    /// <summary>
+    /// Spawns the particle (the number of times specified by count)
+    /// at the target location. The position of each particle will be
+    /// randomized positively and negatively by the offset parameters
+    /// on each axis. Only this player will see the particle.
+    /// </summary>
+    /// <param name="particle">The particle to spawn.</param>
+    /// <param name="x">The position on the x axis to spawn at.</param>
+    /// <param name="y">The position on the y axis to spawn at.</param>
+    /// <param name="z">The position on the z axis to spawn at.</param>
+    /// <param name="count">The number of particles.</param>
+    /// <param name="offsetX">The maximum random offset on the X axis.</param>
+    /// <param name="offsetY">The maximum random offset on the Y axis.</param>
+    /// <param name="offsetZ">The maximum random offset on the Z axis.</param>
+    /// <param name="data">The data to use for the particle or null.</param>
+    /// <typeparam name="T">The type of the particle data.</typeparam>
+    public void spawnParticle<T>(Particle particle, double x, double y, double z, int count, double offsetX, double offsetY, double offsetZ, T? data)
+    {
+        spawnParticleInternal(particle, x, y, z, count, offsetX, offsetY, offsetZ, 0, data);
+    }
+
+    /// <summary>
+    /// Spawns the particle (the number of times specified by count)
+    /// at the target location. The position of each particle will be
+    /// randomized positively and negatively by the offset parameters
+    /// on each axis. Only this player will see the particle.
+    /// </summary>
+    /// <param name="particle">The particle to spawn.</param>
+    /// <param name="location">The location to spawn at.</param>
+    /// <param name="count">The number of particles.</param>
+    /// <param name="offsetX">The maximum random offset on the X axis.</param>
+    /// <param name="offsetY">The maximum random offset on the Y axis.</param>
+    /// <param name="offsetZ">The maximum random offset on the Z axis.</param>
+    /// <param name="extra">The extra data for this particle, depends on the particle used (normally speed).</param>
+    public void spawnParticle(Particle particle, Location location, int count, double offsetX, double offsetY, double offsetZ, double extra)
+    {
+        spawnParticleInternal(particle, location.X, location.Y, location.Z, count, offsetX, offsetY, offsetZ, extra, null);
+    }
+
+    /// <summary>
+    /// Spawns the particle (the number of times specified by count)
+    /// at the target location. The position of each particle will be
+    /// randomized positively and negatively by the offset parameters
+    /// on each axis. Only this player will see the particle.
+    /// </summary>
+    /// <param name="particle">The particle to spawn.</param>
+    /// <param name="x">The position on the x axis to spawn at.</param>
+    /// <param name="y">The position on the y axis to spawn at.</param>
+    /// <param name="z">The position on the z axis to spawn at.</param>
+    /// <param name="count">The number of particles.</param>
+    /// <param name="offsetX">The maximum random offset on the X axis.</param>
+    /// <param name="offsetY">The maximum random offset on the Y axis.</param>
+    /// <param name="offsetZ">The maximum random offset on the Z axis.</param>
+    /// <param name="extra">The extra data for this particle, depends on the particle used (normally speed).</param>
+    public void spawnParticle(Particle particle, double x, double y, double z, int count, double offsetX, double offsetY, double offsetZ, double extra)
+    {
+        spawnParticleInternal(particle, x, y, z, count, offsetX, offsetY, offsetZ, extra, null);
+    }
+
+    /// <summary>
+    /// Spawns the particle (the number of times specified by count)
+    /// at the target location. The position of each particle will be
+    /// randomized positively and negatively by the offset parameters
+    /// on each axis. Only this player will see the particle.
+    /// </summary>
+    /// <param name="particle">The particle to spawn.</param>
+    /// <param name="location">The location to spawn at.</param>
+    /// <param name="count">The number of particles.</param>
+    /// <param name="offsetX">The maximum random offset on the X axis.</param>
+    /// <param name="offsetY">The maximum random offset on the Y axis.</param>
+    /// <param name="offsetZ">The maximum random offset on the Z axis.</param>
+    /// <param name="extra">The extra data for this particle, depends on the particle used (normally speed).</param>
+    /// <param name="data">The data to use for the particle or null.</param>
+    /// <typeparam name="T">The type of the particle data.</typeparam>
+    public void spawnParticle<T>(Particle particle, Location location, int count, double offsetX, double offsetY, double offsetZ, double extra, T? data)
+    {
+        spawnParticleInternal(particle, location.X, location.Y, location.Z, count, offsetX, offsetY, offsetZ, extra, data);
+    }
+
+    /// <summary>
+    /// Spawns the particle (the number of times specified by count)
+    /// at the target location. The position of each particle will be
+    /// randomized positively and negatively by the offset parameters
+    /// on each axis. Only this player will see the particle.
+    /// </summary>
+    /// <param name="particle">The particle to spawn.</param>
+    /// <param name="x">The position on the x axis to spawn at.</param>
+    /// <param name="y">The position on the y axis to spawn at.</param>
+    /// <param name="z">The position on the z axis to spawn at.</param>
+    /// <param name="count">The number of particles.</param>
+    /// <param name="offsetX">The maximum random offset on the X axis.</param>
+    /// <param name="offsetY">The maximum random offset on the Y axis.</param>
+    /// <param name="offsetZ">The maximum random offset on the Z axis.</param>
+    /// <param name="extra">The extra data for this particle, depends on the particle used (normally speed).</param>
+    /// <param name="data">The data to use for the particle or null.</param>
+    /// <typeparam name="T">The type of the particle data.</typeparam>
+    public void spawnParticle<T>(Particle particle, double x, double y, double z, int count, double offsetX, double offsetY, double offsetZ, double extra, T? data)
+    {
+        spawnParticleInternal(particle, x, y, z, count, offsetX, offsetY, offsetZ, extra, data);
+    }
+
+    private void spawnParticleInternal(Particle particle, double x, double y, double z, int count, double offsetX, double offsetY, double offsetZ, double extra, object? data)
+    {
+        if (NativeBridge.SpawnParticle == null)
+            return;
+
+        int particleId = (int)particle;
+        if (data is ItemStack itemStack &&
+            (particle == Particle.ITEM_CRACK || particle == Particle.BLOCK_CRACK))
+        {
+            int id = itemStack.getTypeId();
+            int aux = itemStack.getDurability();
+            particleId = (int)particle | ((id & 0x0FFF) << 8) | (aux & 0xFF);
+        }
+
+        NativeBridge.SpawnParticle(getEntityId(), particleId,
+            (float)x, (float)y, (float)z,
+            (float)offsetX, (float)offsetY, (float)offsetZ,
+            (float)extra, count);
+    }
+
     // INTERNAL
     internal void SetSaturationInternal(float saturation) => _saturation = saturation;
     internal void SetWalkSpeedInternal(float walkSpeed) => _walkSpeed = walkSpeed;
