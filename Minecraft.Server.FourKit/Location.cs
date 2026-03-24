@@ -184,6 +184,8 @@ public class Location
         return this;
     }
 
+    public Location clone() => new Location(LocationWorld, X, Y, Z, Yaw, Pitch);
+
     /// <inheritdoc/>
     public override string ToString() => $"Location(world={LocationWorld}, x={X}, y={Y}, z={Z}, yaw={Yaw}, pitch={Pitch})";
 }
