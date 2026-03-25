@@ -10,6 +10,7 @@ on:
       - '*.md'
       - '.github/**'
       - '!.github/workflows/nightly.yml'
+      - '!docker/**'
 
 permissions:
   contents: write
