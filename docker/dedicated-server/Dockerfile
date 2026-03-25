@@ -12,6 +12,7 @@ RUN dpkg --add-architecture i386 \
     cage \
     curl \
     tini \
+    unzip \
     && rm -rf /var/lib/apt/lists/*
 
 # Wine from the upstream repo
