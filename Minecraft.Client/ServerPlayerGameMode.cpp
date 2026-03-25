@@ -263,7 +263,7 @@ bool ServerPlayerGameMode::destroyBlock(int x, int y, int z)
 		{
 			if (!EnchantmentHelper::hasSilkTouch(player))
 			{
-				// todo: shouldnt we get these values from the actual blocks?
+				// (SYLV)todo: shouldnt we get these values from the actual blocks?
 				if (t == Tile::coalOre_Id)
 					eventExp = Mth::nextInt(level->random, 0, 2);
 				else if (t == Tile::diamondOre_Id)
@@ -286,7 +286,6 @@ bool ServerPlayerGameMode::destroyBlock(int x, int y, int z)
 	int breakResult = FourKitBridge::FireBlockBreak(player->entityId, dimId, x, y, z, t, data, eventExp);
 	if (breakResult < 0)
 	{
-		// Cancelled: send block correction to client
 		player->connection->send(std::make_shared<TileUpdatePacket>(x, y, z, level));
 		return false;
 	}

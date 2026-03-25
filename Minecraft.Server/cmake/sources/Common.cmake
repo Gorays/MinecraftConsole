@@ -522,6 +522,11 @@ set(_MINECRAFT_SERVER_COMMON_SERVER
   "${CMAKE_CURRENT_SOURCE_DIR}/WorldManager.h"
   "${CMAKE_CURRENT_SOURCE_DIR}/FourKitBridge.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/FourKitBridge.h"
+  "${CMAKE_CURRENT_SOURCE_DIR}/FourKitMappers.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/FourKitNatives.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/FourKitNatives.h"
+  "${CMAKE_CURRENT_SOURCE_DIR}/FourKitRuntime.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/FourKitRuntime.h"
 )
 source_group("Server" FILES ${_MINECRAFT_SERVER_COMMON_SERVER})
 
