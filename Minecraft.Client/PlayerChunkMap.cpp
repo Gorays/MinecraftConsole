@@ -824,7 +824,7 @@ void PlayerChunkMap::setRadius(int newRadius)
 			}
 		}
 
-		if( newRadius < radius )
+		if (newRadius < radius)
 		{
 			level->cache->dropAll();
 		}
