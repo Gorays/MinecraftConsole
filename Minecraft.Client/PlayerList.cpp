@@ -86,7 +86,7 @@ PlayerList::~PlayerList()
 
 bool PlayerList::placeNewPlayer(Connection *connection, shared_ptr<ServerPlayer> player, shared_ptr<LoginPacket> packet)
 {
-	// todo: we should move emit player join event here
+	// (SYLV)todo: we should move emit player join event here
 	CompoundTag *playerTag = load(player);
 
 	bool newPlayer = playerTag == nullptr;

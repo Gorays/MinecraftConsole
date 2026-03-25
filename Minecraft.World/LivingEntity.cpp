@@ -775,7 +775,7 @@ bool LivingEntity::hurt(DamageSource *source, float dmg)
 
 #if defined(_WINDOWS64) && defined(MINECRAFT_SERVER_BUILD)
 	{
-		// todo: map these properly
+		// (SYLV)todo: map these properly
 
 		int entityTypeId = FourKitBridge::MapEntityType((int)GetType());
 		int dimId = level->dimension ? level->dimension->id : 0;
