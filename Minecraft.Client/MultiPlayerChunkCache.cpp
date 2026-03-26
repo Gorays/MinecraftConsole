@@ -212,9 +212,7 @@ LevelChunk *MultiPlayerChunkCache::create(int x, int z)
 			// If we're sharing with the server, we'll need to calculate our heightmap now, which isn't shared. If we aren't sharing with the server,
 			// then this will be calculated when the chunk data arrives.
 			if( g_NetworkManager.IsHost() )
-			{
 				chunk->recalcHeightmapOnly();
-			}
 
 			// Successfully updated the cache
 			EnterCriticalSection(&m_csLoadCreate);
