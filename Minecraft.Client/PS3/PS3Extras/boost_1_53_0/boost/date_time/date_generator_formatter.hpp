@@ -13,7 +13,7 @@
 #include <string>
 #include <vector>
 #include <algorithm>
-#include "boost/date_time/date_generators.hpp"
+#include "date_generators.hpp"
 
 namespace boost {
 namespace date_time {

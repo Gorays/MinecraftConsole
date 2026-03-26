@@ -1,8 +1,8 @@
 #include "stdafx.h"
 #include "MycelTile.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.h"
-#include "net.minecraft.world.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft.h"
+#include "net/minecraft/world.h"
 
 MycelTile::MycelTile(int id) : Tile(id, Material::grass)
 {

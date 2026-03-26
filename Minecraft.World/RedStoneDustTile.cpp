@@ -1,18 +1,18 @@
 #include "stdafx.h"
-#include "..\Minecraft.Client\Minecraft.h"
+#include "../Minecraft.Client/Minecraft.h"
 #include "RedStoneDustTile.h"
-#include "net.minecraft.world.item.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.redstone.h"
-#include "net.minecraft.world.level.tile.h"
-#include "net.minecraft.world.h"
-#include "net.minecraft.h"
-#include "Direction.h"
-#include "DiodeTile.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/redstone.h"
+#include "net/minecraft/world/level/tile.h"
+#include "net/minecraft/world.h"
+#include "net/minecraft.h"
+#include "net/minecraft/core/Direction.h"
+#include "net/minecraft/world/level/block/DiodeTile.h"
 
 // AP - added for Vita to set Alpha Cut out
 #include "IntBuffer.h"
-#include "..\Minecraft.Client\Tesselator.h"
+#include "../Minecraft.Client/Tesselator.h"
 
 const wstring RedStoneDustTile::TEXTURE_CROSS = L"_cross";
 const wstring RedStoneDustTile::TEXTURE_LINE = L"_line";

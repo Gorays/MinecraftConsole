@@ -18,18 +18,18 @@
 #ifndef BOOST_VARIANT_DETAIL_SUBSTITUTE_HPP
 #define BOOST_VARIANT_DETAIL_SUBSTITUTE_HPP
 
-#include "boost/mpl/aux_/config/ctps.hpp"
+#include "../../mpl/aux_/config/ctps.hpp"
 
-#include "boost/variant/detail/substitute_fwd.hpp"
-#include "boost/mpl/aux_/lambda_arity_param.hpp"
-#include "boost/mpl/aux_/preprocessor/params.hpp"
-#include "boost/mpl/aux_/preprocessor/repeat.hpp"
-#include "boost/mpl/int_fwd.hpp"
-#include "boost/mpl/limits/arity.hpp"
-#include "boost/preprocessor/cat.hpp"
-#include "boost/preprocessor/empty.hpp"
-#include "boost/preprocessor/arithmetic/inc.hpp"
-#include "boost/preprocessor/iterate.hpp"
+#include "substitute_fwd.hpp"
+#include "../../mpl/aux_/lambda_arity_param.hpp"
+#include "../../mpl/aux_/preprocessor/params.hpp"
+#include "../../spirit/home/qi/directive/repeat.hpp"
+#include "../../mpl/int_fwd.hpp"
+#include "../../phoenix/core/arity.hpp"
+#include "../../preprocessor/seq/cat.hpp"
+#include "../../range/empty.hpp"
+#include "../../preprocessor/inc.hpp"
+#include "../../preprocessor/iteration/iterate.hpp"
 
 namespace boost {
 namespace detail { namespace variant {

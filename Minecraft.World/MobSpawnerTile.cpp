@@ -1,6 +1,6 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.tile.entity.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/entity.h"
 #include "MobSpawnerTile.h"
 
 MobSpawnerTile::MobSpawnerTile(int id) : BaseEntityTile(id, Material::stone, isSolidRender() )

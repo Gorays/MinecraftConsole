@@ -9,8 +9,8 @@
  */
 
 
-#include "boost/date_time/gregorian/gregorian_types.hpp"
-#include "boost/date_time/dst_transition_generators.hpp"
+#include "../gregorian/gregorian_types.hpp"
+#include "../dst_transition_generators.hpp"
 
 namespace boost {
 namespace local_time {

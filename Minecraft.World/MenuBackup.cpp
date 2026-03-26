@@ -1,8 +1,8 @@
 #include "stdafx.h"
-#include "net.minecraft.world.item.h"
-#include "net.minecraft.world.entity.player.h"
-#include "AbstractContainerMenu.h"
-#include "Slot.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/world/entity/player.h"
+#include "net/minecraft/world/inventory/AbstractContainerMenu.h"
+#include "net/minecraft/world/inventory/Slot.h"
 #include "MenuBackup.h"
 
 MenuBackup::MenuBackup(shared_ptr<Inventory> inventory, AbstractContainerMenu *menu)

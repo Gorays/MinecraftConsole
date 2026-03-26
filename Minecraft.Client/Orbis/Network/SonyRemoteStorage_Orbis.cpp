@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 
 #include "SonyRemoteStorage_Orbis.h"
 #include "SonyHttp_Orbis.h"

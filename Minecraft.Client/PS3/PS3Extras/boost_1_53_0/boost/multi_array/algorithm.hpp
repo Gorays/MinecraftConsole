@@ -40,7 +40,7 @@
 //  See http://www.boost.org/libs/multi_array for documentation.
 
 
-#include "boost/iterator.hpp"
+#include "../typeof/std/iterator.hpp"
 
 namespace boost {
 namespace detail {

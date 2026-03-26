@@ -6,7 +6,7 @@
 
 #include <xtl.h>
 
-#include "SenClientStats.h"
+#include "Include/SenClientStats.h"
 
 using namespace Sentient;
 

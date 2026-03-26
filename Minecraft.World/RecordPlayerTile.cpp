@@ -1,11 +1,11 @@
 #include "stdafx.h"
-#include "net.minecraft.world.entity.item.h"
-#include "net.minecraft.world.item.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.h"
-#include "net.minecraft.world.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft.h"
+#include "net/minecraft/world.h"
 #include "RecordPlayerTile.h"
-#include "LevelEvent.h"
+#include "net/minecraft/network/protocol/game/LevelEvent.h"
 
 
 RecordPlayerTile::RecordPlayerTile(int id) : EntityTile(id, Material::wood)

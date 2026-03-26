@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "XUI_SkinSelect.h"
 #include "XUI_Ctrl_MinecraftSkinPreview.h"
 

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "TileItem.h"
+#include "net/minecraft/world/item/TileItem.h"
 
 class ItemInstance;
 

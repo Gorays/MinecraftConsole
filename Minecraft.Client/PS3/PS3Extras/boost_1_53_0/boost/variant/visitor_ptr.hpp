@@ -13,14 +13,14 @@
 #ifndef BOOST_VARIANT_VISITOR_PTR_HPP
 #define BOOST_VARIANT_VISITOR_PTR_HPP
 
-#include "boost/variant/bad_visit.hpp"
-#include "boost/variant/static_visitor.hpp"
+#include "bad_visit.hpp"
+#include "static_visitor.hpp"
 
-#include "boost/mpl/eval_if.hpp"
-#include "boost/mpl/identity.hpp"
-#include "boost/type_traits/add_reference.hpp"
-#include "boost/type_traits/is_reference.hpp"
-#include "boost/type_traits/is_void.hpp"
+#include "../mpl/eval_if.hpp"
+#include "../preprocessor/identity.hpp"
+#include "../type_traits/add_reference.hpp"
+#include "../type_traits/is_reference.hpp"
+#include "../type_traits/is_void.hpp"
 
 namespace boost {
 

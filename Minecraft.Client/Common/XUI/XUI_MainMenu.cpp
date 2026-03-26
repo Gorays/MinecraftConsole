@@ -1,24 +1,24 @@
 // Minecraft.cpp : Defines the entry point for the application.
 //
 
-#include "stdafx.h"
+#include "../../stdafx.h"
 
 #include <assert.h>
-#include "..\XUI\XUI_MainMenu.h"
-#include "..\..\..\Minecraft.Client\SurvivalMode.h"
-#include "..\..\..\Minecraft.World\ConsoleSaveFileIO.h"
-#include "..\..\LocalPlayer.h"
-#include "..\..\..\Minecraft.World\AABB.h"
-#include "..\..\..\Minecraft.World\Vec3.h"
-#include "..\..\User.h"
+#include "XUI_MainMenu.h"
+#include "../../SurvivalMode.h"
+#include "../../../Minecraft.World/ConsoleSaveFileIO.h"
+#include "../../net/minecraft/client/player/LocalPlayer.h"
+#include "../../../Minecraft.World/net/minecraft/world/phys/AABB.h"
+#include "../../../Minecraft.World/net/minecraft/world/phys/Vec3.h"
+#include "../../net/minecraft/client/User.h"
 //#include "XUI_CreateLoad.h"
-#include "..\..\..\Minecraft.World\StringHelpers.h"
-#include "..\..\..\Minecraft.World\Random.h"
-#include "..\..\MinecraftServer.h"
-#include "..\..\Minecraft.h"
-#include "..\..\Options.h"
-#include "..\..\Font.h"
-#include "..\..\Common\GameRules\ConsoleGameRules.h"
+#include "../../../Minecraft.World/StringHelpers.h"
+#include "../../../Minecraft.World/net/minecraft/world/entity/ai/util/Random.h"
+#include "../../net/minecraft/server/MinecraftServer.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../../net/minecraft/client/Options.h"
+#include "../../net/minecraft/client/gui/Font.h"
+#include "../GameRules/ConsoleGameRules.h"
 
 #define DLC_INSTALLED_TIMER_ID 1
 #define DLC_INSTALLED_TIMER_TIME 100

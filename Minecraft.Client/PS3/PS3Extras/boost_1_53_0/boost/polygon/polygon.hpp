@@ -16,7 +16,7 @@
 #include "point_traits.hpp"
 #include "point_concept.hpp"
 
-#include "transform.hpp"
+#include "../range/algorithm/transform.hpp"
 
 //interval
 #include "interval_data.hpp"

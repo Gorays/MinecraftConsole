@@ -1,14 +1,14 @@
 #include "stdafx.h"
 #include "TextEditScreen.h"	
-#include "Button.h"
-#include "TileEntityRenderDispatcher.h"
+#include "net/minecraft/client/gui/components/Button.h"
+#include "net/minecraft/client/renderer/blockentity/TileEntityRenderDispatcher.h"
 #include "ClientConnection.h"
-#include "MultiPlayerLevel.h"
-#include "..\Minecraft.World\SignTileEntity.h"
-#include "..\Minecraft.World\SharedConstants.h"
-#include "..\Minecraft.World\net.minecraft.network.packet.h"
-#include "..\Minecraft.World\net.minecraft.world.level.h"
-#include "..\Minecraft.World\net.minecraft.world.level.tile.h"
+#include "net/minecraft/client/multiplayer/MultiPlayerLevel.h"
+#include "../Minecraft.World/net/minecraft/world/level/block/entity/SignTileEntity.h"
+#include "../Minecraft.World/net/minecraft/SharedConstants.h"
+#include "../Minecraft.World/net/minecraft/network/packet.h"
+#include "../Minecraft.World/net/minecraft/world/level.h"
+#include "../Minecraft.World/net/minecraft/world/level/tile.h"
 
 
 const wstring TextEditScreen::allowedChars = SharedConstants::acceptableLetters;;

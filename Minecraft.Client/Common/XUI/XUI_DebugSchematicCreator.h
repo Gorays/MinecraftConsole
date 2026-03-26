@@ -1,7 +1,7 @@
 #pragma once
-#include "..\Media\xuiscene_debug_schematic_create.h"
+#include "../../PS3/Media/xuiscene_debug_schematic_create.h"
 #include "XUI_Ctrl_4JEdit.h"
-#include "..\..\Common\GameRules\ConsoleSchematicFile.h"
+#include "../GameRules/ConsoleSchematicFile.h"
 
 class CScene_DebugSchematicCreator : public CXuiSceneImpl
 {

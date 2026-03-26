@@ -1,22 +1,22 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 
 #include "IUIScene_AbstractContainerMenu.h"
 
 #include "UI.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.inventory.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.item.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.item.crafting.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.level.tile.entity.h"
-#include "..\..\MultiplayerLocalPlayer.h"
-#include "..\..\Minecraft.h"
-#include "..\..\Options.h"
+#include "../../../Minecraft.World/net/minecraft/world/inventory.h"
+#include "../../../Minecraft.World/net/minecraft/world/item.h"
+#include "../../../Minecraft.World/net/minecraft/world/item/crafting.h"
+#include "../../../Minecraft.World/net/minecraft/world/entity.h"
+#include "../../MultiplayerLocalPlayer.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../../net/minecraft/client/Options.h"
 
 #ifdef __ORBIS__
 #include <pad.h>
 #endif
 
 #ifdef _WINDOWS64
-#include "..\..\Windows64\KeyboardMouseInput.h"
+#include "../../Windows64/KeyboardMouseInput.h"
 #endif
 
 IUIScene_AbstractContainerMenu::IUIScene_AbstractContainerMenu()

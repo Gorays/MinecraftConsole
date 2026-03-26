@@ -1,5 +1,5 @@
 #pragma once
-#include "StitchedTexture.h"
+#include "net/minecraft/client/renderer/texture/StitchedTexture.h"
 
 class CompassTexture : public StitchedTexture
 {

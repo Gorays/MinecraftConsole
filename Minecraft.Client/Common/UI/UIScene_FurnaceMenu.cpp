@@ -1,8 +1,8 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "UI.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.level.tile.entity.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.inventory.h"
-#include "..\..\Minecraft.h"
+#include "../../../Minecraft.World/net/minecraft/world/entity.h"
+#include "../../../Minecraft.World/net/minecraft/world/inventory.h"
+#include "../../net/minecraft/client/Minecraft.h"
 #include "UIScene_FurnaceMenu.h"
 
 UIScene_FurnaceMenu::UIScene_FurnaceMenu(int iPad, void *_initData, UILayer *parentLayer) : UIScene_AbstractContainerMenu(iPad, parentLayer)

@@ -3,7 +3,7 @@
 #include "ImprovedNoise_SPU.h"
 
 #ifndef SN_TARGET_PS3_SPU
-#include "PerlinNoise.h"
+#include "../../../../Minecraft.World/net/minecraft/world/level/levelgen/synth/PerlinNoise.h"
 #endif
 
 class PerlinNoise_SPU//: public Synth

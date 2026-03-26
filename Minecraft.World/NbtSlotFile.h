@@ -1,7 +1,7 @@
 #pragma once
-#include "CompoundTag.h"
+#include "net/minecraft/nbt/CompoundTag.h"
 #include "ZonedChunkStorage.h"
-#include "com.mojang.nbt.h"
+#include "net/minecraft/nbt.h"
 
 class NbtSlotFile
 {

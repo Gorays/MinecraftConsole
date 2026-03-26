@@ -1,5 +1,5 @@
 #pragma once
-#include "Material.h"
+#include "net/minecraft/world/level/material/Material.h"
 
 class LiquidMaterial : public Material
 {

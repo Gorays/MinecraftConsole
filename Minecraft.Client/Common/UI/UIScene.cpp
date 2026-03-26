@@ -1,12 +1,12 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "UI.h"
 #include "UIScene.h"
 #include "UISplitScreenHelpers.h"
 
-#include "..\..\Lighting.h"
-#include "..\..\LocalPlayer.h"
-#include "..\..\ItemRenderer.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.item.h"
+#include "../../com/mojang/blaze3d/platform/Lighting.h"
+#include "../../net/minecraft/client/player/LocalPlayer.h"
+#include "../../net/minecraft/client/renderer/entity/ItemRenderer.h"
+#include "../../../Minecraft.World/net/minecraft/world/item.h"
 
 UIScene::UIScene(int iPad, UILayer *parentLayer)
 {

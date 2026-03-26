@@ -1,5 +1,5 @@
 #pragma once
-#include "Biome.h"
+#include "net/minecraft/world/level/biome/Biome.h"
 
 class IceBiome : public Biome
 {

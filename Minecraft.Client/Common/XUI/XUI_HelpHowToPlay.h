@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../media/xuiscene_howtoplay.h"
+#include "../../PS3/Media/xuiscene_howtoplay.h"
 #include "XUI_CustomMessages.h"
 
 enum EHowToPlayTextControls

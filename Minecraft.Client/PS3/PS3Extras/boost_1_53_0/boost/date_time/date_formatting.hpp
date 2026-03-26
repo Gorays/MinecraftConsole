@@ -9,8 +9,8 @@
  * $Date: 2012-09-30 16:25:22 -0700 (Sun, 30 Sep 2012) $
  */
 
-#include "boost/date_time/iso_format.hpp"
-#include "boost/date_time/compiler_config.hpp"
+#include "iso_format.hpp"
+#include "compiler_config.hpp"
 #include <string>
 #include <sstream>
 #include <iomanip>

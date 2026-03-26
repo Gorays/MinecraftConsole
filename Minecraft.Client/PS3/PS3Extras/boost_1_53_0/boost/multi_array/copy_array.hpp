@@ -18,8 +18,8 @@
 // Basic_MultiArray to another.  We assume that they are of the same
 // shape
 //
-#include "boost/type.hpp"
-#include "boost/assert.hpp"
+#include "../type.hpp"
+#include "../spirit/home/classic/core/assert.hpp"
 
 namespace boost {
 namespace detail {

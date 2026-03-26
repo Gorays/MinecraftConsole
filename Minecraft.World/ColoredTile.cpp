@@ -1,6 +1,6 @@
 #include "stdafx.h"
-#include "net.minecraft.world.h"
-#include "net.minecraft.world.item.h"
+#include "net/minecraft/world.h"
+#include "net/minecraft/world/item.h"
 #include "ColoredTile.h"
 
 ColoredTile::ColoredTile(int id, Material *material) : Tile(id, material)

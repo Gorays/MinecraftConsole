@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "net.minecraft.world.entity.player.h"
+#include "net/minecraft/world/entity/player.h"
 #include "HealthCriteria.h"
 
 HealthCriteria::HealthCriteria(const wstring &id) : DummyCriteria(id)

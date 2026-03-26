@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../../stdafx.h"
 #include "Direction_SPU.h"
 #include "Facing_SPU.h"
 

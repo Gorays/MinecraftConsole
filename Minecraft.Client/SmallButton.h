@@ -1,6 +1,6 @@
 #pragma once
-#include "Button.h"
-#include "Options.h"
+#include "net/minecraft/client/gui/components/Button.h"
+#include "net/minecraft/client/Options.h"
 
 class SmallButton : public Button
 {

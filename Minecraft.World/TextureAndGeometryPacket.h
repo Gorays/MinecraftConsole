@@ -1,9 +1,9 @@
 #pragma once
 using namespace std;
 
-#include "Packet.h"
-#include "..\Minecraft.Client\Model.h"
-#include "..\Minecraft.Client\SkinBox.h"
+#include "net/minecraft/network/protocol/Packet.h"
+#include "../Minecraft.Client/Model.h"
+#include "../Minecraft.Client/SkinBox.h"
 
 class DLCSkinFile;
 

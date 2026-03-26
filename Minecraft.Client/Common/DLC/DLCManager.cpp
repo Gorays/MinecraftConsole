@@ -1,12 +1,12 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include <algorithm>
 #include "DLCManager.h"
 #include "DLCPack.h"
 #include "DLCFile.h"
-#include "..\..\..\Minecraft.World\StringHelpers.h"
-#include "..\..\Minecraft.h"
-#include "..\..\TexturePackRepository.h"
-#include "Common/UI/UI.h"
+#include "../../../Minecraft.World/StringHelpers.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../../TexturePackRepository.h"
+#include "../UI/UI.h"
 
 const WCHAR *DLCManager::wchTypeNamesA[]=
 {

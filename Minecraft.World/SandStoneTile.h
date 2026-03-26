@@ -1,7 +1,7 @@
 #pragma once
 using namespace std;
 
-#include "Tile.h"
+#include "net/minecraft/world/level/block/Tile.h"
 
 class ChunkRebuildData;
 

@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../../stdafx.h"
 #include "Facing_SPU.h"
 
 const int Facing::OPPOSITE_FACING[6] =

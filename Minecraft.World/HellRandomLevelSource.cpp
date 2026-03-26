@@ -1,10 +1,10 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.tile.h"
-#include "net.minecraft.world.entity.h"
-#include "net.minecraft.world.level.levelgen.feature.h"
-#include "net.minecraft.world.level.storage.h"
-#include "BiomeSource.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/tile.h"
+#include "net/minecraft/world/entity.h"
+#include "net/minecraft/world/level/levelgen/feature.h"
+#include "net/minecraft/world/level/storage.h"
+#include "net/minecraft/world/level/biome/BiomeSource.h"
 #include "HellRandomLevelSource.h"
 
 HellRandomLevelSource::HellRandomLevelSource(Level *level, int64_t seed)

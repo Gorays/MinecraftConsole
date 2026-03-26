@@ -1,8 +1,8 @@
 #pragma once
 using namespace std;
 
-#include "CommandsEnum.h"
-#include "Packet.h"
+#include "net/minecraft/commands/CommandsEnum.h"
+#include "net/minecraft/network/protocol/Packet.h"
 
 class GameCommandPacket : public Packet, public enable_shared_from_this<GameCommandPacket>
 {

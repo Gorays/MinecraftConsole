@@ -1,11 +1,11 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 
 #include <string>
 
-#include "Minecraft.h"
+#include "../../net/minecraft/client/Minecraft.h"
 #include "Tutorial.h"
 
-#include "..\Minecraft.World\EntityHorse.h"
+#include "../../../Minecraft.World/net/minecraft/util/datafix/fixes/EntityHorse.h"
 
 #include "HorseChoiceTask.h"
 

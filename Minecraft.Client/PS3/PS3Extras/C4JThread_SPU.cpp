@@ -1,11 +1,11 @@
 
 
-#include "stdafx.h"
+#include "../../stdafx.h"
 
 #include "C4JThread_SPU.h"
-#include "PS3\SPU_Tasks\ChunkUpdate\ChunkRebuildData.h"
-#include "PS3\SPU_Tasks\CompressedTile\CompressedTileStorage_SPU.h"
-#include "PS3\SPU_Tasks\LevelRenderChunks\LevelRenderChunks.h"
+#include "../SPU_Tasks/ChunkUpdate/ChunkRebuildData.h"
+#include "../SPU_Tasks/RecalcHeightmapOnly/CompressedTileStorage_SPU.h"
+#include "../SPU_Tasks/LevelRenderChunks/LevelRenderChunks.h"
 
 #define SPURS_MAX_SPU					6
 #define SPURS_PPU_THREAD_PRIORITY		2

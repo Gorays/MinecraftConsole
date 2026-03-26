@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.h"
+#include "net/minecraft/world/level.h"
 #include "TransparentTile.h"
 
 TransparentTile::TransparentTile(int id, Material *material, bool allowSame, bool isSolidRender) : Tile(id, material,isSolidRender)

@@ -13,8 +13,8 @@
 #ifndef BOOST_VARIANT_DETAIL_CONFIG_HPP
 #define BOOST_VARIANT_DETAIL_CONFIG_HPP
 
-#include "boost/config.hpp"
-#include "boost/detail/workaround.hpp"
+#include "config.hpp"
+#include "../../test/detail/workaround.hpp"
 
 ///////////////////////////////////////////////////////////////////////////////
 // macro BOOST_VARIANT_AUX_BROKEN_CONSTRUCTOR_TEMPLATE_ORDERING

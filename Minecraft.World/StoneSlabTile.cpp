@@ -1,8 +1,8 @@
 #include "stdafx.h"
-#include "net.minecraft.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.tile.h"
-#include "net.minecraft.world.h"
+#include "net/minecraft.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/tile.h"
+#include "net/minecraft/world.h"
 #include "StoneSlabTile.h"
 
 

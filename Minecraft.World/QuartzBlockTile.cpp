@@ -1,12 +1,12 @@
 #include "stdafx.h"
-#include "net.minecraft.h"
-#include "net.minecraft.world.h"
+#include "net/minecraft.h"
+#include "net/minecraft/world.h"
 #include "QuartzBlockTile.h"
 
 // 4J Added
-#include "Level.h"
-#include "PistonBaseTile.h"
-#include "Player.h"
+#include "net/minecraft/world/level/Level.h"
+#include "net/minecraft/world/level/block/piston/PistonBaseTile.h"
+#include "net/minecraft/world/entity/player/Player.h"
 
 int QuartzBlockTile::BLOCK_NAMES[QUARTZ_BLOCK_NAMES] = {
 	IDS_TILE_QUARTZ_BLOCK, IDS_TILE_QUARTZ_BLOCK_CHISELED, IDS_TILE_QUARTZ_BLOCK_LINES, IDS_TILE_QUARTZ_BLOCK_LINES, IDS_TILE_QUARTZ_BLOCK_LINES

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "SimpleContainer.h"
+#include "net/minecraft/world/SimpleContainer.h"
 
 class AnvilMenu;
 

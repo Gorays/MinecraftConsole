@@ -15,12 +15,12 @@
 
 #include <new> // for placement new
 
-#include "boost/config.hpp"
+#include "config.hpp"
 
-#include "boost/call_traits.hpp"
-#include "boost/detail/reference_content.hpp"
-#include "boost/variant/recursive_wrapper_fwd.hpp"
-#include "boost/variant/detail/move.hpp"
+#include "../../iostreams/detail/call_traits.hpp"
+#include "../../detail/reference_content.hpp"
+#include "../recursive_wrapper_fwd.hpp"
+#include "move.hpp"
 
 #if !defined(BOOST_NO_USING_DECLARATION_OVERLOADS_FROM_TYPENAME_BASE)
 #   include "boost/mpl/aux_/value_wknd.hpp"

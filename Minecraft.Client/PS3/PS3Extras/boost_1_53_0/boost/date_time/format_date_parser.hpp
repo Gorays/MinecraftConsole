@@ -11,10 +11,10 @@
  */
 
 
-#include "boost/lexical_cast.hpp"
-#include "boost/date_time/string_parse_tree.hpp"
-#include "boost/date_time/strings_from_facet.hpp"
-#include "boost/date_time/special_values_parser.hpp"
+#include "../lexical_cast.hpp"
+#include "string_parse_tree.hpp"
+#include "strings_from_facet.hpp"
+#include "special_values_parser.hpp"
 #include <string>
 #include <vector>
 #include <sstream>

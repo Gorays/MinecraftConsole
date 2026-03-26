@@ -1,6 +1,6 @@
 #pragma once
 #include "DLCFile.h"
-#include "..\..\..\Minecraft.Client\HumanoidModel.h"
+#include "../../net/minecraft/client/model/HumanoidModel.h"
 
 class DLCSkinFile : public DLCFile
 {

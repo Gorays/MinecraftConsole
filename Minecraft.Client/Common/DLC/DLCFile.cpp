@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "DLCFile.h"
 
 DLCFile::DLCFile(DLCManager::EDLCType type, const wstring &path)

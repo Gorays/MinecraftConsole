@@ -1,6 +1,6 @@
 #pragma once
 
-#include "DiggerItem.h"
+#include "net/minecraft/world/item/DiggerItem.h"
 
 #define HATCHET_DIGGABLES 8
 class HatchetItem : public DiggerItem

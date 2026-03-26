@@ -4,9 +4,9 @@
 #include "FileTexturePack.h"
 #include "FolderTexturePack.h"
 #include "DLCTexturePack.h"
-#include "Options.h"
-#include "..\Minecraft.World\File.h"
-#include "..\Minecraft.World\StringHelpers.h"
+#include "net/minecraft/client/Options.h"
+#include "../Minecraft.World/net/minecraft/File.h"
+#include "../Minecraft.World/StringHelpers.h"
 #include "Minimap.h"
 #include "Common/UI/UI.h"
 

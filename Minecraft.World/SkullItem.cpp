@@ -1,10 +1,10 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.entity.player.h"
-#include "net.minecraft.world.level.tile.h"
-#include "net.minecraft.world.level.tile.entity.h"
-#include "net.minecraft.h"
-#include "net.minecraft.world.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/entity/player.h"
+#include "net/minecraft/world/level/tile.h"
+#include "net/minecraft/world/entity.h"
+#include "net/minecraft.h"
+#include "net/minecraft/world.h"
 #include "SkullItem.h"
 
 const unsigned int SkullItem::NAMES[SKULL_COUNT] = {IDS_ITEM_SKULL_SKELETON, IDS_ITEM_SKULL_WITHER, IDS_ITEM_SKULL_ZOMBIE, IDS_ITEM_SKULL_CHARACTER, IDS_ITEM_SKULL_CREEPER};

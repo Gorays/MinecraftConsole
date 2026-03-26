@@ -53,7 +53,7 @@
 #include <boost/regex_fwd.hpp>
 #endif
 
-#include "boost/mpl/has_xxx.hpp"
+#include "../../mpl/has_xxx.hpp"
 #include <boost/static_assert.hpp>
 
 #ifdef BOOST_MSVC

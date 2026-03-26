@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "XUI_Ctrl_SliderWrapper.h"
 
 #define NO_SOUND_TIMER 0

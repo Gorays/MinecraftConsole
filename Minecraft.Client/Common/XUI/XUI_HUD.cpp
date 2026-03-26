@@ -1,12 +1,12 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "XUI_HUD.h"
-#include "..\..\Minecraft.h"
-#include "..\..\Gui.h"
-#include "..\..\MultiplayerLocalPlayer.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.inventory.h"
-#include "..\..\..\Minecraft.World\Random.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.effect.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.level.material.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../../net/minecraft/client/gui/Gui.h"
+#include "../../MultiplayerLocalPlayer.h"
+#include "../../../Minecraft.World/net/minecraft/world/inventory.h"
+#include "../../../Minecraft.World/net/minecraft/world/entity/ai/util/Random.h"
+#include "../../../Minecraft.World/net/minecraft/world/effect.h"
+#include "../../../Minecraft.World/net/minecraft/world/level/material.h"
 
 HRESULT CXuiSceneHud::OnInit( XUIMessageInit* pInitData, BOOL& bHandled )
 {

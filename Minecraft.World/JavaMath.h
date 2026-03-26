@@ -1,5 +1,5 @@
 #pragma once
-#include "Random.h"
+#include "net/minecraft/world/entity/ai/util/Random.h"
 
 class Math
 {

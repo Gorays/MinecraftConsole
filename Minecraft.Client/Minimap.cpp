@@ -1,12 +1,12 @@
 #include "stdafx.h"
-#include "Minecraft.h"
+#include "net/minecraft/client/Minecraft.h"
 #include "Minimap.h"
-#include "Font.h"
-#include "Options.h"
-#include "Textures.h"
-#include "Tesselator.h"
-#include "..\Minecraft.World\net.minecraft.world.level.saveddata.h"
-#include "..\Minecraft.World\net.minecraft.world.level.material.h"
+#include "net/minecraft/client/gui/Font.h"
+#include "net/minecraft/client/Options.h"
+#include "net/minecraft/client/renderer/texture/Textures.h"
+#include "com/mojang/blaze3d/vertex/Tesselator.h"
+#include "../Minecraft.World/net/minecraft/world/level/saveddata.h"
+#include "../Minecraft.World/net/minecraft/world/level/material.h"
 
 #ifdef __ORBIS__
 short Minimap::LUT[256];	// 4J added

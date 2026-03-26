@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "ConsoleGameRules.h"
 
 GameRule::GameRule(GameRuleDefinition *definition, Connection *connection)

@@ -1,9 +1,9 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "UI.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.inventory.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.item.alchemy.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.level.tile.entity.h"
-#include "..\..\Minecraft.h"
+#include "../../../Minecraft.World/net/minecraft/world/inventory.h"
+#include "../../../Minecraft.World/net/minecraft/world/item/alchemy.h"
+#include "../../../Minecraft.World/net/minecraft/world/entity.h"
+#include "../../net/minecraft/client/Minecraft.h"
 #include "UIScene_BrewingStandMenu.h"
 
 UIScene_BrewingStandMenu::UIScene_BrewingStandMenu(int iPad, void *_initData, UILayer *parentLayer) : UIScene_AbstractContainerMenu(iPad, parentLayer)

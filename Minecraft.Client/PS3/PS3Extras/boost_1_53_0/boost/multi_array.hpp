@@ -18,16 +18,16 @@
 // declaration and definition
 //
 
-#include "boost/multi_array/base.hpp"
-#include "boost/multi_array/collection_concept.hpp"
-#include "boost/multi_array/copy_array.hpp"
-#include "boost/multi_array/iterator.hpp"
-#include "boost/multi_array/subarray.hpp"
-#include "boost/multi_array/multi_array_ref.hpp"
-#include "boost/multi_array/algorithm.hpp"
-#include "boost/array.hpp"
-#include "boost/mpl/if.hpp"
-#include "boost/type_traits.hpp"
+#include "units/systems/si/base.hpp"
+#include "multi_array/collection_concept.hpp"
+#include "multi_array/copy_array.hpp"
+#include "typeof/std/iterator.hpp"
+#include "multi_array/subarray.hpp"
+#include "multi_array/multi_array_ref.hpp"
+#include "xpressive/detail/utility/algorithm.hpp"
+#include "tr1/array.hpp"
+#include "spirit/home/phoenix/statement/if.hpp"
+#include "xpressive/detail/static/type_traits.hpp"
 #include <algorithm>
 #include <cstddef>
 #include <functional>

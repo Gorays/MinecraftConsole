@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "SandFeature.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.tile.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/tile.h"
 
 SandFeature::SandFeature(int radius, int tile)
 {

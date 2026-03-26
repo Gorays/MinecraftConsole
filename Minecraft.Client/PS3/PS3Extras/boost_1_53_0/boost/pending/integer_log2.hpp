@@ -19,8 +19,8 @@
 #ifdef __BORLANDC__
 #include <climits>
 #endif
-#include "boost/limits.hpp"
-#include "boost/config.hpp"
+#include "../units/limits.hpp"
+#include "../variant/detail/config.hpp"
 
 
 namespace boost {

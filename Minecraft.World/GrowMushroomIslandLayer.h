@@ -1,5 +1,5 @@
 #pragma once
-#include "Layer.h"
+#include "net/minecraft/world/level/newbiome/layer/Layer.h"
 
 class GrowMushroomIslandLayer : public Layer
 {

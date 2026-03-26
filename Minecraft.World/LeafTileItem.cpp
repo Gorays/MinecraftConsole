@@ -1,8 +1,8 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.tile.h"
-#include "net.minecraft.world.item.h"
+#include "net/minecraft/world/level/tile.h"
+#include "net/minecraft/world/item.h"
 #include "LeafTileItem.h"
-#include "FoliageColor.h"
+#include "net/minecraft/world/level/FoliageColor.h"
 
 LeafTileItem::LeafTileItem(int id) : TileItem(id)
 {

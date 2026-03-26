@@ -1,6 +1,6 @@
 #include "stdafx.h"
 
-#include "PacketListener.h"
+#include "net/minecraft/network/PacketListener.h"
 #include "TileEditorOpenPacket.h"
 
 TileEditorOpenPacket::TileEditorOpenPacket()

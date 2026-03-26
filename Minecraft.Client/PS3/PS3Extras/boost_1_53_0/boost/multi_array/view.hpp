@@ -17,16 +17,16 @@
 // view.hpp - code for creating "views" of array data.
 //
 
-#include "boost/multi_array/base.hpp"
-#include "boost/multi_array/concept_checks.hpp"
-#include "boost/multi_array/iterator.hpp"
-#include "boost/multi_array/storage_order.hpp"
-#include "boost/multi_array/subarray.hpp"
-#include "boost/multi_array/algorithm.hpp"
-#include "boost/type_traits/is_integral.hpp"
-#include "boost/utility/enable_if.hpp"
-#include "boost/array.hpp"
-#include "boost/limits.hpp"
+#include "../units/systems/si/base.hpp"
+#include "concept_checks.hpp"
+#include "../typeof/std/iterator.hpp"
+#include "storage_order.hpp"
+#include "subarray.hpp"
+#include "../xpressive/detail/utility/algorithm.hpp"
+#include "../type_traits/is_integral.hpp"
+#include "../utility/enable_if.hpp"
+#include "../tr1/array.hpp"
+#include "../units/limits.hpp"
 #include <algorithm>
 #include <cstddef>
 #include <functional>

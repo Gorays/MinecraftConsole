@@ -1,9 +1,9 @@
 #include "stdafx.h"
 #include "NetherStalkTile.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.biome.h"
-#include "net.minecraft.world.item.h"
-#include "net.minecraft.world.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/biome.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/world.h"
 
 const wstring NetherStalkTile::TEXTURE_NAMES[] = { L"netherStalk_0", L"netherStalk_1", L"netherStalk_2" };
 

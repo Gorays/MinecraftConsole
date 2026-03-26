@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "LightGemTile.h"
-#include "net.minecraft.world.item.h"
+#include "net/minecraft/world/item.h"
 
 LightGemTile::LightGemTile(int id, Material *material) : Tile(id, material)
 {

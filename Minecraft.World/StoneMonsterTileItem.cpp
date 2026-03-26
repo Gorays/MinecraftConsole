@@ -1,6 +1,6 @@
 #include "stdafx.h"
-#include "net.minecraft.world.item.h"
-#include "net.minecraft.world.level.tile.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/world/level/tile.h"
 #include "StoneMonsterTileItem.h"
 
 StoneMonsterTileItem::StoneMonsterTileItem(int id) : TileItem(id)

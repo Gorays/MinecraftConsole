@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "DirtyChunkSorter.h"
-#include "../Minecraft.World/net.minecraft.world.entity.player.h"
-#include "Chunk.h"
+#include "../Minecraft.World/net/minecraft/world/entity/player.h"
+#include "net/minecraft/server/level/Chunk.h"
 
 DirtyChunkSorter::DirtyChunkSorter(shared_ptr<LivingEntity> cameraEntity, int playerIndex)	// 4J - added player index
 {

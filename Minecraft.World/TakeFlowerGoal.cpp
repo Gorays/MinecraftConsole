@@ -1,11 +1,11 @@
 #include "stdafx.h"
-#include "net.minecraft.world.entity.ai.control.h"
-#include "net.minecraft.world.entity.ai.goal.h"
-#include "net.minecraft.world.entity.ai.navigation.h"
-#include "net.minecraft.world.entity.npc.h"
-#include "net.minecraft.world.entity.animal.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.phys.h"
+#include "net/minecraft/world/entity/ai/control.h"
+#include "net/minecraft/world/entity/ai/goal.h"
+#include "net/minecraft/world/entity/ai/navigation.h"
+#include "net/minecraft/world/entity/npc.h"
+#include "net/minecraft/world/entity/animal.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/phys.h"
 #include "TakeFlowerGoal.h"
 
 TakeFlowerGoal::TakeFlowerGoal(Villager *villager)

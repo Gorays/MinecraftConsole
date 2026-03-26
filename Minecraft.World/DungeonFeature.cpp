@@ -1,7 +1,7 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.h"
+#include "net/minecraft/world/level.h"
 #include "DungeonFeature.h"
-#include "net.minecraft.world.level.tile.h"
+#include "net/minecraft/world/level/tile.h"
 
 void DungeonFeature::addRoom(int xOffs, int zOffs, byteArray blocks, double xRoom, double yRoom, double zRoom)
 {

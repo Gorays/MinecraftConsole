@@ -1,19 +1,19 @@
 // Minecraft.cpp : Defines the entry point for the application.
 //
 
-#include "stdafx.h"
+#include "../../stdafx.h"
 
 #include <assert.h>
-#include "..\..\MultiplayerLocalPlayer.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.item.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.item.crafting.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.inventory.h"
-#include "..\..\..\Minecraft.World\Tile.h"
-#include "..\..\..\Minecraft.World\net.minecraft.stats.h"
-#include "..\..\Common\Tutorial\Tutorial.h"
-#include "..\..\Common\Tutorial\TutorialMode.h"
-#include "..\..\Common\Tutorial\TutorialEnum.h"
-#include "..\..\Minecraft.h"
+#include "../../MultiplayerLocalPlayer.h"
+#include "../../../Minecraft.World/net/minecraft/world/item.h"
+#include "../../../Minecraft.World/net/minecraft/world/item/crafting.h"
+#include "../../../Minecraft.World/net/minecraft/world/inventory.h"
+#include "../../../Minecraft.World/net/minecraft/world/level/block/Tile.h"
+#include "../../../Minecraft.World/net/minecraft/stats.h"
+#include "../Tutorial/Tutorial.h"
+#include "../Tutorial/TutorialMode.h"
+#include "../Tutorial/TutorialEnum.h"
+#include "../../net/minecraft/client/Minecraft.h"
 #include "XUI_Ctrl_CraftIngredientSlot.h"
 #include "XUI_Ctrl_SlotList.h"
 

@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "RainforestBiome.h"
-#include "net.minecraft.world.level.levelgen.feature.h"
+#include "net/minecraft/world/level/levelgen/feature.h"
 
 RainforestBiome::RainforestBiome(int id) : Biome(id)
 {

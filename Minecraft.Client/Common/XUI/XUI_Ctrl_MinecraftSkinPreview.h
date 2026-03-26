@@ -2,9 +2,9 @@
 
 #include <string>
 #include <XuiApp.h>
-#include "..\..\Textures.h"
-//#include "..\..\Xbox\DLC\DLCSkinFile.h"
-#include "..\..\Model.h"
+#include "../../net/minecraft/client/renderer/texture/Textures.h"
+//#include "../DLC/DLCSkinFile.h"
+#include "../../net/minecraft/client/model/Model.h"
 
 using namespace std;
 

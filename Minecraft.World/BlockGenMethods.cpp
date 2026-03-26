@@ -1,6 +1,6 @@
 #include "stdafx.h"
-#include "net.minecraft.h"
-#include "net.minecraft.world.level.h"
+#include "net/minecraft.h"
+#include "net/minecraft/world/level.h"
 #include "BlockGenMethods.h"
 
 void BlockGenMethods::generateBox(Level *level, byteArray blocks, int sx, int sy, int sz, int ex, int ey, int ez, BYTE edge, BYTE filling)

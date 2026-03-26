@@ -13,14 +13,14 @@
 #ifndef BOOST_VARIANT_DETAIL_APPLY_VISITOR_UNARY_HPP
 #define BOOST_VARIANT_DETAIL_APPLY_VISITOR_UNARY_HPP
 
-#include "boost/config.hpp"
-#include "boost/detail/workaround.hpp"
-#include "boost/variant/detail/generic_result_type.hpp"
+#include "config.hpp"
+#include "../../test/detail/workaround.hpp"
+#include "generic_result_type.hpp"
 
 #if BOOST_WORKAROUND(__EDG__, BOOST_TESTED_AT(302))
-#include "boost/utility/enable_if.hpp"
-#include "boost/mpl/not.hpp"
-#include "boost/type_traits/is_const.hpp"
+#include "../../utility/enable_if.hpp"
+#include "../../preprocessor/logical/not.hpp"
+#include "../../type_traits/is_const.hpp"
 #endif
 
 namespace boost {

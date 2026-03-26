@@ -1,7 +1,7 @@
 #include "stdafx.h"
-#include "net.minecraft.h"
-#include "net.minecraft.world.level.material.h"
-#include "net.minecraft.world.h"
+#include "net/minecraft.h"
+#include "net/minecraft/world/level/material.h"
+#include "net/minecraft/world.h"
 #include "SandStoneTile.h"
 
 const wstring SandStoneTile::TEXTURE_TOP = L"sandstone_top";

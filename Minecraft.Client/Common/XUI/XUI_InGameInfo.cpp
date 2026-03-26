@@ -1,19 +1,19 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 
 #include <assert.h>
 #include "XUI_InGameInfo.h"
-#include "..\..\ServerPlayer.h"
-#include "..\..\PlayerConnection.h"
-#include "..\..\PlayerList.h"
-#include "..\..\MinecraftServer.h"
-#include "..\..\..\Minecraft.World\StringHelpers.h"
-#include "..\..\PlayerRenderer.h"
+#include "../../net/minecraft/server/level/ServerPlayer.h"
+#include "../../PlayerConnection.h"
+#include "../../net/minecraft/server/players/PlayerList.h"
+#include "../../net/minecraft/server/MinecraftServer.h"
+#include "../../../Minecraft.World/StringHelpers.h"
+#include "../../net/minecraft/client/renderer/entity/player/PlayerRenderer.h"
 #include "XUI_InGamePlayerOptions.h"
-#include "..\..\Minecraft.h"
-#include "..\..\MultiPlayerLocalPlayer.h"
-#include "..\..\ClientConnection.h"
-#include "..\..\..\Minecraft.World\net.minecraft.network.packet.h"
-#include "..\..\Xbox\Network\NetworkPlayerXbox.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../../MultiPlayerLocalPlayer.h"
+#include "../../ClientConnection.h"
+#include "../../../Minecraft.World/net/minecraft/network/packet.h"
+#include "../../Xbox/Network/NetworkPlayerXbox.h"
 
 #define IGNORE_KEYPRESS_TIMERID 0
 #define TOOLTIP_TIMERID 1

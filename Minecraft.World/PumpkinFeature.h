@@ -1,5 +1,5 @@
 #pragma once
-#include "Feature.h"
+#include "net/minecraft/world/level/levelgen/feature/Feature.h"
 
 
 class PumpkinFeature : public Feature

@@ -1,6 +1,6 @@
 #include "stdafx.h"
-#include "System.h"
-#include "net.minecraft.world.level.newbiome.layer.h"
+#include "net/minecraft/client/gui/components/toasts/System.h"
+#include "net/minecraft/world/level/newbiome/layer.h"
 
 FuzzyZoomLayer::FuzzyZoomLayer(int64_t seedMixup, shared_ptr<Layer>parent) : Layer(seedMixup)
 {

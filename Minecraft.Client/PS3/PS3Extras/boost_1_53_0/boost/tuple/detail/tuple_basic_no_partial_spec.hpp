@@ -26,8 +26,8 @@
 #ifndef BOOST_TUPLE_BASIC_NO_PARTIAL_SPEC_HPP
 #define BOOST_TUPLE_BASIC_NO_PARTIAL_SPEC_HPP
 
-#include "boost/type_traits.hpp"
-#include "boost/utility/swap.hpp"
+#include "../../xpressive/detail/static/type_traits.hpp"
+#include "../../utility/swap.hpp"
 #include <utility>
 
 #if defined BOOST_MSVC

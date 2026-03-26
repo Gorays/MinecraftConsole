@@ -1,6 +1,6 @@
 #pragma once
-#include "..\..\..\Minecraft.World\Recipy.h"
-#include "..\..\..\Minecraft.World\Item.h"
+#include "../../../Minecraft.World/net/minecraft/world/item/crafting/Recipy.h"
+#include "../../../Minecraft.World/net/minecraft/world/item/Item.h"
 
 class LocalPlayer;
 

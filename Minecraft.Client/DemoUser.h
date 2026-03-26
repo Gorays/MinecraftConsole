@@ -1,5 +1,5 @@
 #pragma once
-#include "User.h"
+#include "net/minecraft/client/User.h"
 
 class DemoUser : public User
 {

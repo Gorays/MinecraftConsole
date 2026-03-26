@@ -1,6 +1,6 @@
 #pragma once
 
-#include "StructureStart.h"
+#include "net/minecraft/world/level/levelgen/structure/StructureStart.h"
 
 class MineShaftStart : public StructureStart
 {

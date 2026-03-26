@@ -1,7 +1,7 @@
 #pragma once
 using namespace std;
 
-#include "TileEntity.h"
+#include "net/minecraft/world/level/block/entity/TileEntity.h"
 
 class MusicTileEntity :  public TileEntity
 {

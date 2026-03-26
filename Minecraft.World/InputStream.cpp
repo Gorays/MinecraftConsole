@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "File.h"
+#include "net/minecraft/File.h"
 #include "InputOutputStream.h"
 #include "InputStream.h"
 

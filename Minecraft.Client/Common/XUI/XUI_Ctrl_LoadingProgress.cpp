@@ -1,8 +1,8 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 
 #include "XUI_Ctrl_LoadingProgress.h"
-#include "..\..\Minecraft.h"
-#include "..\..\ProgressRenderer.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../../net/minecraft/client/gui/screens/ProgressRenderer.h"
 
 int CXuiCtrlLoadingProgress::GetValue()
 {

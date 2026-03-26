@@ -12,8 +12,8 @@
 #ifndef BOOST_LAMBDA_BIND_HPP
 #define BOOST_LAMBDA_BIND_HPP
 
-#include "boost/lambda/core.hpp"
+#include "../spirit/home/phoenix/core.hpp"
 
-#include "boost/lambda/detail/bind_functions.hpp"
+#include "detail/bind_functions.hpp"
     
 #endif

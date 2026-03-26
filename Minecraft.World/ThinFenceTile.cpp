@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "ThinFenceTile.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world.h"
 
 ThinFenceTile::ThinFenceTile(int id, const wstring &tex, const wstring &edgeTex, Material *material, bool dropsResources) : Tile(id, material,isSolidRender())
 {

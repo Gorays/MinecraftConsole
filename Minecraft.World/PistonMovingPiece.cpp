@@ -1,10 +1,10 @@
 #include "stdafx.h"
 #include "PistonMovingPiece.h"
 #include "PistonPieceEntity.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.h"
-#include "Facing.h"
-#include "AABB.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world.h"
+#include "net/minecraft/core/Facing.h"
+#include "net/minecraft/world/phys/AABB.h"
 
 PistonMovingPiece::PistonMovingPiece(int id) : BaseEntityTile(id, Material::piston, isSolidRender() )
 {

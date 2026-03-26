@@ -1,4 +1,4 @@
-#include "TileEntityRenderer.h"
+#include "net/minecraft/client/renderer/blockentity/TileEntityRenderer.h"
 
 class PistonPieceEntity;
 class TileRenderer;

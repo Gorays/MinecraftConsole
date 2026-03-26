@@ -1,7 +1,7 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "UI.h"
 #include "UIControl_TextInput.h"
-#include "..\..\Screen.h"
+#include "../../net/minecraft/client/gui/screens/Screen.h"
 
 UIControl_TextInput::UIControl_TextInput()
 {

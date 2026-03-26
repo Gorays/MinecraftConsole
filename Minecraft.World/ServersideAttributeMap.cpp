@@ -1,9 +1,9 @@
 #include "stdafx.h"
 
-#include "Attribute.h"
-#include "RangedAttribute.h"
-#include "AttributeInstance.h"
-#include "ModifiableAttributeInstance.h"
+#include "net/minecraft/world/entity/ai/attributes/Attribute.h"
+#include "net/minecraft/world/entity/ai/attributes/RangedAttribute.h"
+#include "net/minecraft/world/entity/ai/attributes/AttributeInstance.h"
+#include "net/minecraft/world/entity/ai/attributes/ModifiableAttributeInstance.h"
 #include "ServersideAttributeMap.h"
 
 AttributeInstance *ServersideAttributeMap::getInstance(Attribute *attribute)

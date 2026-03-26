@@ -1,8 +1,8 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.tile.h"
-#include "net.minecraft.world.level.levelgen.feature.h"
-#include "net.minecraft.world.level.biome.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/tile.h"
+#include "net/minecraft/world/level/levelgen/feature.h"
+#include "net/minecraft/world/level/biome.h"
 
 BiomeDecorator::BiomeDecorator(Biome *biome)
 {

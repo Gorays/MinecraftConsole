@@ -1,8 +1,8 @@
 // Minecraft.cpp : Defines the entry point for the application.
 //
 
-#include "stdafx.h"
-#include "..\XUI\XUI_SettingsUI.h"
+#include "../../stdafx.h"
+#include "XUI_SettingsUI.h"
 
 //----------------------------------------------------------------------------------
 // Performs initialization tasks - retrieves controls.

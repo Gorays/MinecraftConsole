@@ -1,19 +1,19 @@
 // Minecraft.cpp : Defines the entry point for the application.
 //
 
-#include "stdafx.h"
+#include "../../stdafx.h"
 
 #include <assert.h>
-#include "..\XUI\XUI_SocialPost.h"
-#include "..\..\..\Minecraft.World\StringHelpers.h"
-#include "..\..\..\Minecraft.World\SharedConstants.h"
-#include "..\..\..\Minecraft.World\Random.h"
-#include "..\..\..\Minecraft.Client\SurvivalMode.h"
-#include "..\..\..\Minecraft.Client\CreateWorldScreen.h"
-#include "..\..\..\Minecraft.World\ConsoleSaveFileIO.h"
-#include "..\..\..\Minecraft.World\AABB.h"
-#include "..\..\..\Minecraft.World\Vec3.h"
-#include "..\..\LocalPlayer.h"
+#include "XUI_SocialPost.h"
+#include "../../../Minecraft.World/StringHelpers.h"
+#include "../../../Minecraft.World/net/minecraft/SharedConstants.h"
+#include "../../../Minecraft.World/net/minecraft/world/entity/ai/util/Random.h"
+#include "../../SurvivalMode.h"
+#include "../../net/minecraft/client/gui/screens/worldselection/CreateWorldScreen.h"
+#include "../../../Minecraft.World/ConsoleSaveFileIO.h"
+#include "../../../Minecraft.World/net/minecraft/world/phys/AABB.h"
+#include "../../../Minecraft.World/net/minecraft/world/phys/Vec3.h"
+#include "../../net/minecraft/client/player/LocalPlayer.h"
 
 
 //----------------------------------------------------------------------------------

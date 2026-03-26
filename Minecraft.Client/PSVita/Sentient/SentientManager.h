@@ -1,5 +1,5 @@
 #pragma once
-#include "MinecraftTelemetry.h"
+#include "../../Xbox/Sentient/MinecraftTelemetry.h"
 
 class CSentientManager
 {

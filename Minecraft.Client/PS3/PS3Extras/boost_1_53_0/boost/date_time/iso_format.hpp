@@ -9,7 +9,7 @@
  * $Date: 2008-02-27 12:00:24 -0800 (Wed, 27 Feb 2008) $
  */
 
-#include "boost/date_time/parse_format_base.hpp"
+#include "parse_format_base.hpp"
 
 namespace boost {
 namespace date_time {

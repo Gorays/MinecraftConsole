@@ -1,7 +1,7 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.tile.entity.h"
-#include "net.minecraft.world.item.h"
-#include "WeighedRandom.h"
+#include "net/minecraft/world/entity.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/util/WeighedRandom.h"
 #include "WeighedTreasure.h"
 
 WeighedTreasure::WeighedTreasure(int itemId, int auxValue, int minCount, int maxCount, int weight) : WeighedRandomItem(weight)

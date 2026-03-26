@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../../stdafx.h"
 #include "DoorTile_SPU.h"
 #include "Facing_SPU.h"
 #include "ChunkRebuildData.h"

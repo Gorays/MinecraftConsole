@@ -1,8 +1,8 @@
 #pragma once
 using namespace std;
 
-#include "TileEntity.h"
-#include "BaseMobSpawner.h"
+#include "net/minecraft/world/level/block/entity/TileEntity.h"
+#include "net/minecraft/world/level/BaseMobSpawner.h"
 
 class Packet;
 class Entity;

@@ -1,5 +1,5 @@
 #pragma once
-#include "LevelChunk.h"
+#include "net/minecraft/world/level/chunk/LevelChunk.h"
 #include "Definitions.h"
 
 class Level;

@@ -1,0 +1,16 @@
+#pragma once
+
+#include "world/entity/ai/behavior/Behavior.h"
+#include "core/BlockSource.h"
+#include "core/BlockSourceImpl.h"
+#include "world/entity/ai/behavior/BehaviorRegistry.h"
+#include "core/dispenser/DispenseItemBehavior.h"
+#include "core/dispenser/DefaultDispenseItemBehavior.h"
+#include "core/dispenser/AbstractProjectileDispenseBehavior.h"
+#include "core/dispenser/ItemDispenseBehaviors.h"
+#include "../../FacingEnum.h"
+#include "core/LocatableSource.h"
+#include "core/Location.h"
+#include "core/Position.h"
+#include "core/PositionImpl.h"
+#include "../../Source.h"

@@ -1,10 +1,10 @@
 // Minecraft.cpp : Defines the entry point for the application.
 //
 
-#include "stdafx.h"
+#include "../../stdafx.h"
 
 #include <assert.h>
-#include "..\XUI\XUI_HelpAndOptions.h"
+#include "XUI_HelpAndOptions.h"
 
 
 //----------------------------------------------------------------------------------

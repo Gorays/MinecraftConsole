@@ -2,9 +2,9 @@
 // ApplicationView.cpp -
 //
 
-#include "stdafx.h"
+#include "../stdafx.h"
 #include "ApplicationView.h"
-#include "MinecraftServer.h"
+#include "../net/minecraft/server/MinecraftServer.h"
 
 using namespace Windows::Foundation;
 using namespace Windows::ApplicationModel;
@@ -127,7 +127,7 @@ void ApplicationView::Run()
 //    m_game = ref new Game();
 	InitializeDurango(CoreWindow::GetForCurrentThread());
     
-    // Ensure we finish activation and let the system know we’re responsive
+    // Ensure we finish activation and let the system know weÂ’re responsive
     while (!m_activationComplete)
     {
         CoreWindow::GetForCurrentThread()->Dispatcher->ProcessEvents(CoreProcessEventsOption::ProcessAllIfPresent);

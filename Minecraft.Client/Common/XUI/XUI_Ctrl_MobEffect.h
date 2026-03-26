@@ -1,7 +1,7 @@
 #pragma once
 using namespace std;
 
-#include "..\..\..\Minecraft.World\MobEffect.h"
+#include "../../../Minecraft.World/net/minecraft/world/effect/MobEffect.h"
 
 class CXuiCtrlMobEffect : public CXuiControlImpl
 {

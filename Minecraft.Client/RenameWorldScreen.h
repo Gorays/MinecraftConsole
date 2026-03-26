@@ -1,5 +1,5 @@
 #pragma once
-#include "Screen.h"
+#include "net/minecraft/client/gui/screens/Screen.h"
 class Button;
 class EditBox;
 using namespace std;

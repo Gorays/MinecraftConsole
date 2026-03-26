@@ -15,8 +15,8 @@
 #include <arm_neon.h>
 #include <math.h>
 #include <string.h>
-#include "iggy.h"
-#include "gdraw.h"
+#include "../../../Windows64/Iggy/include/iggy.h"
+#include "../../../Windows64/Iggy/include/gdraw.h"
 
 #include "gdraw_psp2.h"
 
@@ -36,7 +36,7 @@ typedef union {
 #define GDRAW_NO_BLURS
 #define GDRAW_MIN_FREE_AMOUNT    (64*1024)   // always try to free at least this many bytes when throwing out old textures
 #define GDRAW_MAYBE_UNUSED       __attribute__((unused))
-#include "gdraw_shared.inl"
+#include "../../../Windows64/Iggy/gdraw/gdraw_shared.inl"
 
 #define MAX_SAMPLERS             1
 #define AATEX_SAMPLER            1           // sampler that aa_tex gets set in

@@ -1,17 +1,17 @@
 using namespace std;
 
 #include "stdafx.h"
-#include "com.mojang.nbt.h"
-#include "net.minecraft.world.level.tile.h"
-#include "net.minecraft.world.phys.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.item.h"
-#include "net.minecraft.world.entity.item.h"
-#include "net.minecraft.world.entity.player.h"
-#include "net.minecraft.world.entity.global.h"
-#include "net.minecraft.world.entity.animal.h"
-#include "net.minecraft.world.h"
-#include "Material.h"
+#include "net/minecraft/nbt.h"
+#include "net/minecraft/world/level/tile.h"
+#include "net/minecraft/world/phys.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/world/entity/player.h"
+#include "net/minecraft/world/entity/global.h"
+#include "net/minecraft/world/entity/animal.h"
+#include "net/minecraft/world.h"
+#include "net/minecraft/world/level/material/Material.h"
 #include "DyePowderItem.h"
 
 DyePowderItem::DyePowderItem(int id) : Item( id )

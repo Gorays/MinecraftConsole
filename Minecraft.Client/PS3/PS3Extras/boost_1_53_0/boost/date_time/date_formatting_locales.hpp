@@ -10,13 +10,13 @@
  */
 
 
-#include "boost/date_time/locale_config.hpp" // set BOOST_DATE_TIME_NO_LOCALE
+#include "locale_config.hpp" // set BOOST_DATE_TIME_NO_LOCALE
 
 #ifndef BOOST_DATE_TIME_NO_LOCALE
 
-#include "boost/date_time/iso_format.hpp"
-#include "boost/date_time/date_names_put.hpp"
-#include "boost/date_time/parse_format_base.hpp"
+#include "iso_format.hpp"
+#include "date_names_put.hpp"
+#include "parse_format_base.hpp"
 //#include <string>
 #include <sstream>
 #include <iomanip>

@@ -1,9 +1,9 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 
-#include "..\..\Minecraft.h"
-#include "..\..\MultiplayerLocalPlayer.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../../MultiplayerLocalPlayer.h"
 #include "AreaHint.h"
-#include "..\..\..\Minecraft.World\AABB.h"
+#include "../../../Minecraft.World/net/minecraft/world/phys/AABB.h"
 #include "Tutorial.h"
 
 AreaHint::AreaHint(eTutorial_Hint id, Tutorial *tutorial, eTutorial_State displayState, eTutorial_State completeState,

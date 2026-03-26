@@ -1,11 +1,11 @@
 #include "stdafx.h"
 #include "WoodTile.h"
 #include "TreeTile.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.biome.h"
-#include "net.minecraft.world.item.h"
-#include "net.minecraft.stats.h"
-#include "net.minecraft.world.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/biome.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/stats.h"
+#include "net/minecraft/world.h"
 
 const unsigned int WoodTile::WOOD_NAMES[WOOD_NAMES_LENGTH] = {	IDS_TILE_OAKWOOD_PLANKS,
 	IDS_TILE_SPRUCEWOOD_PLANKS,

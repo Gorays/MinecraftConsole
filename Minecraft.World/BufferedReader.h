@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Reader.h"
+#include "net/minecraft/world/entity/raid/Reader.h"
 
 class BufferedReader : public Reader
 {

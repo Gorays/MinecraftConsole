@@ -1,14 +1,14 @@
 #pragma once
-#include "ChunkSource.h"
-#include "PerlinNoise.h"
-#include "LargeFeature.h"
+#include "net/minecraft/world/level/chunk/ChunkSource.h"
+#include "net/minecraft/world/level/levelgen/synth/PerlinNoise.h"
+#include "net/minecraft/world/level/levelgen/feature/LargeFeature.h"
 #include "LargeHellCaveFeature.h"
-#include "LevelChunk.h"
-#include "HellFireFeature.h"
+#include "net/minecraft/world/level/chunk/LevelChunk.h"
+#include "net/minecraft/world/level/levelgen/feature/HellFireFeature.h"
 #include "LightGemFeature.h"
 #include "HellPortalFeature.h"
-#include "FlowerFeature.h"
-#include "HellSpringFeature.h"
+#include "net/minecraft/world/level/levelgen/feature/FlowerFeature.h"
+#include "net/minecraft/world/level/levelgen/feature/HellSpringFeature.h"
 
 class ProgressListener;
 

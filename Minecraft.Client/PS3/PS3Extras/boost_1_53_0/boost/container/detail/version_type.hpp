@@ -16,7 +16,7 @@
 #ifndef BOOST_CONTAINER_DETAIL_VERSION_TYPE_HPP
 #define BOOST_CONTAINER_DETAIL_VERSION_TYPE_HPP
 
-#include "config_begin.hpp"
+#include "../../move/detail/config_begin.hpp"
 
 #include <boost/container/detail/mpl.hpp>
 #include <boost/container/detail/type_traits.hpp>
@@ -87,6 +87,6 @@ struct version
 }  //namespace container {
 }  //namespace boost{
 
-#include "config_end.hpp"
+#include "../../move/detail/config_end.hpp"
 
 #endif   //#define BOOST_CONTAINER_DETAIL_VERSION_TYPE_HPP

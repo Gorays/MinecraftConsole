@@ -1,6 +1,6 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.h"
-#include "GrassTile.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/block/GrassTile.h"
 #include "Bush.h"
 
 void Bush::_init()

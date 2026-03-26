@@ -16,7 +16,7 @@
 // range_list.hpp - helper to build boost::arrays for *_set types
 //
 
-#include "boost/array.hpp"
+#include "../tr1/array.hpp"
 
 namespace boost {
 namespace detail {

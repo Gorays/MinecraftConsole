@@ -1,8 +1,8 @@
 #include "stdafx.h"
-#include "net.minecraft.world.entity.player.h"
-#include "net.minecraft.world.level.tile.entity.h"
-#include "Container.h"
-#include "Slot.h"
+#include "net/minecraft/world/entity/player.h"
+#include "net/minecraft/world/entity.h"
+#include "net/minecraft/world/Container.h"
+#include "net/minecraft/world/inventory/Slot.h"
 #include "TrapMenu.h"
 
 TrapMenu::TrapMenu(shared_ptr<Container> inventory, shared_ptr<DispenserTileEntity> trap)

@@ -1,7 +1,7 @@
 #pragma once
 using namespace std;
 
-#include "TileItem.h"
+#include "net/minecraft/world/item/TileItem.h"
 #include "HalfSlabTile.h"
 
 class StoneSlabTileItem : public TileItem

@@ -1,5 +1,5 @@
 #pragma once
-#include "LiquidTile.h"
+#include "net/minecraft/world/level/block/LiquidTile.h"
 
 class Random;
 

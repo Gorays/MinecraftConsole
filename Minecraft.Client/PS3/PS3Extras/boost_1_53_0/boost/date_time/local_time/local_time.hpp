@@ -8,17 +8,17 @@
  * $Date: 2008-02-27 12:00:24 -0800 (Wed, 27 Feb 2008) $
  */
 
-#include "boost/date_time/posix_time/posix_time.hpp"
-#include "boost/date_time/local_time/local_date_time.hpp"
-#include "boost/date_time/local_time/local_time_types.hpp"
+#include "../posix_time/posix_time.hpp"
+#include "local_date_time.hpp"
+#include "local_time_types.hpp"
 #if !defined(USE_DATE_TIME_PRE_1_33_FACET_IO)
-#include "boost/date_time/local_time/local_time_io.hpp"
+#include "local_time_io.hpp"
 #endif // USE_DATE_TIME_PRE_1_33_FACET_IO
-#include "boost/date_time/local_time/posix_time_zone.hpp"
-#include "boost/date_time/local_time/custom_time_zone.hpp"
-#include "boost/date_time/local_time/tz_database.hpp"
-#include "boost/date_time/local_time/conversion.hpp"
-#include "boost/date_time/time_zone_base.hpp"
+#include "posix_time_zone.hpp"
+#include "custom_time_zone.hpp"
+#include "tz_database.hpp"
+#include "../../units/conversion.hpp"
+#include "../time_zone_base.hpp"
 
 
 #endif

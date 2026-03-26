@@ -1,6 +1,6 @@
 #include "stdafx.h"
-#include "net.minecraft.world.item.h"
-#include "net.minecraft.world.level.tile.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/world/level/tile.h"
 #include "SmoothStoneBrickTileItem.h"
 
 SmoothStoneBrickTileItem::SmoothStoneBrickTileItem(int id, Tile *parentTile) : TileItem(id)

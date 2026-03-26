@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Packet.h"
+#include "net/minecraft/network/protocol/Packet.h"
 
 class TileEditorOpenPacket : public Packet, public enable_shared_from_this<TileEditorOpenPacket>
 {

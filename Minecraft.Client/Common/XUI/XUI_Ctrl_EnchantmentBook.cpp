@@ -1,21 +1,21 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 
-#include "..\..\..\Minecraft.World\net.minecraft.world.item.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.level.tile.entity.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.inventory.h"
+#include "../../../Minecraft.World/net/minecraft/world/item.h"
+#include "../../../Minecraft.World/net/minecraft/world/entity.h"
+#include "../../../Minecraft.World/net/minecraft/world/inventory.h"
 
-#include "..\..\Minecraft.h"
-#include "..\..\ScreenSizeCalculator.h"
-#include "..\..\TileEntityRenderDispatcher.h"
-#include "..\..\EnchantTableRenderer.h"
-#include "..\..\Lighting.h"
-#include "..\..\LocalPlayer.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../../ScreenSizeCalculator.h"
+#include "../../net/minecraft/client/renderer/blockentity/TileEntityRenderDispatcher.h"
+#include "../../net/minecraft/client/renderer/blockentity/EnchantTableRenderer.h"
+#include "../../com/mojang/blaze3d/platform/Lighting.h"
+#include "../../net/minecraft/client/player/LocalPlayer.h"
 
 #include "XUI_Scene_Enchant.h"
 
 #include "XUI_Ctrl_EnchantmentBook.h"
-#include "..\..\BookModel.h"
-#include "..\..\Options.h"
+#include "../../net/minecraft/client/model/BookModel.h"
+#include "../../net/minecraft/client/Options.h"
 
 //-----------------------------------------------------------------------------
 //  CXuiCtrlEnchantmentBook class

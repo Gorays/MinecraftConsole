@@ -1,8 +1,8 @@
 #pragma once
-#include "ChunkSource.h"
-#include "LevelChunk.h"
-#include "EmptyLevelChunk.h"
-#include "ChunkStorage.h"
+#include "net/minecraft/world/level/chunk/ChunkSource.h"
+#include "net/minecraft/world/level/chunk/LevelChunk.h"
+#include "net/minecraft/world/level/chunk/EmptyLevelChunk.h"
+#include "net/minecraft/world/level/chunk/storage/ChunkStorage.h"
 
 class ProgressListener;
 

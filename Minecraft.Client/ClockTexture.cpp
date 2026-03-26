@@ -1,10 +1,10 @@
 #include "stdafx.h"
-#include "Minecraft.h"
-#include "..\Minecraft.World\net.minecraft.world.level.h"
-#include "..\Minecraft.World\net.minecraft.world.level.dimension.h"
+#include "net/minecraft/client/Minecraft.h"
+#include "../Minecraft.World/net/minecraft/world/level.h"
+#include "../Minecraft.World/net/minecraft/world/level/dimension.h"
 #include "MultiplayerLocalPlayer.h"
-#include "..\Minecraft.World\JavaMath.h"
-#include "Texture.h"
+#include "../Minecraft.World/JavaMath.h"
+#include "com/mojang/blaze3d/platform/Texture.h"
 #include "ClockTexture.h"
 
 ClockTexture::ClockTexture() : StitchedTexture(L"clock", L"clock")

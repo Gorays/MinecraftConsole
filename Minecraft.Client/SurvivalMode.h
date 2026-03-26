@@ -1,5 +1,5 @@
 #pragma once
-#include "GameMode.h"
+#include "net/minecraft/server/commands/GameMode.h"
 
 class SurvivalMode : public GameMode
 {

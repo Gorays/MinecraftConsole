@@ -1,6 +1,6 @@
 #pragma once
 
-#include "PathfinderMob.h"
+#include "net/minecraft/world/entity/PathfinderMob.h"
 #include "Creature.h"
 
 class Level;

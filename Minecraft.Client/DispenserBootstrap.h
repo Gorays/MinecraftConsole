@@ -1,8 +1,8 @@
 #pragma once
-#include "../Minecraft.World/net.minecraft.world.item.h"
-#include "../Minecraft.World/DispenserTile.h"
-#include "../Minecraft.World/net.minecraft.core.h"
-#include "../Minecraft.World/LevelEvent.h"
+#include "../Minecraft.World/net/minecraft/world/item.h"
+#include "../Minecraft.World/net/minecraft/world/level/block/DispenserTile.h"
+#include "../Minecraft.World/net/minecraft/core.h"
+#include "../Minecraft.World/net/minecraft/network/protocol/game/LevelEvent.h"
 
 class DispenserBootstrap
 {

@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "DQRNetworkPlayer.h"
 #include "ChatIntegrationLayer.h"
 

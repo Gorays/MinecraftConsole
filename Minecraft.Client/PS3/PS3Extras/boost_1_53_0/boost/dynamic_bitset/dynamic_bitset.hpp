@@ -19,7 +19,7 @@
 #include <vector>
 #include <climits>      // for CHAR_BIT
 
-#include "boost/dynamic_bitset/config.hpp"
+#include "../variant/detail/config.hpp"
 
 #ifndef BOOST_NO_STD_LOCALE
 #  include <locale>
@@ -33,12 +33,12 @@
 #  include <ostream>
 #endif
 
-#include "boost/dynamic_bitset_fwd.hpp"
-#include "boost/detail/dynamic_bitset.hpp"
-#include "boost/detail/iterator.hpp" // used to implement append(Iter, Iter)
-#include "boost/static_assert.hpp"
-#include "boost/limits.hpp"
-#include "boost/pending/lowest_bit.hpp"
+#include "../dynamic_bitset_fwd.hpp"
+#include "dynamic_bitset.hpp"
+#include "../typeof/std/iterator.hpp" // used to implement append(Iter, Iter)
+#include "../static_assert.hpp"
+#include "../units/limits.hpp"
+#include "../pending/lowest_bit.hpp"
 
 
 namespace boost {

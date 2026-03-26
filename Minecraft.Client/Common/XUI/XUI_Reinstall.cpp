@@ -1,22 +1,22 @@
 // Minecraft.cpp : Defines the entry point for the application.
 //
 
-#include "stdafx.h"
+#include "../../stdafx.h"
 
 #include <assert.h>
-#include "..\XUI\XUI_Reinstall.h"
-#include "..\..\..\Minecraft.World\AABB.h"
-#include "..\..\..\Minecraft.World\Vec3.h"
-#include "..\..\..\Minecraft.World\net.minecraft.stats.h"
-#include "..\..\..\Minecraft.Client\StatsCounter.h"
-#include "..\..\..\Minecraft.World\Entity.h"
-#include "..\..\..\Minecraft.World\Level.h"
-#include "..\..\..\Minecraft.Client\LocalPlayer.h"
-#include "..\..\MinecraftServer.h"
-#include "..\..\ProgressRenderer.h"
-#include "..\..\..\Minecraft.World\DisconnectPacket.h"
-#include "..\..\Minecraft.h"
-#include "..\..\Options.h"
+#include "XUI_Reinstall.h"
+#include "../../../Minecraft.World/net/minecraft/world/phys/AABB.h"
+#include "../../../Minecraft.World/net/minecraft/world/phys/Vec3.h"
+#include "../../../Minecraft.World/net/minecraft/stats.h"
+#include "../../net/minecraft/stats/StatsCounter.h"
+#include "../../../Minecraft.World/net/minecraft/world/entity/Entity.h"
+#include "../../../Minecraft.World/net/minecraft/world/level/Level.h"
+#include "../../net/minecraft/client/player/LocalPlayer.h"
+#include "../../net/minecraft/server/MinecraftServer.h"
+#include "../../net/minecraft/client/gui/screens/ProgressRenderer.h"
+#include "../../../Minecraft.World/net/minecraft/network/protocol/game/DisconnectPacket.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../../net/minecraft/client/Options.h"
 
 
 

@@ -9,9 +9,9 @@
  */
 
 #include <string>
-#include "boost/date_time/local_time/custom_time_zone.hpp"
-#include "boost/date_time/local_time/dst_transition_day_rules.hpp"
-#include "boost/date_time/tz_db_base.hpp"
+#include "custom_time_zone.hpp"
+#include "dst_transition_day_rules.hpp"
+#include "../tz_db_base.hpp"
 
 
 namespace boost {

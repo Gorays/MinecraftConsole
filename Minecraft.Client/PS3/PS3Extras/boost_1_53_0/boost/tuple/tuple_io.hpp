@@ -31,7 +31,7 @@
 
 #include <sstream>
 
-#include "boost/tuple/tuple.hpp"
+#include "tuple.hpp"
 
 // This is ugly: one should be using twoargument isspace since whitspace can
 // be locale dependent, in theory at least.

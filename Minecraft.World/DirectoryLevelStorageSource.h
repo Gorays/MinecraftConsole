@@ -1,8 +1,8 @@
 #pragma once
 using namespace std;
 
-#include "LevelStorageSource.h"
-#include "File.h"
+#include "net/minecraft/world/level/storage/LevelStorageSource.h"
+#include "net/minecraft/File.h"
 
 class ProgressListener;
 class LevelData;

@@ -1,7 +1,7 @@
 #include "stdafx.h"
-#include "net.minecraft.world.entity.monster.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.tile.h"
+#include "net/minecraft/world/entity/monster.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/tile.h"
 #include "StoneMonsterTile.h"
 
 const unsigned int StoneMonsterTile::STONE_MONSTER_NAMES[STONE_MONSTER_NAMES_LENGTH] = {	IDS_TILE_STONE_SILVERFISH,

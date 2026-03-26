@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.levelgen.structure.h"
+#include "net/minecraft/world/level/levelgen/structure.h"
 
 MineShaftStart::MineShaftStart()
 {

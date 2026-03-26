@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Goal.h"
-#include "EntitySelector.h"
+#include "net/minecraft/world/entity/ai/goal/Goal.h"
+#include "net/minecraft/world/entity/EntitySelector.h"
 
 class PathNavigation;
 class PathfinderMob;

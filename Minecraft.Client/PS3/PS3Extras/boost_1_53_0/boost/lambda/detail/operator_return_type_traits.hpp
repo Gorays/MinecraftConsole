@@ -11,11 +11,11 @@
 #ifndef BOOST_LAMBDA_OPERATOR_RETURN_TYPE_TRAITS_HPP
 #define BOOST_LAMBDA_OPERATOR_RETURN_TYPE_TRAITS_HPP
 
-#include "boost/lambda/detail/is_instance_of.hpp"
-#include "boost/type_traits/same_traits.hpp"
+#include "is_instance_of.hpp"
+#include "../../type_traits/same_traits.hpp"
 
-#include "boost/indirect_reference.hpp"
-#include "boost/detail/container_fwd.hpp"
+#include "../../indirect_reference.hpp"
+#include "../../detail/container_fwd.hpp"
 
 #include <cstddef> // needed for the ptrdiff_t
 #include <iosfwd>  // for istream and ostream

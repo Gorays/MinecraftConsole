@@ -9,7 +9,7 @@
 #include "char_traits.hpp"
 #include <boost/detail/iterator.hpp>
 #include "size_t.hpp"
-#include "state_machine.hpp"
+#include "../../../../../statechart/state_machine.hpp"
 
 namespace boost
 {

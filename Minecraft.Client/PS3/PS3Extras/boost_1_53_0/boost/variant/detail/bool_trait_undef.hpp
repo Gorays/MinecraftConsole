@@ -14,7 +14,7 @@
 // no include guards, the header is intended for multiple inclusion!
 
 // should be the last #include
-#include "boost/type_traits/detail/bool_trait_undef.hpp"
+#include "bool_trait_undef.hpp"
 
 
 #undef BOOST_VARIANT_TT_AUX_BOOL_TRAIT_DEF1

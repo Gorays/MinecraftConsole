@@ -1,6 +1,6 @@
 #pragma once
 
-#include "LargeFeature.h"
+#include "net/minecraft/world/level/levelgen/feature/LargeFeature.h"
 
 class LargeHellCaveFeature : public LargeFeature
 {

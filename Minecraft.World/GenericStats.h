@@ -1,11 +1,11 @@
 #pragma once
 
-#include "Stat.h"
-#include "Stats.h"
+#include "net/minecraft/stats/Stat.h"
+#include "net/minecraft/stats/Stats.h"
 
-//#include "DamageSource.h"
+//#include "net/minecraft/world/damagesource/DamageSource.h"
 
-//#include "..\Minecraft.Client\Common\Console_Awards_enum.h"
+//#include "../Minecraft.Client/Common/Console_Awards_enum.h"
 
 /**
 	4J-JEV:

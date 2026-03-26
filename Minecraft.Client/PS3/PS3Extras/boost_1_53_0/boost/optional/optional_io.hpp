@@ -27,8 +27,8 @@
 
 #include <boost/none.hpp>
 #include <boost/assert.hpp>
-#include "boost/optional/optional.hpp"
-#include "boost/utility/value_init.hpp"
+#include "../spirit/home/qi/operator/optional.hpp"
+#include "../utility/value_init.hpp"
 
 namespace boost
 {

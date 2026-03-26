@@ -1,11 +1,11 @@
 // Minecraft.cpp : Defines the entry point for the application.
 //
 
-#include "stdafx.h"
+#include "../../stdafx.h"
 
 #include <assert.h>
-#include "..\..\Minecraft.h"
-#include "..\..\..\Minecraft.World\DisconnectPacket.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../../../Minecraft.World/net/minecraft/network/protocol/game/DisconnectPacket.h"
 
 //----------------------------------------------------------------------------------
 // Performs initialization tasks - retrieves controls.

@@ -8,13 +8,13 @@
  * $Date: 2012-09-22 15:33:33 -0700 (Sat, 22 Sep 2012) $
  */
 
-#include "boost/date_time/time_zone_base.hpp"
-#include "boost/date_time/time_zone_names.hpp"
-#include "boost/date_time/posix_time/posix_time.hpp"
-#include "boost/date_time/local_time/dst_transition_day_rules.hpp"
-#include "boost/date_time/string_convert.hpp"
-//#include "boost/date_time/special_defs.hpp"
-#include "boost/shared_ptr.hpp"
+#include "../time_zone_base.hpp"
+#include "../time_zone_names.hpp"
+#include "../posix_time/posix_time.hpp"
+#include "dst_transition_day_rules.hpp"
+#include "../string_convert.hpp"
+//#include "../special_defs.hpp"
+#include "../../smart_ptr/shared_ptr.hpp"
 
 namespace boost {
 namespace local_time {

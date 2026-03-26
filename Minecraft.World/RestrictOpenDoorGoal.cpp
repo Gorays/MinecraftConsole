@@ -1,8 +1,8 @@
 #include "stdafx.h"
-#include "net.minecraft.world.entity.ai.navigation.h"
-#include "net.minecraft.world.entity.ai.village.h"
-#include "net.minecraft.world.entity.h"
-#include "net.minecraft.world.level.h"
+#include "net/minecraft/world/entity/ai/navigation.h"
+#include "net/minecraft/world/entity/ai/village.h"
+#include "net/minecraft/world/entity.h"
+#include "net/minecraft/world/level.h"
 #include "RestrictOpenDoorGoal.h"
 
 RestrictOpenDoorGoal::RestrictOpenDoorGoal(PathfinderMob *mob)

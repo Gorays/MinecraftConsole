@@ -28,7 +28,7 @@
 #include <cassert>
 #include <boost/cstdint.hpp>
 #include "gil_config.hpp"
-#include "utilities.hpp"
+#include "../intrusive/detail/utilities.hpp"
 
 namespace boost { namespace gil {
 

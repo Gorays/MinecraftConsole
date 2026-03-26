@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.biome.h"
+#include "net/minecraft/world/level/biome.h"
 #include "IntCache.h"
 #include "SwampRiversLayer.h"
 

@@ -34,8 +34,8 @@
 
 #include <windows.h>
 #include <d3d10.h>
-#include "gdraw.h"
-#include "iggy.h"
+#include "../include/gdraw.h"
+#include "../include/iggy.h"
 #include <string.h>
 #include <math.h>
 

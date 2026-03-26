@@ -23,10 +23,10 @@
 ////////////////////////////////////////////////////////////////////////////////////////
 
 #include "../../gil_all.hpp"
-#include "algorithm.hpp"
+#include "../../../xpressive/detail/utility/algorithm.hpp"
 #include "any_image.hpp"
 #include "apply_operation.hpp"
-#include "variant.hpp"
-#include "image_view_factory.hpp"
+#include "../../../variant/variant.hpp"
+#include "../../image_view_factory.hpp"
 
 #endif

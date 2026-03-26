@@ -13,8 +13,8 @@
   This file contains the interface for clock devices.
 */
 
-#include "boost/date_time/c_time.hpp"
-#include "boost/shared_ptr.hpp"
+#include "c_time.hpp"
+#include "../smart_ptr/shared_ptr.hpp"
 
 namespace boost {
 namespace date_time {

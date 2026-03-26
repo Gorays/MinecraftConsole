@@ -1,9 +1,9 @@
 #pragma once
 using namespace std;
 
-#include "UseAnim.h"
-#include "com.mojang.nbt.h"
-#include "Attribute.h"
+#include "net/minecraft/world/item/UseAnim.h"
+#include "net/minecraft/nbt.h"
+#include "net/minecraft/world/entity/ai/attributes/Attribute.h"
 
 class Entity;
 class Level;

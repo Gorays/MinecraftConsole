@@ -13,7 +13,7 @@
 #ifndef BOOST_DETAIL_REFERENCE_CONTENT_HPP
 #define BOOST_DETAIL_REFERENCE_CONTENT_HPP
 
-#include "boost/config.hpp"
+#include "../variant/detail/config.hpp"
 
 #if !defined(BOOST_NO_TEMPLATE_PARTIAL_SPECIALIZATION)
 #   include "boost/mpl/bool.hpp"
@@ -23,7 +23,7 @@
 #   include "boost/type_traits/is_reference.hpp"
 #endif
 
-#include "boost/mpl/void.hpp"
+#include "../parameter/aux_/void.hpp"
 
 namespace boost {
 

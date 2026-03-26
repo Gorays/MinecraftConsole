@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "GuiParticles.h"
 #include "GuiParticle.h"
-#include "Textures.h"
+#include "net/minecraft/client/renderer/texture/Textures.h"
 
 GuiParticles::GuiParticles(Minecraft *mc)
 {

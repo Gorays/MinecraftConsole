@@ -2,10 +2,10 @@
 #include "WoodSlabTile.h"
 #include "woodtile.h"
 #include "treetile.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.biome.h"
-#include "net.minecraft.world.item.h"
-#include "net.minecraft.stats.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/biome.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/stats.h"
 
 const unsigned int WoodSlabTile::SLAB_NAMES[SLAB_NAMES_LENGTH] = {	IDS_TILE_STONESLAB_OAK,
 	IDS_TILE_STONESLAB_SPRUCE,

@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "ByteBuffer.h"
-#include "File.h"
+#include "net/minecraft/File.h"
 #include "ZoneFile.h"
 
 

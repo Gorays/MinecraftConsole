@@ -1,6 +1,6 @@
 #include "stdafx.h"
 
-#include "Monster.h"
+#include "net/minecraft/world/entity/monster/Monster.h"
 
 #include "GenericStats.h"
 

@@ -15,6 +15,6 @@
 #include "FileOutputStream.h"
 #include "GZIPOutputStream.h"
 
-#include "Reader.h"
+#include "net/minecraft/world/entity/raid/Reader.h"
 #include "BufferedReader.h"
 #include "InputStreamReader.h"

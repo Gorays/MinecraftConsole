@@ -26,7 +26,7 @@
 #include <iterator>
 #include "gil_config.hpp"
 #include "gil_concept.hpp"
-#include "utilities.hpp"
+#include "../intrusive/detail/utilities.hpp"
 #include "pixel.hpp"
 
 namespace boost { namespace gil {

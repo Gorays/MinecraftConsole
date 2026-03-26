@@ -1,8 +1,8 @@
 #ifndef __RAD_INCLUDE_GDRAW_GL_H__
 #define __RAD_INCLUDE_GDRAW_GL_H__
 
-#include "rrCore.h"
-#include "gdraw.h"
+#include "../include/rrCore.h"
+#include "../include/gdraw.h"
 
 RADDEFSTART
 

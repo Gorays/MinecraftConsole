@@ -7,7 +7,7 @@
 #define BOOST_LEXER_SERIALISE_HPP
 
 #include "internals.hpp"
-#include "state_machine.hpp"
+#include "../../../../../statechart/state_machine.hpp"
 #include <boost/serialization/vector.hpp>
 
 namespace boost

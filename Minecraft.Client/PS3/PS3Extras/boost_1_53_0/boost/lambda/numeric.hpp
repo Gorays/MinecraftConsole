@@ -11,7 +11,7 @@
 #ifndef BOOST_LAMBDA_NUMERIC_HPP
 #define BOOST_LAMBDA_NUMERIC_HPP
 
-#include "boost/lambda/core.hpp"
+#include "../spirit/home/phoenix/core.hpp"
 
 #include <numeric>
 

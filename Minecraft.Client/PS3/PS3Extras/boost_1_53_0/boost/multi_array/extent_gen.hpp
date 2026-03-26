@@ -13,10 +13,10 @@
 #ifndef BOOST_EXTENT_GEN_RG071801_HPP
 #define BOOST_EXTENT_GEN_RG071801_HPP
 
-#include "boost/multi_array/extent_range.hpp"
-#include "boost/multi_array/range_list.hpp"
-#include "boost/multi_array/types.hpp"
-#include "boost/array.hpp"
+#include "extent_range.hpp"
+#include "range_list.hpp"
+#include "types.hpp"
+#include "../tr1/array.hpp"
 #include <algorithm>
 
 namespace boost {

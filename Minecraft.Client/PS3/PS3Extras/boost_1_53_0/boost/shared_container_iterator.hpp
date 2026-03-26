@@ -8,8 +8,8 @@
 #ifndef SHARED_CONTAINER_ITERATOR_RG08102002_HPP
 #define SHARED_CONTAINER_ITERATOR_RG08102002_HPP
 
-#include "boost/iterator_adaptors.hpp"
-#include "boost/shared_ptr.hpp"
+#include "pending/iterator_adaptors.hpp"
+#include "smart_ptr/shared_ptr.hpp"
 #include <utility>
 
 namespace boost {

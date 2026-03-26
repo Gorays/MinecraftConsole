@@ -15,7 +15,7 @@
 #ifndef BOOST_VARIANT_RECURSIVE_WRAPPER_FWD_HPP
 #define BOOST_VARIANT_RECURSIVE_WRAPPER_FWD_HPP
 
-#include "boost/mpl/aux_/config/ctps.hpp"
+#include "../mpl/aux_/config/ctps.hpp"
 #if defined(BOOST_NO_TEMPLATE_PARTIAL_SPECIALIZATION)
 #   include "boost/mpl/eval_if.hpp"
 #   include "boost/mpl/bool.hpp"
@@ -23,10 +23,10 @@
 #   include "boost/type.hpp"
 #endif
 
-#include "boost/mpl/aux_/lambda_support.hpp"
+#include "../mpl/aux_/lambda_support.hpp"
 
 // should be the last #include
-#include "boost/type_traits/detail/bool_trait_def.hpp"
+#include "detail/bool_trait_def.hpp"
 
 namespace boost {
 
@@ -142,6 +142,6 @@ struct unwrap_recursive
 
 } // namespace boost
 
-#include "boost/type_traits/detail/bool_trait_undef.hpp"
+#include "detail/bool_trait_undef.hpp"
 
 #endif // BOOST_VARIANT_RECURSIVE_WRAPPER_FWD_HPP

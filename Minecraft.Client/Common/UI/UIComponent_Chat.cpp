@@ -1,9 +1,9 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "UI.h"
 #include "UIComponent_Chat.h"
 #include "UISplitScreenHelpers.h"
-#include "..\..\Minecraft.h"
-#include "..\..\Gui.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../../net/minecraft/client/gui/Gui.h"
 
 UIComponent_Chat::UIComponent_Chat(int iPad, void *initData, UILayer *parentLayer) : UIScene(iPad, parentLayer)
 {

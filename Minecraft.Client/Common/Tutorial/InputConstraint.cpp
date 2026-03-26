@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "InputConstraint.h"
 
 bool InputConstraint::isMappingConstrained(int iPad, int mapping)

@@ -1,5 +1,5 @@
 #pragma once
-#include "..\Minecraft.World\MerchantMenu.h"
+#include "../../../Minecraft.World/net/minecraft/world/inventory/MerchantMenu.h"
 
 class MerchantRecipe;
 

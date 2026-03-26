@@ -1,9 +1,9 @@
-#include "stdafx.h"
+#include "../stdafx.h"
 #include "PSVita_UIController.h"
 
 // Temp
-#include "..\Minecraft.h"
-#include "..\Textures.h"
+#include "../net/minecraft/client/Minecraft.h"
+#include "../net/minecraft/client/renderer/texture/Textures.h"
 
 #define _ENABLEIGGY
 

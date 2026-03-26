@@ -1,6 +1,6 @@
 #pragma once
-#include "Culler.h"
-#include "..\Minecraft.World\mob.h"
+#include "net/minecraft/client/renderer/culling/Culler.h"
+#include "../Minecraft.World/mob.h"
 
 class Mob;
 class ViewportCuller : public Culler

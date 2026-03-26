@@ -4,7 +4,7 @@ using namespace std;
 #pragma message("LevelGenerationOptions.h ")
 
 #include "GameRuleDefinition.h"
-#include "..\..\..\Minecraft.World\StructureFeature.h"
+#include "../../../Minecraft.World/net/minecraft/world/level/levelgen/feature/StructureFeature.h"
 
 class ApplySchematicRuleDefinition;
 class LevelChunk;

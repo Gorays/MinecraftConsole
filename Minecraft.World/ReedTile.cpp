@@ -1,9 +1,9 @@
 #include "stdafx.h"
-#include "GrassTile.h"
-#include "net.minecraft.world.item.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.material.h"
-#include "net.minecraft.world.phys.h"
+#include "net/minecraft/world/level/block/GrassTile.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/material.h"
+#include "net/minecraft/world/phys.h"
 #include "ReedTile.h"
 
 ReedTile::ReedTile(int id) : Tile( id, Material::plant,isSolidRender() )

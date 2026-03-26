@@ -30,7 +30,7 @@
 #include <boost/utility/enable_if.hpp>
 
 #include "gil_config.hpp"
-#include "utilities.hpp"
+#include "../intrusive/detail/utilities.hpp"
 #include "gil_concept.hpp"
 
 namespace boost { namespace gil {

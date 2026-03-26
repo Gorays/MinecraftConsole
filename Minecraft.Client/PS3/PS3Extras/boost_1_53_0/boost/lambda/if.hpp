@@ -15,11 +15,11 @@
 #if !defined(BOOST_LAMBDA_IF_HPP)
 #define BOOST_LAMBDA_IF_HPP
 
-#include "boost/lambda/core.hpp"
+#include "../spirit/home/phoenix/core.hpp"
 
 // Arithmetic type promotion needed for if_then_else_return
-#include "boost/lambda/detail/operator_actions.hpp"
-#include "boost/lambda/detail/operator_return_type_traits.hpp"
+#include "detail/operator_actions.hpp"
+#include "detail/operator_return_type_traits.hpp"
 
 namespace boost { 
 namespace lambda {

@@ -18,8 +18,8 @@
 // concepts
 //
 
-#include "boost/concept_check.hpp"
-#include "boost/iterator/iterator_concepts.hpp"
+#include "../icl/detail/concept_check.hpp"
+#include "../iterator/iterator_concepts.hpp"
 
 namespace boost {
 namespace multi_array_concepts {

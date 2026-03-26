@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "StringHelpers.h"
-#include "net.minecraft.world.level.levelgen.flat.h"
-#include "net.minecraft.world.level.tile.h"
+#include "net/minecraft/world/level/levelgen/flat.h"
+#include "net/minecraft/world/level/tile.h"
 #include "FlatGeneratorInfo.h"
 
 const wstring FlatGeneratorInfo::STRUCTURE_VILLAGE = L"village";

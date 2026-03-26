@@ -1,10 +1,10 @@
-#include "stdafx.h"
+#include "../../../stdafx.h"
 #include "LiquidTile_SPU.h"
 #include "Facing_SPU.h"
 #include "ChunkRebuildData.h"
 
 #ifdef SN_TARGET_PS3_SPU
-#include "..\Common\spu_assert.h"
+#include "../Common/spu_assert.h"
 #endif
 
 // const wstring LiquidTile::TEXTURE_LAVA_STILL = L"lava";

@@ -14,7 +14,7 @@
 #define GIL_APPLY_OPERATION_BASE_HPP
 
 #include "../../gil_config.hpp"
-#include "../../utilities.hpp"
+#include "../../../intrusive/detail/utilities.hpp"
 #include <boost/mpl/begin.hpp>
 #include <boost/mpl/next.hpp>
 #include <boost/mpl/deref.hpp>

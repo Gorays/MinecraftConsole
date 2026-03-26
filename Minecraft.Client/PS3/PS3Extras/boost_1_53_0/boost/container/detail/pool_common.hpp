@@ -15,7 +15,7 @@
 #  pragma once
 #endif
 
-#include "config_begin.hpp"
+#include "../../move/detail/config_begin.hpp"
 #include <boost/intrusive/slist.hpp>
 #include <new>
 

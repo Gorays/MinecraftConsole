@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Goal.h"
-#include "..\Minecraft.World\SharedConstants.h"
+#include "net/minecraft/world/entity/ai/goal/Goal.h"
+#include "net/minecraft/SharedConstants.h"
 
 class Mob;
 

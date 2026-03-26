@@ -1,6 +1,6 @@
 #pragma once
-#include "Model.h"
-#include "ModelPart.h"
+#include "net/minecraft/client/model/Model.h"
+#include "net/minecraft/client/model/geom/ModelPart.h"
 
 class SkiModel : public Model 
 {

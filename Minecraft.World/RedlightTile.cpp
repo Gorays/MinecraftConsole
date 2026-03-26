@@ -1,7 +1,7 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.tile.h"
-#include "net.minecraft.world.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/tile.h"
+#include "net/minecraft/world.h"
 #include "RedlightTile.h"
 
 RedlightTile::RedlightTile(int id, bool isLit) : Tile(id, Material::buildable_glass)

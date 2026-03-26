@@ -1,10 +1,10 @@
 #include "stdafx.h"
-#include "net.minecraft.world.item.h"
-#include "net.minecraft.world.entity.h"
-#include "net.minecraft.world.entity.ai.attributes.h"
-#include "net.minecraft.world.entity.player.h"
-#include "net.minecraft.world.entity.monster.h"
-#include "net.minecraft.world.level.tile.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/world/entity.h"
+#include "net/minecraft/world/entity/ai/attributes.h"
+#include "net/minecraft/world/entity/player.h"
+#include "net/minecraft/world/entity/monster.h"
+#include "net/minecraft/world/level/tile.h"
 #include "WeaponItem.h"
 
 WeaponItem::WeaponItem(int id, const Tier *tier) : Item(id), tier( tier )

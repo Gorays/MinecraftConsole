@@ -9,9 +9,9 @@
  * $Date: 2008-02-27 12:00:24 -0800 (Wed, 27 Feb 2008) $
  */
 
-#include "boost/date_time/gregorian/gregorian.hpp"
-#include "boost/date_time/time_parsing.hpp"
-#include "boost/date_time/posix_time/posix_time_types.hpp"
+#include "../../icl/gregorian.hpp"
+#include "../time_parsing.hpp"
+#include "posix_time_types.hpp"
 
  
 namespace boost {

@@ -1,14 +1,14 @@
 // Minecraft.cpp : Defines the entry point for the application.
 //
 
-#include "stdafx.h"
-#include "..\..\Minecraft.h"
-#include "..\..\Common\Tutorial\TutorialMode.h"
-#include "..\..\Font.h"
-#include "..\..\..\Minecraft.World\Random.h"
-#include "..\..\..\Minecraft.World\SharedConstants.h"
-#include "..\..\..\Minecraft.World\StringHelpers.h"
-#include "..\..\MultiplayerLocalPlayer.h"
+#include "../../stdafx.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../Tutorial/TutorialMode.h"
+#include "../../net/minecraft/client/gui/Font.h"
+#include "../../../Minecraft.World/net/minecraft/world/entity/ai/util/Random.h"
+#include "../../../Minecraft.World/net/minecraft/SharedConstants.h"
+#include "../../../Minecraft.World/StringHelpers.h"
+#include "../../MultiplayerLocalPlayer.h"
 #include "XUI_Scene_Win.h"
 
 BYTE CScene_Win::s_winUserIndex = 0;

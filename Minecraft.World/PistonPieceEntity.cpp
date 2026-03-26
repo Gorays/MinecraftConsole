@@ -1,10 +1,10 @@
 #include "stdafx.h"
-#include "com.mojang.nbt.h"
+#include "net/minecraft/nbt.h"
 #include "PistonPieceEntity.h"
 #include "PistonMovingPiece.h"
-#include "net.minecraft.world.level.h"
-#include "Facing.h"
-#include "Tile.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/core/Facing.h"
+#include "net/minecraft/world/level/block/Tile.h"
 
 
 

@@ -1,5 +1,5 @@
 #pragma once
-#include "../media/xuiscene_chat.h"
+#include "../../PS3/Media/xuiscene_chat.h"
 #include "XUI_CustomMessages.h"
 
 #define CHAT_LINES_COUNT 10

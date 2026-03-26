@@ -1,6 +1,6 @@
 #pragma once
 
-#include "RotatedPillarTile.h"
+#include "net/minecraft/world/level/block/RotatedPillarTile.h"
 
 class ChunkRebuildData;
 class Player;

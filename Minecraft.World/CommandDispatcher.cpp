@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "net.minecraft.commands.h"
+#include "net/minecraft/commands.h"
 #include "CommandDispatcher.h"
 
 int CommandDispatcher::performCommand(shared_ptr<CommandSender> sender, EGameCommand command, byteArray commandData)

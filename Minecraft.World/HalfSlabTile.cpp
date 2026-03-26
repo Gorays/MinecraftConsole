@@ -1,10 +1,10 @@
 #include "stdafx.h"
 #include "HalfSlabTile.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.biome.h"
-#include "net.minecraft.world.item.h"
-#include "net.minecraft.stats.h"
-#include "Facing.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/biome.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/stats.h"
+#include "net/minecraft/core/Facing.h"
 
 
 HalfSlabTile::HalfSlabTile(int id, bool fullSize, Material *material) : Tile(id, material, fullSize)

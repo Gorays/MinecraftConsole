@@ -1,5 +1,5 @@
 #pragma once
-#include "..\..\..\Minecraft.World\Random.h"
+#include "../../../Minecraft.World/net/minecraft/world/entity/ai/util/Random.h"
 
 using namespace std;
 

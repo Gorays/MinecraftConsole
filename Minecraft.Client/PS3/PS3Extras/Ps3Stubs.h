@@ -2,7 +2,7 @@
 
 #pragma once
 
-#include "TLSStorage.h"
+#include "../../PSVita/PSVitaExtras/TLSStorage.h"
 #include <sys/synchronization.h>
 #include <sys/sys_time.h>
 #include <sys/timer.h>

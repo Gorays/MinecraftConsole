@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "SmoothStoneBrickTile.h"
-#include "net.minecraft.world.h"
+#include "net/minecraft/world.h"
 
 const wstring SmoothStoneBrickTile::TEXTURE_NAMES[] = {L"", L"mossy", L"cracked", L"carved"};
 

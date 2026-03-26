@@ -1,6 +1,6 @@
 #pragma once
-#include "Tile.h"
-#include "Material.h"
+#include "net/minecraft/world/level/block/Tile.h"
+#include "net/minecraft/world/level/material/Material.h"
 #include "Definitions.h"
 
 class Random;

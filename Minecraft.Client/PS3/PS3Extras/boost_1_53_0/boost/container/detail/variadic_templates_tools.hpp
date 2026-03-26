@@ -15,7 +15,7 @@
 #  pragma once
 #endif
 
-#include "config_begin.hpp"
+#include "../../move/detail/config_begin.hpp"
 #include <boost/container/detail/workaround.hpp>
 #include <boost/container/detail/type_traits.hpp>
 #include <cstddef>   //std::size_t

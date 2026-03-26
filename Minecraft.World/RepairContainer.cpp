@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "AnvilMenu.h"
+#include "net/minecraft/world/inventory/AnvilMenu.h"
 #include "RepairContainer.h"
 
 RepairContainer::RepairContainer(AnvilMenu *menu, int name, bool customName, int size) : SimpleContainer(name, L"", customName, size)

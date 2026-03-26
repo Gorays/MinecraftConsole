@@ -4,7 +4,7 @@
 
 using namespace std;
 
-#include "Packet.h"
+#include "net/minecraft/network/protocol/Packet.h"
 
 class DebugOptionsPacket : public Packet, public enable_shared_from_this<DebugOptionsPacket>
 {

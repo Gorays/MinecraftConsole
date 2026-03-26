@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../../stdafx.h"
 // gdraw_ps3gcm.cpp - author: Fabian Giesen - copyright 2010-2011 RAD Game Tools
 //
 // This implements the Iggy graphics driver layer for GCM.
@@ -74,8 +74,8 @@
 #include <cell/gcm/gcm_method_data.h>
 #include <ppu_asm_intrinsics.h>
 #include <math.h>
-#include "gdraw.h"
-#include "iggy.h"
+#include "../../../Windows64/Iggy/include/gdraw.h"
+#include "../../../Windows64/Iggy/include/iggy.h"
 
 struct GcmTexture;
 
@@ -97,7 +97,7 @@ typedef union {
 #define GDRAW_DEFRAGMENT
 #define GDRAW_BUFFER_RING
 #define GDRAW_MIN_FREE_AMOUNT              (64*1024)  // always try to free at least this many bytes when throwing out old textures
-#include "gdraw_shared.inl"
+#include "../../../Windows64/Iggy/gdraw/gdraw_shared.inl"
 
 // max rendertarget stack depth. this depends on the extent to which you
 // use filters and non-standard blend modes, and how nested they are.

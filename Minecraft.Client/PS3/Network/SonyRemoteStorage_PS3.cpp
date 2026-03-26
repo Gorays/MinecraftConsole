@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 
 #include "SonyRemoteStorage_PS3.h"
 #include <stdio.h>

@@ -2,13 +2,13 @@
 #include <iostream>
 #include <exception>
 #include "InputOutputStream.h"
-#include "net.minecraft.world.level.h"
+#include "net/minecraft/world/level.h"
 #include "compression.h"
-#include "PacketListener.h"
+#include "net/minecraft/network/PacketListener.h"
 #include "BlockRegionUpdatePacket.h"
-#include "LevelChunk.h"
-#include "DataLayer.h"
-#include "Dimension.h"
+#include "net/minecraft/world/level/chunk/LevelChunk.h"
+#include "net/minecraft/world/level/chunk/DataLayer.h"
+#include "net/minecraft/world/level/dimension/Dimension.h"
 
 
 #define BLOCK_REGION_UPDATE_FULLCHUNK 0x01

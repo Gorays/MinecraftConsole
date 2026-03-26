@@ -1,8 +1,8 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "UI.h"
-#include "TexturePack.h"
-#include "TexturePackRepository.h"
-#include "Minecraft.h"
+#include "../../TexturePack.h"
+#include "../../TexturePackRepository.h"
+#include "../../net/minecraft/client/Minecraft.h"
 #include "IUIScene_StartGame.h"
 
 IUIScene_StartGame::IUIScene_StartGame(int iPad, UILayer *parentLayer) : UIScene(iPad, parentLayer)

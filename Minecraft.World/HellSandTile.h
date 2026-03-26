@@ -1,5 +1,5 @@
 #pragma once
-#include "Tile.h"
+#include "net/minecraft/world/level/block/Tile.h"
 #include "Definitions.h"
 
 class HellSandTile : public Tile

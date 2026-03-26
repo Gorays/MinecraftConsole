@@ -15,10 +15,10 @@
 
 #include <iosfwd> // for std::basic_ostream forward declare
 
-#include "boost/variant/variant_fwd.hpp"
+#include "../variant_fwd.hpp"
 
-#include "boost/detail/templated_streams.hpp"
-#include "boost/variant/static_visitor.hpp"
+#include "../../detail/templated_streams.hpp"
+#include "../static_visitor.hpp"
 
 namespace boost {
 

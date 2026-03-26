@@ -2,7 +2,7 @@
 //
 // Interface for creating a PSP2 GDraw driver.
 
-#include "gdraw.h"
+#include "../../../Windows64/Iggy/include/gdraw.h"
 
 #define IDOC
 //idoc(parent,GDraw_psp2)

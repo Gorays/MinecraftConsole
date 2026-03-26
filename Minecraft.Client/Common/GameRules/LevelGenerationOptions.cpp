@@ -1,14 +1,14 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 
 #include <unordered_set>
 
-#include "..\..\..\Minecraft.World\StringHelpers.h"
-#include "..\..\..\Minecraft.World\Pos.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.phys.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.level.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.level.chunk.h"
-#include "Common\DLC\DLCGameRulesHeader.h"
-#include "..\..\StringTable.h"
+#include "../../../Minecraft.World/StringHelpers.h"
+#include "../../../Minecraft.World/net/minecraft/world/entity/Pos.h"
+#include "../../../Minecraft.World/net/minecraft/world/phys.h"
+#include "../../../Minecraft.World/net/minecraft/world/level.h"
+#include "../../../Minecraft.World/net/minecraft/world/level/chunk.h"
+#include "../DLC/DLCGameRulesHeader.h"
+#include "../../net/minecraft/nbt/StringTable.h"
 #include "LevelGenerationOptions.h"
 #include "ConsoleGameRules.h"
 

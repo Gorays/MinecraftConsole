@@ -24,7 +24,7 @@
 
 #include "gil_config.hpp"
 #include "channel_algorithm.hpp"
-#include "algorithm.hpp"
+#include "../xpressive/detail/utility/algorithm.hpp"
 #include "pixel.hpp"
 #include "packed_pixel.hpp"
 #include "planar_pixel_reference.hpp"
@@ -34,13 +34,13 @@
 #include "iterator_from_2d.hpp"
 #include "image.hpp"
 #include "image_view_factory.hpp"
-#include "typedefs.hpp"
-#include "metafunctions.hpp"
+#include "../units/systems/si/codata/typedefs.hpp"
+#include "../range/metafunctions.hpp"
 #include "color_convert.hpp"
 #include "device_n.hpp"
 #include "virtual_locator.hpp"
 #include "bit_aligned_pixel_iterator.hpp"
 // Uncomment this line to help in porting your code from an older version of GIL
-//#include "deprecated.hpp"
+//#include "../proto/detail/deprecated.hpp"
 
 #endif

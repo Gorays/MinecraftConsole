@@ -1,11 +1,11 @@
 // Minecraft.cpp : Defines the entry point for the application.
 //
 
-#include "stdafx.h"
+#include "../../stdafx.h"
 
 #include <assert.h>
 #include "XUI_Debug.h"
-#include "..\..\..\Minecraft.Client\StatsCounter.h"
+#include "../../net/minecraft/stats/StatsCounter.h"
 
 LPCWSTR CScene_Debug::m_DebugCheckboxTextA[eDebugSetting_Max+1]=
 {

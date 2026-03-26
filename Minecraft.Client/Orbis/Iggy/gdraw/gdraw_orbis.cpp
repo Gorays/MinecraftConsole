@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../../stdafx.h"
 // gdraw_orbis.cpp - author: Fabian Giesen - copyright 2012 RAD Game Tools
 //
 // This implements the Iggy graphics driver layer for Orbis.
@@ -14,8 +14,8 @@
 #include <kernel.h>
 #include <gnm.h>
 #include <gnmx.h>
-#include "iggy.h"
-#include "gdraw.h"
+#include "../../../Windows64/Iggy/include/iggy.h"
+#include "../../../Windows64/Iggy/include/gdraw.h"
 #include <math.h>
 #include <kernel.h>
 #include <xmmintrin.h>
@@ -41,7 +41,7 @@ typedef union {
 #define GDRAW_NO_STREAMING_MIPGEN
 #define GDRAW_MIN_FREE_AMOUNT    (64*1024)   // always try to free at least this many bytes when throwing out old textures
 #define GDRAW_MAYBE_UNUSED       __attribute__((unused))
-#include "gdraw_shared.inl"
+#include "../../../Windows64/Iggy/gdraw/gdraw_shared.inl"
 
 // max rendertarget stack depth. this depends on the extent to which you
 // use filters and non-standard blend modes, and how nested they are.

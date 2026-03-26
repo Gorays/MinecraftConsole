@@ -1,8 +1,8 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.entity.item.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/item.h"
 #include "HeavyTile.h"
-#include "FireTile.h"
+#include "net/minecraft/world/level/block/FireTile.h"
 
 bool HeavyTile::instaFall = false;
 

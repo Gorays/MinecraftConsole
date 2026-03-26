@@ -288,6 +288,6 @@ namespace boost { namespace program_options {
 
 #undef DECL
 
-#include "boost/program_options/detail/parsers.hpp"
+#include "parsers.hpp"
 
 #endif

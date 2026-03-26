@@ -1,8 +1,8 @@
 #include "stdafx.h"
-#include "net.minecraft.world.entity.player.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.h"
-#include "net.minecraft.h"
+#include "net/minecraft/world/entity/player.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world.h"
+#include "net/minecraft.h"
 #include "WorkbenchTile.h"
 
 WorkbenchTile::WorkbenchTile(int id) : Tile(id, Material::wood)

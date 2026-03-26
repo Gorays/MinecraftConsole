@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "Tutorial.h"
 #include "LookAtEntityHint.h"
 

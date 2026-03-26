@@ -1,15 +1,15 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 
 #include "DQRNetworkManager.h"
 #include "PartyController.h"
 #include <collection.h>
 #include <ppltasks.h>
 #include <ws2tcpip.h>
-#include "..\Minecraft.World\StringHelpers.h"
-#include "base64.h"
+#include "../../../Minecraft.World/StringHelpers.h"
+#include "../../PSVita/Leaderboards/base64.h"
 
 #ifdef _DURANGO
-#include "..\Minecraft.World\DurangoStats.h"
+#include "../../../Minecraft.World/DurangoStats.h"
 #endif
 
 #include "ChatIntegrationLayer.h"

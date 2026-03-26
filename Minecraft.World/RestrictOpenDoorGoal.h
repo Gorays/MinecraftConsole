@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Goal.h"
+#include "net/minecraft/world/entity/ai/goal/Goal.h"
 
 class PathfinderMob;
 class DoorInfo;

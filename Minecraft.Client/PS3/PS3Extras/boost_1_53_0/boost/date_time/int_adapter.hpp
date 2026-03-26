@@ -10,10 +10,10 @@
  */
 
 
-#include "boost/config.hpp"
-#include "boost/limits.hpp" //work around compilers without limits
-#include "boost/date_time/special_defs.hpp"
-#include "boost/date_time/locale_config.hpp"
+#include "../variant/detail/config.hpp"
+#include "../units/limits.hpp" //work around compilers without limits
+#include "special_defs.hpp"
+#include "locale_config.hpp"
 #ifndef BOOST_DATE_TIME_NO_LOCALE
 #  include <ostream>
 #endif

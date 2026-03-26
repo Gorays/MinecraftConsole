@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.redstone.h"
+#include "net/minecraft/world/level/redstone.h"
 #include "PoweredMetalTile.h"
 
 PoweredMetalTile::PoweredMetalTile(int id) : MetalTile(id)

@@ -10,13 +10,13 @@
 #ifndef BOOST_NUMERIC_CONVERSION_DETAIL_INT_FLOAT_MIXTURE_FLC_12NOV2002_HPP
 #define BOOST_NUMERIC_CONVERSION_DETAIL_INT_FLOAT_MIXTURE_FLC_12NOV2002_HPP
 
-#include "boost/config.hpp"
-#include "boost/limits.hpp"
+#include "../../../variant/detail/config.hpp"
+#include "../../../units/limits.hpp"
 
-#include "boost/numeric/conversion/int_float_mixture_enum.hpp"
-#include "boost/numeric/conversion/detail/meta.hpp"
+#include "../int_float_mixture_enum.hpp"
+#include "../../../spirit/home/classic/meta.hpp"
 
-#include "boost/mpl/integral_c.hpp"
+#include "../../../proto/transform/integral_c.hpp"
 
 namespace boost { namespace numeric { namespace convdetail
 {

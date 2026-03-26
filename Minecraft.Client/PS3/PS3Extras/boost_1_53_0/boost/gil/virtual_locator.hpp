@@ -23,7 +23,7 @@
 ////////////////////////////////////////////////////////////////////////////////////////
 
 #include <boost/iterator/iterator_facade.hpp>
-#include "position_iterator.hpp"
+#include "../spirit/home/classic/iterator/position_iterator.hpp"
 
 namespace boost { namespace gil {
 

@@ -1,15 +1,15 @@
 #include "stdafx.h"
-#include "net.minecraft.world.entity.player.h"
-#include "net.minecraft.world.food.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.effect.h"
-#include "net.minecraft.h"
+#include "net/minecraft/world/entity/player.h"
+#include "net/minecraft/world/food.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/effect.h"
+#include "net/minecraft.h"
 #include "ItemInstance.h"
 #include "FoodItem.h"
-#include "SoundTypes.h"
+#include "net/minecraft/world/level/block/SoundTypes.h"
 
 // 4J : WESTY : Other award ... eating cooked pork chop.
-#include "net.minecraft.stats.h"
+#include "net/minecraft/stats.h"
 
 void FoodItem::_init()
 {

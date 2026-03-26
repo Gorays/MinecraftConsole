@@ -1,8 +1,8 @@
 #include "stdafx.h"
-#include "File.h"
-#include "LevelData.h"
-#include "LevelSummary.h"
-#include "com.mojang.nbt.h"
+#include "net/minecraft/File.h"
+#include "net/minecraft/world/level/storage/LevelData.h"
+#include "net/minecraft/world/level/storage/LevelSummary.h"
+#include "net/minecraft/nbt.h"
 #include "DirectoryLevelStorage.h"
 #include "DirectoryLevelStorageSource.h"
 

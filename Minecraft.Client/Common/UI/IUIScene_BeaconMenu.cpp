@@ -1,13 +1,13 @@
-#include "stdafx.h"
-#include "..\Minecraft.World\CustomPayloadPacket.h"
-#include "..\Minecraft.World\net.minecraft.world.inventory.h"
-#include "..\Minecraft.World\net.minecraft.world.level.tile.entity.h"
-#include "..\Minecraft.World\net.minecraft.world.effect.h"
-#include "..\Minecraft.World\HtmlString.h"
+#include "../../stdafx.h"
+#include "../../../Minecraft.World/net/minecraft/network/protocol/game/CustomPayloadPacket.h"
+#include "../../../Minecraft.World/net/minecraft/world/inventory.h"
+#include "../../../Minecraft.World/net/minecraft/world/entity.h"
+#include "../../../Minecraft.World/net/minecraft/world/effect.h"
+#include "../../../Minecraft.World/HtmlString.h"
 #include "IUIScene_BeaconMenu.h"
-#include "Minecraft.h"
-#include "MultiPlayerLocalPlayer.h"
-#include "ClientConnection.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../../MultiPlayerLocalPlayer.h"
+#include "../../ClientConnection.h"
 
 IUIScene_BeaconMenu::IUIScene_BeaconMenu()
 {

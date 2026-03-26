@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "BlockReplacements.h"
-#include "net.minecraft.world.level.tile.h"
+#include "net/minecraft/world/level/tile.h"
 
 byteArray BlockReplacements::replacements = byteArray(256);
 

@@ -1,8 +1,8 @@
 #include "stdafx.h"
 #include "PistonExtensionTile.h"
-#include "PistonBaseTile.h"
-#include "Facing.h"
-#include "net.minecraft.world.level.h"
+#include "net/minecraft/world/level/block/piston/PistonBaseTile.h"
+#include "net/minecraft/core/Facing.h"
+#include "net/minecraft/world/level.h"
 
 PistonExtensionTile::PistonExtensionTile(int id) : Tile(id, Material::piston,isSolidRender() )
 {

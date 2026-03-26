@@ -9,10 +9,10 @@
  * $Date: 2012-10-10 12:05:03 -0700 (Wed, 10 Oct 2012) $
  */
 
-#include "boost/tokenizer.hpp"
-#include "boost/lexical_cast.hpp"
-#include "boost/date_time/date_parsing.hpp"
-#include "boost/cstdint.hpp"
+#include "../tokenizer.hpp"
+#include "../lexical_cast.hpp"
+#include "date_parsing.hpp"
+#include "../cstdint.hpp"
 #include <iostream>
 
 namespace boost {

@@ -1,8 +1,8 @@
 #include "stdafx.h"
-#include "net.minecraft.world.effect.h"
-#include "net.minecraft.world.entity.player.h"
-#include "net.minecraft.world.level.h"
-#include "SharedConstants.h"
+#include "net/minecraft/world/effect.h"
+#include "net/minecraft/world/entity/player.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/SharedConstants.h"
 #include "GoldenAppleItem.h"
 
 GoldenAppleItem::GoldenAppleItem(int id, int nutrition, float saturationMod, bool isMeat) : FoodItem(id, nutrition, saturationMod, isMeat)

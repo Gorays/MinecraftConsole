@@ -1,10 +1,10 @@
 #include "stdafx.h"
 #include "FootstepParticle.h"
-#include "Textures.h"
-#include "Tesselator.h"
-#include "..\Minecraft.World\Mth.h"
-#include "..\Minecraft.World\net.minecraft.world.level.h"
-#include "ResourceLocation.h"
+#include "net/minecraft/client/renderer/texture/Textures.h"
+#include "com/mojang/blaze3d/vertex/Tesselator.h"
+#include "../Minecraft.World/net/minecraft/util/Mth.h"
+#include "../Minecraft.World/net/minecraft/world/level.h"
+#include "net/minecraft/resources/ResourceLocation.h"
 
 ResourceLocation FootstepParticle::FOOTPRINT_LOCATION = ResourceLocation(TN_MISC_FOOTSTEP);
 

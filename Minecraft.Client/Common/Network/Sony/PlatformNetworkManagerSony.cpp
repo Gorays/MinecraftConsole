@@ -1,9 +1,9 @@
-#include "stdafx.h"
-#include "..\..\..\Minecraft.World\Socket.h"
-#include "..\..\..\Minecraft.World\StringHelpers.h"
+#include "../../../stdafx.h"
+#include "../../../../Minecraft.World/Socket.h"
+#include "../../../../Minecraft.World/StringHelpers.h"
 #include "PlatformNetworkManagerSony.h"
 #include "NetworkPlayerSony.h"
-#include "..\..\Common\Network\GameNetworkManager.h"
+#include "../GameNetworkManager.h"
 
 CPlatformNetworkManagerSony *g_pPlatformNetworkManager;
 

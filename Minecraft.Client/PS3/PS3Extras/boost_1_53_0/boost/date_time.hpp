@@ -12,6 +12,6 @@
  //  See www.boost.org/libs/date_time for documentation.
 
 //gregorian and posix time included by indirectly
-#include "boost/date_time/local_time/local_time.hpp"
+#include "date_time/local_time/local_time.hpp"
 
 #endif // BOOST_DATE_TIME_ALL_HPP___

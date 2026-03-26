@@ -14,12 +14,12 @@
 #if !defined(BOOST_LAMBDA_SWITCH_HPP)
 #define BOOST_LAMBDA_SWITCH_HPP
 
-#include "boost/lambda/core.hpp"
-#include "boost/lambda/detail/control_constructs_common.hpp"
+#include "../spirit/home/phoenix/core.hpp"
+#include "detail/control_constructs_common.hpp"
 
-#include "boost/preprocessor/enum_shifted_params.hpp"
-#include "boost/preprocessor/repeat_2nd.hpp"
-#include "boost/preprocessor/tuple.hpp"
+#include "../preprocessor/repetition/enum_shifted_params.hpp"
+#include "../preprocessor/repeat_2nd.hpp"
+#include "../tuple/tuple.hpp"
 
 namespace boost { 
 namespace lambda {

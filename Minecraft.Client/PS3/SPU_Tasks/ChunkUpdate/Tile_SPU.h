@@ -1,8 +1,8 @@
 #pragma once
-// #include "Material.h"
-// #include "Vec3.h"
-// #include "Definitions.h"
-// #include "SoundTypes.h"
+// #include "../../../../Minecraft.World/net/minecraft/world/level/material/Material.h"
+// #include "../../../../Minecraft.World/net/minecraft/world/phys/Vec3.h"
+// #include "../../../../Minecraft.World/Definitions.h"
+// #include "../../../../Minecraft.World/net/minecraft/world/level/block/SoundTypes.h"
 // using namespace std;
 #include "Icon_SPU.h"
 #include "Material_SPU.h"

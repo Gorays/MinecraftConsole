@@ -1,7 +1,7 @@
 #pragma once
 
 #include "UIControl.h"
-#include "..\..\Textures.h"
+#include "../../net/minecraft/client/renderer/texture/Textures.h"
 
 class ModelPart;
 class EntityRenderer;

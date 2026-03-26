@@ -30,7 +30,7 @@
 #endif
 
 #include <stdio.h>
-#include "zlib.h"
+#include "../../PSVita/PSVitaExtras/zlib.h"
 #ifdef STDC
 #  include <string.h>
 #  include <stdlib.h>

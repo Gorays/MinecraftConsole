@@ -1,8 +1,8 @@
 #include "stdafx.h"
 #include "NetherPortalParticle.h"
-#include "..\Minecraft.World\JavaMath.h"
-#include "..\Minecraft.World\Random.h"
-#include "Minecraft.h"
+#include "../Minecraft.World/JavaMath.h"
+#include "../Minecraft.World/net/minecraft/world/entity/ai/util/Random.h"
+#include "net/minecraft/client/Minecraft.h"
 
 // 4J Stu - This class was originally "PortalParticle" but I have split the two uses of the particle
 // Only the nether portal uses this particle

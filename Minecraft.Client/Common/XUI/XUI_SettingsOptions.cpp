@@ -1,8 +1,8 @@
 // Minecraft.cpp : Defines the entry point for the application.
 //
 
-#include "stdafx.h"
-#include "..\XUI\XUI_SettingsOptions.h"
+#include "../../stdafx.h"
+#include "XUI_SettingsOptions.h"
 
 int CScene_SettingsOptions::m_iDifficultySettingA[4]=
 {

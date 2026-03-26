@@ -2,7 +2,7 @@
 #ifdef __PS3__
 #include <sys/sys_time.h>
 #endif
-#include "System.h"
+#include "net/minecraft/client/gui/components/toasts/System.h"
 
 template <class T> void System::arraycopy(arrayWithLength<T> src, unsigned int srcPos, arrayWithLength<T> *dst, unsigned int dstPos, unsigned int length)
 {

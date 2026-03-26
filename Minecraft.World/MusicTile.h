@@ -1,5 +1,5 @@
 #pragma once
-#include "EntityTile.h"
+#include "net/minecraft/world/level/block/EntityTile.h"
 
 class Player;
 

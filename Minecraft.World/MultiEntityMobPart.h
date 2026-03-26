@@ -1,6 +1,6 @@
 #pragma once
 using namespace std;
-#include "Entity.h"
+#include "net/minecraft/world/entity/Entity.h"
 
 class Level;
 class MultiEntityMob;

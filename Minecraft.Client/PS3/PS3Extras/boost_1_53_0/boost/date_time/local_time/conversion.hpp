@@ -9,9 +9,9 @@
  */
 
 
-#include "boost/date_time/posix_time/conversion.hpp"
-#include "boost/date_time/c_time.hpp"
-#include "boost/date_time/local_time/local_date_time.hpp"
+#include "../../units/conversion.hpp"
+#include "../c_time.hpp"
+#include "local_date_time.hpp"
 
 namespace boost {
 namespace local_time {

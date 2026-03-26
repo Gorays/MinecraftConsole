@@ -1,7 +1,7 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.h"
+#include "net/minecraft/world/level.h"
 #include "LiquidTileDynamic.h"
-#include "net.minecraft.world.level.dimension.h"
+#include "net/minecraft/world/level/dimension.h"
 
 LiquidTileDynamic::LiquidTileDynamic(int id, Material *material) : LiquidTile(id, material)
 {

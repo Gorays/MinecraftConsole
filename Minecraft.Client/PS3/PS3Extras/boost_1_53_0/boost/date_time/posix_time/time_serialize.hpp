@@ -9,10 +9,10 @@
  * $Date: 2012-09-30 16:25:22 -0700 (Sun, 30 Sep 2012) $
  */
 
-#include "boost/date_time/posix_time/posix_time.hpp"
-#include "boost/date_time/gregorian/greg_serialize.hpp"
-#include "boost/serialization/split_free.hpp"
-#include "boost/serialization/nvp.hpp"
+#include "posix_time.hpp"
+#include "../gregorian/greg_serialize.hpp"
+#include "../../serialization/split_free.hpp"
+#include "../../serialization/nvp.hpp"
 
 
 // macros to split serialize functions into save & load functions

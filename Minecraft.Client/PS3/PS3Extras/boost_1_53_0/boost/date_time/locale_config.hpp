@@ -16,8 +16,8 @@
 // At the moment this is defined for MSVC 6 and any compiler that
 // defines BOOST_NO_STD_LOCALE (gcc 2.95.x)
 
-#include "boost/config.hpp" //sets BOOST_NO_STD_LOCALE
-#include "boost/detail/workaround.hpp"
+#include "../variant/detail/config.hpp" //sets BOOST_NO_STD_LOCALE
+#include "../test/detail/workaround.hpp"
 
 //This file basically becomes a noop if locales are not properly supported
 #if (defined(BOOST_NO_STD_LOCALE)  \

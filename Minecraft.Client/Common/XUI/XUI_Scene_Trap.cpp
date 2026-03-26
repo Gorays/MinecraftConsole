@@ -1,13 +1,13 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 
-#include "..\..\..\Minecraft.World\DispenserTileEntity.h"
-#include "..\..\..\Minecraft.World\TrapMenu.h"
-#include "..\..\MultiplayerLocalPlayer.h"
+#include "../../../Minecraft.World/net/minecraft/world/level/block/entity/DispenserTileEntity.h"
+#include "../../../Minecraft.World/TrapMenu.h"
+#include "../../MultiplayerLocalPlayer.h"
 #include "XUI_Ctrl_SlotList.h"
 #include "XUI_Scene_Trap.h"
-#include "..\..\Common\Tutorial\Tutorial.h"
-#include "..\..\Common\Tutorial\TutorialMode.h"
-#include "..\..\Common\Tutorial\TutorialEnum.h"
+#include "../Tutorial/Tutorial.h"
+#include "../Tutorial/TutorialMode.h"
+#include "../Tutorial/TutorialEnum.h"
 
 //--------------------------------------------------------------------------------------
 // Name: CXuiSceneTrap::OnInit

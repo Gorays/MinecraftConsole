@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "BasicTypeContainers.h"
 #include "InputOutputStream.h"
-#include "net.minecraft.network.packet.h"
+#include "net/minecraft/network/packet.h"
 #include "LevelSoundPacket.h"
 
 const float LevelSoundPacket::PITCH_ACCURACY = Byte::MAX_VALUE / 2.0f;

@@ -1,13 +1,13 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "UI.h"
 #include "UIControl_EnchantmentBook.h"
-#include "..\..\Minecraft.h"
-#include "..\..\TileEntityRenderDispatcher.h"
-#include "..\..\EnchantTableRenderer.h"
-#include "..\..\Lighting.h"
-#include "..\..\BookModel.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.level.tile.entity.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.inventory.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../../net/minecraft/client/renderer/blockentity/TileEntityRenderDispatcher.h"
+#include "../../net/minecraft/client/renderer/blockentity/EnchantTableRenderer.h"
+#include "../../com/mojang/blaze3d/platform/Lighting.h"
+#include "../../net/minecraft/client/model/BookModel.h"
+#include "../../../Minecraft.World/net/minecraft/world/entity.h"
+#include "../../../Minecraft.World/net/minecraft/world/inventory.h"
 
 UIControl_EnchantmentBook::UIControl_EnchantmentBook()
 {

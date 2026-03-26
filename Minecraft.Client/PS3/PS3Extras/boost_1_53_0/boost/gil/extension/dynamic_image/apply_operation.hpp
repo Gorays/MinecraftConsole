@@ -23,7 +23,7 @@
 ////////////////////////////////////////////////////////////////////////////////////////
 
 #include "apply_operation_base.hpp"
-#include "variant.hpp"
+#include "../../../variant/variant.hpp"
 
 #ifndef GIL_REDUCE_CODE_BLOAT
 
@@ -54,7 +54,7 @@ typename BinaryOp::result_type apply_operation(const variant<Types1>& arg1, cons
 
 #else
    
-#include "reduce.hpp"
+#include "../../../numeric/odeint/algebra/detail/reduce.hpp"
 
 #endif
 

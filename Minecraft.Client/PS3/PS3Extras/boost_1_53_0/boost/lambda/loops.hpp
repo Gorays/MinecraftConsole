@@ -15,7 +15,7 @@
 #if !defined(BOOST_LAMBDA_LOOPS_HPP)
 #define BOOST_LAMBDA_LOOPS_HPP
 
-#include "boost/lambda/core.hpp"
+#include "../spirit/home/phoenix/core.hpp"
 
 namespace boost { 
 namespace lambda {

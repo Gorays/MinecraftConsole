@@ -1,10 +1,10 @@
 #include "stdafx.h"
-#include "..\Minecraft.Client\MinecraftServer.h"
-#include "..\Minecraft.Client\ServerLevel.h"
-#include "net.minecraft.commands.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.storage.h"
-#include "net.minecraft.network.packet.h"
+#include "../Minecraft.Client/MinecraftServer.h"
+#include "../Minecraft.Client/ServerLevel.h"
+#include "net/minecraft/commands.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/storage.h"
+#include "net/minecraft/network/packet.h"
 #include "ToggleDownfallCommand.h"
 
 EGameCommand ToggleDownfallCommand::getId()

@@ -1,7 +1,7 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "XUI_Chat.h"
-#include "..\..\Minecraft.h"
-#include "..\..\Gui.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../../net/minecraft/client/gui/Gui.h"
 
 HRESULT CScene_Chat::OnInit( XUIMessageInit* pInitData, BOOL& bHandled )
 {

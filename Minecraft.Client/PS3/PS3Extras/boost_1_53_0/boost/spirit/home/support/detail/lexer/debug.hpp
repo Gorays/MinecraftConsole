@@ -10,7 +10,7 @@
 #include <ostream>
 #include "rules.hpp"
 #include "size_t.hpp"
-#include "state_machine.hpp"
+#include "../../../../../statechart/state_machine.hpp"
 #include "string_token.hpp"
 #include <vector>
 

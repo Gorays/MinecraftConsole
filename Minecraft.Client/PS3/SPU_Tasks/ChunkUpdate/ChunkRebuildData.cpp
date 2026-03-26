@@ -1,7 +1,7 @@
-#include "stdafx.h"
+#include "../../../stdafx.h"
 #ifdef __PS3__
 #ifndef SN_TARGET_PS3_SPU
-// 	#include "..\..\..\stdafx.h"
+// 	#include "../../../stdafx.h"
 #endif
 #endif 
 
@@ -10,24 +10,24 @@
 
 
 #ifndef SN_TARGET_PS3_SPU
-#include "..\..\..\..\Minecraft.World\Tile.h"
-#include "..\..\..\..\Minecraft.World\Level.h"
-#include "..\..\..\..\Minecraft.World\Dimension.h"
+#include "../../../../Minecraft.World/net/minecraft/world/level/block/Tile.h"
+#include "../../../../Minecraft.World/net/minecraft/world/level/Level.h"
+#include "../../../../Minecraft.World/net/minecraft/world/level/dimension/Dimension.h"
 // 
-// #include "..\..\..\Chunk.h"
-// #include "..\..\..\TileRenderer.h"
-// #include "..\..\..\TileEntityRenderDispatcher.h"
-// #include "..\..\..\LevelRenderer.h"
-#include "..\..\..\..\Minecraft.World\net.minecraft.world.level.h"
-#include "..\..\..\..\Minecraft.World\net.minecraft.world.level.chunk.h"
-#include "..\..\..\..\Minecraft.World\net.minecraft.world.level.tile.h"
-#include "..\..\..\..\Minecraft.World\net.minecraft.world.level.tile.entity.h"
-#include "..\..\..\..\Minecraft.World\Icon.h"
-#include "..\..\..\..\Minecraft.World\BiomeSource.h"
+// #include "../../../net/minecraft/server/level/Chunk.h"
+// #include "../../../net/minecraft/client/renderer/entity/TileRenderer.h"
+// #include "../../../net/minecraft/client/renderer/blockentity/TileEntityRenderDispatcher.h"
+// #include "../../../net/minecraft/client/renderer/LevelRenderer.h"
+#include "../../../../Minecraft.World/net/minecraft/world/level.h"
+#include "../../../../Minecraft.World/net/minecraft/world/level/chunk.h"
+#include "../../../../Minecraft.World/net/minecraft/world/level/tile.h"
+#include "../../../../Minecraft.World/net/minecraft/world/entity.h"
+#include "../../../../Minecraft.World/Icon.h"
+#include "../../../../Minecraft.World/net/minecraft/world/level/biome/BiomeSource.h"
 
 #else
  
-#include "..\Common\spu_assert.h"
+#include "../Common/spu_assert.h"
 
 #endif //SN_TARGET_PS3_SPU
 

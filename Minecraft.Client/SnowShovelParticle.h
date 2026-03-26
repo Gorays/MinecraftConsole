@@ -1,5 +1,5 @@
 #pragma once
-#include "Particle.h"
+#include "net/minecraft/client/particle/Particle.h"
 
 class SnowShovelParticle : public Particle
 {

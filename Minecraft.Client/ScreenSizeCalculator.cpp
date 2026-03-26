@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "ScreenSizeCalculator.h"
-#include "Options.h"
+#include "net/minecraft/client/Options.h"
 
 ScreenSizeCalculator::ScreenSizeCalculator(Options *options, int width, int height, int forceScale/*=-1*/)
 {

@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../../stdafx.h"
 #include "PressurePlateTile_SPU.h"
 #include "ChunkRebuildData.h"
 

@@ -14,18 +14,18 @@
   date-time system.
 */
 
-#include "boost/date_time/date.hpp"
-#include "boost/date_time/period.hpp"
-#include "boost/date_time/gregorian/greg_calendar.hpp"
-#include "boost/date_time/gregorian/greg_duration.hpp"
+#include "../date.hpp"
+#include "../period.hpp"
+#include "greg_calendar.hpp"
+#include "greg_duration.hpp"
 #if defined(BOOST_DATE_TIME_OPTIONAL_GREGORIAN_TYPES)
-#include "boost/date_time/gregorian/greg_duration_types.hpp"
+#include "greg_duration_types.hpp"
 #endif
-#include "boost/date_time/gregorian/greg_date.hpp"
-#include "boost/date_time/date_generators.hpp"
-#include "boost/date_time/date_clock_device.hpp"
-#include "boost/date_time/date_iterator.hpp"
-#include "boost/date_time/adjust_functors.hpp"
+#include "greg_date.hpp"
+#include "../date_generators.hpp"
+#include "../date_clock_device.hpp"
+#include "../date_iterator.hpp"
+#include "../adjust_functors.hpp"
 
 namespace boost {
 

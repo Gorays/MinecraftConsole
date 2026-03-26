@@ -29,7 +29,7 @@
 #include <boost/mpl/at.hpp>
 #include "gil_config.hpp"
 #include "gil_concept.hpp"
-#include "utilities.hpp"
+#include "../intrusive/detail/utilities.hpp"
 
 namespace boost { namespace gil {
 

@@ -23,9 +23,9 @@ using namespace std;
 // The save file version in which we added the End dimension map mappings
 #define END_DIMENSION_MAP_MAPPINGS_SAVE_VERSION 5
 
-#include "File.h"
-#include "LevelStorage.h"
-#include "PlayerIO.h"
+#include "net/minecraft/File.h"
+#include "net/minecraft/world/level/storage/LevelStorage.h"
+#include "net/minecraft/world/level/storage/PlayerIO.h"
 
 #include "ConsoleSavePath.h"
 class ConsoleSaveFile;

@@ -32,8 +32,8 @@
 #pragma warning (push)
 #pragma warning (disable: 4201) // nonstandard extension used : nameless struct/union
 
-#include "gdraw.h"
-#include "iggy.h"
+#include "../include/gdraw.h"
+#include "../include/iggy.h"
 #include "gdraw_d3d.h"
 
 // The native handle type holds resource handles and a coarse description.

@@ -13,10 +13,10 @@
 #ifndef BOOST_INDEX_GEN_RG071801_HPP
 #define BOOST_INDEX_GEN_RG071801_HPP
 
-#include "boost/array.hpp"
-#include "boost/multi_array/index_range.hpp"
-#include "boost/multi_array/range_list.hpp"
-#include "boost/multi_array/types.hpp"
+#include "../tr1/array.hpp"
+#include "index_range.hpp"
+#include "range_list.hpp"
+#include "types.hpp"
 #include <algorithm> 
 #include <cstddef>
 

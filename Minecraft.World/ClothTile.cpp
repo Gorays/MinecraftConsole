@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "net.minecraft.world.h"
+#include "net/minecraft/world.h"
 #include "ClothTile.h"
 
 ClothTile::ClothTile() :  Tile(35, Material::cloth)

@@ -1,6 +1,6 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.newbiome.layer.h"
-#include "net.minecraft.world.level.biome.h"
+#include "net/minecraft/world/level/newbiome/layer.h"
+#include "net/minecraft/world/level/biome.h"
 
 
 GrowMushroomIslandLayer::GrowMushroomIslandLayer(int64_t seedMixup, shared_ptr<Layer> parent) : Layer(seedMixup)

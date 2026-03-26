@@ -1,7 +1,7 @@
 #pragma once
 using namespace std;
 
-#include "ChunkSource.h"
+#include "net/minecraft/world/level/chunk/ChunkSource.h"
 
 #ifndef _CONTENT_PACKAGE
 #define _OVERRIDE_HEIGHTMAP

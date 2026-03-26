@@ -30,8 +30,8 @@
 #include "color_base.hpp"
 #include "gil_concept.hpp"
 #include "channel.hpp"
-#include "metafunctions.hpp"
-#include "utilities.hpp"
+#include "../range/metafunctions.hpp"
+#include "../intrusive/detail/utilities.hpp"
 #include "color_base_algorithm.hpp"
 
 namespace boost { namespace gil {

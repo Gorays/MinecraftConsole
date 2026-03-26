@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.h"
+#include "net/minecraft/world/level.h"
 #include "LockedChestTile.h"
 
 LockedChestTile::LockedChestTile(int id) : Tile(id, Material::wood)

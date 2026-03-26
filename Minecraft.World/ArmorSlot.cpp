@@ -1,9 +1,9 @@
 #include "stdafx.h"
-#include "net.minecraft.world.h"
-#include "net.minecraft.world.item.h"
-#include "net.minecraft.world.level.tile.h"
-#include "net.minecraft.world.inventory.h"
-#include "net.minecraft.world.item.crafting.h"
+#include "net/minecraft/world.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/world/level/tile.h"
+#include "net/minecraft/world/inventory.h"
+#include "net/minecraft/world/item/crafting.h"
 #include "ArmorSlot.h"
 
 ArmorSlot::ArmorSlot(int slotNum, shared_ptr<Container> container, int id, int x, int y)

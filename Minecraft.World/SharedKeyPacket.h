@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Packet.h"
+#include "net/minecraft/network/protocol/Packet.h"
 
 class SharedKeyPacket : public Packet
 {

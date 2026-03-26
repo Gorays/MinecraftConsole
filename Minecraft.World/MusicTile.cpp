@@ -1,8 +1,8 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.tile.entity.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/entity.h"
 #include "MusicTile.h"
-#include "SoundTypes.h"
+#include "net/minecraft/world/level/block/SoundTypes.h"
 
 MusicTile::MusicTile(int id) : EntityTile(id, Material::wood)
 {

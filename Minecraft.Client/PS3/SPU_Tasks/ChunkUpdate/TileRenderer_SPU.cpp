@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../../stdafx.h"
 
 #include "TileRenderer_SPU.h"
 #include "LiquidTile_SPU.h"
@@ -25,20 +25,20 @@
 #include <assert.h>
 
 #ifdef SN_TARGET_PS3_SPU
-#include "..\Common\spu_assert.h"
+#include "../Common/spu_assert.h"
 #endif 
 
 static const float MATH_PI = 3.141592654f;
 
-// #include "GameRenderer.h"
-// #include "Minecraft.h"
-// #include "Textures.h"
-// #include "..\Minecraft.World\net.minecraft.world.level.h"
-//  #include "..\..\..\Minecraft.World\net.minecraft.world.level.tile.h"
-// #include "..\Minecraft.World\net.minecraft.world.level.material.h"
-// #include "..\Minecraft.World\net.minecraft.h"
-// #include "..\Minecraft.World\net.minecraft.world.h"
-//  #include "..\..\..\Minecraft.World\net.minecraft.world.level.tile.h"
+// #include "../../../net/minecraft/client/renderer/GameRenderer.h"
+// #include "../../../net/minecraft/client/Minecraft.h"
+// #include "../../../net/minecraft/client/renderer/texture/Textures.h"
+// #include "../../../../Minecraft.World/net/minecraft/world/level.h"
+//  #include "../../../../Minecraft.World/net/minecraft/world/level/tile.h"
+// #include "../../../../Minecraft.World/net/minecraft/world/level/material.h"
+// #include "../Minecraft.World/net.minecraft.h"
+// #include "../../../../Minecraft.World/net/minecraft/world.h"
+//  #include "../../../../Minecraft.World/net/minecraft/world/level/tile.h"
 
 #include "Tesselator_SPU.h"
 
@@ -46,11 +46,11 @@ static const float MATH_PI = 3.141592654f;
 #include "Stubs_SPU.h"
 #endif // SN_TARGET_PS3_SPU
 
-// #include "..\..\Minecraft.World\SharedConstants.h"
+// #include "../../../../Minecraft.World/net/minecraft/SharedConstants.h"
 #include "Facing_SPU.h"
 
-// #include "EntityTileRenderer.h"
-// #include "Options.h"
+// #include "../../../net/minecraft/client/renderer/EntityTileRenderer.h"
+// #include "../../../net/minecraft/client/Options.h"
 
 // #define DISABLE_TESS_FUNCS
 #ifdef SN_TARGET_PS3_SPU

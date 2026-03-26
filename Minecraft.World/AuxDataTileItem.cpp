@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.tile.h"
+#include "net/minecraft/world/level/tile.h"
 #include "AuxDataTileItem.h"
 
 AuxDataTileItem::AuxDataTileItem(int id, Tile *parentTile) : TileItem(id)

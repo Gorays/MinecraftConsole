@@ -1,6 +1,6 @@
 #pragma once
-#include "Feature.h"
-#include "Material.h"
+#include "net/minecraft/world/level/levelgen/feature/Feature.h"
+#include "net/minecraft/world/level/material/Material.h"
 
 class HouseFeature : public Feature
 {

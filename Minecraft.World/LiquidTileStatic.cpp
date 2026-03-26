@@ -1,7 +1,7 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.h"
+#include "net/minecraft/world/level.h"
 #include "LiquidTileStatic.h"
-#include "FireTile.h"
+#include "net/minecraft/world/level/block/FireTile.h"
 
 LiquidTileStatic::LiquidTileStatic(int id, Material *material) : LiquidTile(id, material)
 {

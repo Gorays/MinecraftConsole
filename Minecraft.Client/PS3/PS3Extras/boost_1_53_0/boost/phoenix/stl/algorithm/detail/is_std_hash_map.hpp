@@ -16,7 +16,7 @@
 #define BOOST_PHOENIX_IS_STD_HASH_MAP_EN_16_12_2004
 
 #include <boost/mpl/bool.hpp>
-#include "./std_hash_map_fwd.hpp"
+#include "../../../../spirit/home/phoenix/stl/algorithm/detail/std_hash_map_fwd.hpp"
 
 namespace boost
 {

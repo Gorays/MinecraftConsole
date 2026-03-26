@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "SonyHttp_Orbis.h"
 
 static const int sc_SSLHeapSize   = (304 * 1024U);

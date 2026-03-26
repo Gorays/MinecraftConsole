@@ -1,4 +1,4 @@
-#include "BaseEntityTile.h"
+#include "net/minecraft/world/level/block/BaseEntityTile.h"
 
 class PistonPieceEntity;
 

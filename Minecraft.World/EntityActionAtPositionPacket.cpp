@@ -1,8 +1,8 @@
 #include "stdafx.h"
 #include <iostream>
 #include "InputOutputStream.h"
-#include "net.minecraft.world.entity.h"
-#include "PacketListener.h"
+#include "net/minecraft/world/entity.h"
+#include "net/minecraft/network/PacketListener.h"
 #include "EntityActionAtPositionPacket.h"
 
 

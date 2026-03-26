@@ -1,7 +1,7 @@
 #include "stdafx.h"
-#include "Achievements.h"
-#include "Item.h"
-#include "Tile.h"
+#include "net/minecraft/advancements/Achievements.h"
+#include "net/minecraft/world/item/Item.h"
+#include "net/minecraft/world/level/block/Tile.h"
 #include "CommonStats.h"
 
 Stat *CommonStats::get_stat(int i)

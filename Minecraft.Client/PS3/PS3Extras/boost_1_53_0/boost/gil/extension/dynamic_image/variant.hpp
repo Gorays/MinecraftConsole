@@ -23,7 +23,7 @@
 ////////////////////////////////////////////////////////////////////////////////////////
 
 #include "../../gil_config.hpp"
-#include "../../utilities.hpp"
+#include "../../../intrusive/detail/utilities.hpp"
 #include <cstddef>
 #include <cassert>
 #include <algorithm>

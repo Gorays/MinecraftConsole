@@ -1,7 +1,7 @@
 #pragma once
 using namespace std;
 
-#include "LevelStorageSource.h"
+#include "net/minecraft/world/level/storage/LevelStorageSource.h"
 
 class MemoryLevelStorageSource : public LevelStorageSource 
 {

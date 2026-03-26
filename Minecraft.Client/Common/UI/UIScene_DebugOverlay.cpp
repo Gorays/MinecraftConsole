@@ -1,20 +1,20 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 
 #ifdef _DEBUG_MENUS_ENABLED
 #include "UI.h"
 #include "UIScene_DebugOverlay.h"
-#include "..\..\Minecraft.h"
-#include "..\..\MinecraftServer.h"
-#include "..\..\GameRenderer.h"
-#include "..\..\MultiPlayerLevel.h"
-#include "ClientConnection.h"
-#include "MultiPlayerLocalPlayer.h"
-#include "..\..\..\Minecraft.World\StringHelpers.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.item.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.level.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.level.storage.h"
-#include "..\..\..\Minecraft.World\net.minecraft.commands.common.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.item.enchantment.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../../net/minecraft/server/MinecraftServer.h"
+#include "../../net/minecraft/client/renderer/GameRenderer.h"
+#include "../../net/minecraft/client/multiplayer/MultiPlayerLevel.h"
+#include "../../ClientConnection.h"
+#include "../../MultiPlayerLocalPlayer.h"
+#include "../../../Minecraft.World/StringHelpers.h"
+#include "../../../Minecraft.World/net/minecraft/world/item.h"
+#include "../../../Minecraft.World/net/minecraft/world/level.h"
+#include "../../../Minecraft.World/net/minecraft/world/level/storage.h"
+#include "../../../Minecraft.World/net/minecraft/commands/common.h"
+#include "../../../Minecraft.World/net/minecraft/world/item/enchantment.h"
 
 UIScene_DebugOverlay::UIScene_DebugOverlay(int iPad, void *initData, UILayer *parentLayer) : UIScene(iPad, parentLayer)
 {

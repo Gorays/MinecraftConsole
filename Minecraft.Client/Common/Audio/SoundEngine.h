@@ -2,7 +2,7 @@
 class Mob;
 class Options;
 using namespace std;
-#include "..\..\Minecraft.World\SoundTypes.h"
+#include "../../../Minecraft.World/net/minecraft/world/level/block/SoundTypes.h"
 
 #include "miniaudio.h"
 

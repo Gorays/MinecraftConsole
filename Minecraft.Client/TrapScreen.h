@@ -1,5 +1,5 @@
 #pragma once
-#include "AbstractContainerScreen.h"
+#include "net/minecraft/client/gui/screens/inventory/AbstractContainerScreen.h"
 class DispenserTileEntity;
 class Inventory;
 

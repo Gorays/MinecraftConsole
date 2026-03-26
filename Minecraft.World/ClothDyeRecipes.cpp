@@ -1,8 +1,8 @@
 #include "stdafx.h"
-#include "net.minecraft.world.Item.h"
-#include "net.minecraft.world.level.tile.h"
-#include "Recipy.h"
-#include "Recipes.h"
+#include "net/minecraft/world/item/Item.h"
+#include "net/minecraft/world/level/tile.h"
+#include "net/minecraft/world/item/crafting/Recipy.h"
+#include "net/minecraft/world/item/crafting/Recipes.h"
 #include "ClothDyeRecipes.h"
 
 void ClothDyeRecipes::addRecipes(Recipes *r) 

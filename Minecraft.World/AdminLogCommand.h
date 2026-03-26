@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ChatPacket.h"
+#include "net/minecraft/network/protocol/game/ChatPacket.h"
 
 class CommandSender;
 

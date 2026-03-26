@@ -1,14 +1,14 @@
 using namespace std;
 
 #include "stdafx.h"
-#include "net.minecraft.world.h"
-#include "net.minecraft.world.entity.player.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.tile.h"
-#include "net.minecraft.world.phys.h"
-#include "net.minecraft.world.item.h"
-#include "Facing.h"
-#include "Material.h"
+#include "net/minecraft/world.h"
+#include "net/minecraft/world/entity/player.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/tile.h"
+#include "net/minecraft/world/phys.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/core/Facing.h"
+#include "net/minecraft/world/level/material/Material.h"
 #include "GenericStats.h"
 #include "DoorItem.h"
 

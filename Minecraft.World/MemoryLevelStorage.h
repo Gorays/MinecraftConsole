@@ -1,15 +1,15 @@
 #pragma once
 using namespace std;
 
-#include "LevelStorage.h"
-#include "PlayerIO.h"
+#include "net/minecraft/world/level/storage/LevelStorage.h"
+#include "net/minecraft/world/level/storage/PlayerIO.h"
 
 #include "stdafx.h"
-#include "net.minecraft.world.entity.player.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.chunk.storage.h"
-#include "net.minecraft.world.level.dimension.h"
-#include "com.mojang.nbt.h"
+#include "net/minecraft/world/entity/player.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/storage.h"
+#include "net/minecraft/world/level/dimension.h"
+#include "net/minecraft/nbt.h"
 
 #include "ConsoleSaveFile.h"
 

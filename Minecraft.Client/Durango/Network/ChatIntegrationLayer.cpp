@@ -4,7 +4,7 @@
 //// PARTICULAR PURPOSE.
 ////
 //// Copyright (c) Microsoft Corporation. All rights reserved
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "ChatIntegrationLayer.h"
 #include "DQRNetworkManager.h"
 #include <robuffer.h>

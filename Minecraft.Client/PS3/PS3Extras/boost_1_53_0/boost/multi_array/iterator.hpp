@@ -18,9 +18,9 @@
 // multi-dimensional array class
 //
 
-#include "boost/multi_array/base.hpp"
-#include "boost/iterator/iterator_facade.hpp"
-#include "boost/mpl/aux_/msvc_eti_base.hpp"
+#include "../units/systems/si/base.hpp"
+#include "../iterator/iterator_facade.hpp"
+#include "../mpl/aux_/msvc_eti_base.hpp"
 #include <algorithm>
 #include <cstddef>
 #include <iterator>

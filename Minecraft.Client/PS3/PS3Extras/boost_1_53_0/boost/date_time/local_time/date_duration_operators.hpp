@@ -9,8 +9,8 @@
  * $Date: 2008-02-27 12:00:24 -0800 (Wed, 27 Feb 2008) $
  */
 
-#include "boost/date_time/gregorian/greg_duration_types.hpp"
-#include "boost/date_time/local_time/local_date_time.hpp"
+#include "../gregorian/greg_duration_types.hpp"
+#include "local_date_time.hpp"
 
 namespace boost {
 namespace local_time {

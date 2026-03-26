@@ -1,6 +1,6 @@
 #pragma once
-#include "LocalPlayer.h"
-#include "..\Minecraft.World\SharedConstants.h"
+#include "net/minecraft/client/player/LocalPlayer.h"
+#include "../Minecraft.World/net/minecraft/SharedConstants.h"
 
 class ClientConnection;
 class Minecraft;

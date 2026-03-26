@@ -10,8 +10,8 @@
 #ifndef BOOST_PROPERTY_TREE_DETAIL_INFO_PARSER_WRITE_HPP_INCLUDED
 #define BOOST_PROPERTY_TREE_DETAIL_INFO_PARSER_WRITE_HPP_INCLUDED
 
-#include "boost/property_tree/ptree.hpp"
-#include "boost/property_tree/detail/info_parser_utils.hpp"
+#include "../ptree.hpp"
+#include "info_parser_utils.hpp"
 #include <string>
 
 namespace boost { namespace property_tree { namespace info_parser

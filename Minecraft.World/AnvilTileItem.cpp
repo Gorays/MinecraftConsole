@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.tile.h"
+#include "net/minecraft/world/level/tile.h"
 #include "AnvilTileItem.h"
 
 AnvilTileItem::AnvilTileItem(Tile *tile) : MultiTextureTileItem(tile->id - 256, tile, (int *)AnvilTile::ANVIL_NAMES, 3)

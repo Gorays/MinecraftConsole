@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "BookshelfTile.h"
-#include "net.minecraft.world.item.h"
-#include "net.minecraft.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft.h"
 
 BookshelfTile::BookshelfTile(int id) : Tile(id, Material::wood)
 {

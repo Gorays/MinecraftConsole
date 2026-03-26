@@ -1,9 +1,9 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "UI.h"
 #include "UIScene_SettingsGraphicsMenu.h"
-#include "..\..\Minecraft.h"
-#include "..\..\Options.h"
-#include "..\..\GameRenderer.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../../net/minecraft/client/Options.h"
+#include "../../net/minecraft/client/renderer/GameRenderer.h"
 
 namespace
 {

@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "PS3Strings.h"
 
 uint8_t *mallocAndCreateUTF8ArrayFromString(int iID)

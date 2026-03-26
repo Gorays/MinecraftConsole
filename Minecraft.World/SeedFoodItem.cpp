@@ -1,7 +1,7 @@
 #include "stdafx.h"
-#include "net.minecraft.world.entity.player.h"
-#include "net.minecraft.h"
-#include "net.minecraft.world.level.h"
+#include "net/minecraft/world/entity/player.h"
+#include "net/minecraft.h"
+#include "net/minecraft/world/level.h"
 #include "SeedFoodItem.h"
 
 SeedFoodItem::SeedFoodItem(int id, int nutrition, float saturationMod, int resultId, int targetLand) : FoodItem(id, nutrition, saturationMod, false)

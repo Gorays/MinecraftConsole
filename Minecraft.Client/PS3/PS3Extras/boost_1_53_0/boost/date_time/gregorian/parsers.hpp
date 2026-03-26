@@ -9,10 +9,10 @@
  * $Date: 2008-02-27 12:00:24 -0800 (Wed, 27 Feb 2008) $
  */
 
-#include "boost/date_time/gregorian/gregorian_types.hpp"
-#include "boost/date_time/date_parsing.hpp"
-#include "boost/date_time/compiler_config.hpp"
-#include "boost/date_time/parse_format_base.hpp"
+#include "gregorian_types.hpp"
+#include "../date_parsing.hpp"
+#include "../compiler_config.hpp"
+#include "../parse_format_base.hpp"
 #include <string>
 #include <sstream>
 

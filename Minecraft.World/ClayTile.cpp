@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "ClayTile.h"
-#include "net.minecraft.world.item.h"
+#include "net/minecraft/world/item.h"
 
 ClayTile::ClayTile(int id) : Tile(id, Material::clay)
 {

@@ -1,7 +1,7 @@
 #include "stdafx.h"
-#include "Tile.h"
+#include "net/minecraft/world/level/block/Tile.h"
 #include "MultiTextureTileItem.h"
-#include "net.minecraft.world.item.crafting.h"
+#include "net/minecraft/world/item/crafting.h"
 
 
 MultiTextureTileItem::MultiTextureTileItem(int id, Tile *parentTile, int *nameExtensions, int iLength, int anyValueName) : TileItem(id)

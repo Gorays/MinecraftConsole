@@ -13,9 +13,9 @@
 #ifndef BOOST_STORAGE_ORDER_RG071801_HPP
 #define BOOST_STORAGE_ORDER_RG071801_HPP
 
-#include "boost/multi_array/types.hpp"
-#include "boost/array.hpp"
-#include "boost/multi_array/algorithm.hpp"
+#include "types.hpp"
+#include "../tr1/array.hpp"
+#include "../xpressive/detail/utility/algorithm.hpp"
 #include <algorithm>
 #include <cstddef>
 #include <functional>

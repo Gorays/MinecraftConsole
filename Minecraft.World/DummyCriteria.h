@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ObjectiveCriteria.h"
+#include "net/minecraft/world/scores/criteria/ObjectiveCriteria.h"
 
 class DummyCriteria : public ObjectiveCriteria
 {

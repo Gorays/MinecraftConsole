@@ -1,7 +1,7 @@
 #pragma once
 using namespace std;
 
-#include "Packet.h"
+#include "net/minecraft/network/protocol/Packet.h"
 
 class Level;
 

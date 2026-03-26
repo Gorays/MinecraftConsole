@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "FlippedIcon.h"
-#include "SharedConstants.h"
+#include "net/minecraft/SharedConstants.h"
 
 FlippedIcon::FlippedIcon(Icon *base, bool horizontal, bool vertical) : base(base), horizontal(horizontal), vertical(vertical)
 {

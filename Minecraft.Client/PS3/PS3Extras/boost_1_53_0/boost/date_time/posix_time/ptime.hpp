@@ -9,8 +9,8 @@
  * $Date: 2008-02-27 12:00:24 -0800 (Wed, 27 Feb 2008) $
  */
 
-#include "boost/date_time/posix_time/posix_time_system.hpp"
-#include "boost/date_time/time.hpp"
+#include "posix_time_system.hpp"
+#include "../../units/systems/si/time.hpp"
 
 namespace boost {
 

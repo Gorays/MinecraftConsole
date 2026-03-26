@@ -1,9 +1,9 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.redstone.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/redstone.h"
 #include "NotGateTile.h"
-#include "SoundTypes.h"
-#include "net.minecraft.world.h"
+#include "net/minecraft/world/level/block/SoundTypes.h"
+#include "net/minecraft/world.h"
 
 unordered_map<Level *, deque<NotGateTile::Toggle> *> NotGateTile::recentToggles = unordered_map<Level *, deque<NotGateTile::Toggle> *>();
 

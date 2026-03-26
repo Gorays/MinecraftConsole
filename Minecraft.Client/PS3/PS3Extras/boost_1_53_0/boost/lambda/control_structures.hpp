@@ -11,13 +11,13 @@
 #define BOOST_LAMBDA_CONTROL_STRUCTURES_HPP
 
 
-#include "boost/lambda/core.hpp"
+#include "../spirit/home/phoenix/core.hpp"
 
 // Arithmetic type promotion needed for if_then_else_return
-#include "boost/lambda/detail/operator_actions.hpp"
-#include "boost/lambda/detail/operator_return_type_traits.hpp"
+#include "detail/operator_actions.hpp"
+#include "detail/operator_return_type_traits.hpp"
 
-#include "boost/lambda/if.hpp"
-#include "boost/lambda/loops.hpp"
+#include "../spirit/home/phoenix/statement/if.hpp"
+#include "../spirit/home/classic/utility/loops.hpp"
 
 #endif

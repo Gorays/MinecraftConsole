@@ -1,9 +1,9 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "ShutdownManager.h"
-#include "..\..\Common\Leaderboards\LeaderboardManager.h"
-#include "..\..\MinecraftServer.h"
+#include "../../Common/Leaderboards/LeaderboardManager.h"
+#include "../../net/minecraft/server/MinecraftServer.h"
 #ifdef __PS3__
-#include "C4JSpursJob.h"
+#include "../../PS3/PS3Extras/C4JSpursJob.h"
 
 
 bool ShutdownManager::s_threadShouldRun[ShutdownManager::eThreadIdCount];

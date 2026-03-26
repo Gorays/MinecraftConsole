@@ -1,5 +1,5 @@
 #pragma once
-#include "GuiComponent.h"
+#include "net/minecraft/client/gui/GuiComponent.h"
 class Achievement;
 class ItemRenderer;
 using namespace std;

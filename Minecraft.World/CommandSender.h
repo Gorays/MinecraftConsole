@@ -1,7 +1,7 @@
 #pragma once
 
-#include "CommandsEnum.h"
-#include "ChatPacket.h"
+#include "net/minecraft/commands/CommandsEnum.h"
+#include "net/minecraft/network/protocol/game/ChatPacket.h"
 
 class CommandSender
 {

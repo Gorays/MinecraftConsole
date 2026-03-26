@@ -1,9 +1,9 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.chunk.storage.h"
-#include "net.minecraft.world.level.storage.h"
+#include "net/minecraft/world/level/storage.h"
+#include "net/minecraft/world/level/storage.h"
 #include "ConsoleSaveFileIO.h"
 #include "ConsoleSaveFileConverter.h"
-#include "ProgressListener.h"
+#include "net/minecraft/util/ProgressListener.h"
 
 void ConsoleSaveFileConverter::ProcessSimpleFile(ConsoleSaveFile *sourceSave, FileEntry *sourceFileEntry, ConsoleSaveFile *targetSave, FileEntry *targetFileEntry)
 {

@@ -1,11 +1,11 @@
 #include "stdafx.h"
-#include "net.minecraft.stats.h"
-#include "net.minecraft.world.entity.player.h"
-#include "net.minecraft.world.entity.item.h"
-#include "net.minecraft.world.item.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.phys.h"
-#include "net.minecraft.world.h"
+#include "net/minecraft/stats.h"
+#include "net/minecraft/world/entity/player.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/phys.h"
+#include "net/minecraft/world.h"
 #include "TopSnowTile.h"
 
 const int TopSnowTile::MAX_HEIGHT = 6;

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "AbstractTexturePack.h"
+#include "net/minecraft/client/renderer/texture/AbstractTexturePack.h"
 
 class DLCPack;
 class StringTable;

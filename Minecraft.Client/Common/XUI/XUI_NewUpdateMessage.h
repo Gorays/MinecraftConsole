@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../media\xuiscene_NewUpdateMessage.h"
+#include "../../PS3/Media/xuiscene_NewUpdateMessage.h"
 
 class CScene_NewUpdateMessage : public CXuiSceneImpl
 {

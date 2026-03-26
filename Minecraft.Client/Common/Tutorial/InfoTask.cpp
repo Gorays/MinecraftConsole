@@ -1,14 +1,14 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include <string>
 #include <unordered_map>
-#include "..\..\Minecraft.h"
-#include "..\..\MultiplayerLocalPlayer.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../../MultiplayerLocalPlayer.h"
 #include "Tutorial.h"
 #include "TutorialConstraints.h"
 #include "InfoTask.h"
-#include "..\..\..\Minecraft.World\Material.h"
-#include "..\..\Windows64\KeyboardMouseInput.h"
-#include "Common/UI/UI.h"
+#include "../../../Minecraft.World/net/minecraft/world/level/material/Material.h"
+#include "../../Windows64/KeyboardMouseInput.h"
+#include "../UI/UI.h"
 
 InfoTask::InfoTask(Tutorial *tutorial, int descriptionId, int promptId /*= -1*/, bool requiresUserInput /*= false*/,
                    int iMapping /*= 0*/, ETelemetryChallenges telemetryEvent /*= eTelemetryTutorial_NoEvent*/)

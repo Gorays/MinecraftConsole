@@ -1,17 +1,17 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.biome.h"
-#include "net.minecraft.world.level.levelgen.h"
-#include "net.minecraft.world.level.levelgen.feature.h"
-#include "net.minecraft.world.level.levelgen.structure.h"
-#include "net.minecraft.world.level.levelgen.synth.h"
-#include "net.minecraft.world.level.tile.h"
-#include "net.minecraft.world.level.storage.h"
-#include "net.minecraft.world.entity.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/biome.h"
+#include "net/minecraft/world/level/levelgen.h"
+#include "net/minecraft/world/level/levelgen/feature.h"
+#include "net/minecraft/world/level/levelgen/structure.h"
+#include "net/minecraft/world/level/levelgen/synth.h"
+#include "net/minecraft/world/level/tile.h"
+#include "net/minecraft/world/level/storage.h"
+#include "net/minecraft/world/entity.h"
 #include "RandomLevelSource.h"
 
 #ifdef __PS3__
-#include "..\Minecraft.Client\PS3\SPU_Tasks\PerlinNoise\PerlinNoiseJob.h"
+#include "../Minecraft.Client/PS3/SPU_Tasks/PerlinNoise/PerlinNoiseJob.h"
 #include "C4JSpursJob.h"
 static PerlinNoise_DataIn g_lperlinNoise1_SPU __attribute__((__aligned__(16)));
 static PerlinNoise_DataIn g_lperlinNoise2_SPU __attribute__((__aligned__(16)));

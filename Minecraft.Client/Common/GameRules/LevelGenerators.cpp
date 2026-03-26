@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "LevelGenerationOptions.h"
 #include "LevelGenerators.h"
 

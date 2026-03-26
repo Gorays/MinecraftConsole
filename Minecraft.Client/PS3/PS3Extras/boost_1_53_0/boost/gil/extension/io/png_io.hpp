@@ -36,7 +36,7 @@ extern "C" {
 }
 #include <boost/static_assert.hpp>
 #include "../../gil_config.hpp"
-#include "../../utilities.hpp"
+#include "../../../intrusive/detail/utilities.hpp"
 #include "io_error.hpp"
 #include "png_io_private.hpp"
 

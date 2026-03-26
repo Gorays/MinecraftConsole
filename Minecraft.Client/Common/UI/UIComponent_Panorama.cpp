@@ -1,10 +1,10 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "UI.h"
 #include "UIComponent_Panorama.h"
-#include "Minecraft.h"
-#include "MultiPlayerLevel.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.level.dimension.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.level.storage.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../../net/minecraft/client/multiplayer/MultiPlayerLevel.h"
+#include "../../../Minecraft.World/net/minecraft/world/level/dimension.h"
+#include "../../../Minecraft.World/net/minecraft/world/level/storage.h"
 
 UIComponent_Panorama::UIComponent_Panorama(int iPad, void *initData, UILayer *parentLayer) : UIScene(iPad, parentLayer)
 {

@@ -1,4 +1,4 @@
-#include "TileEntity.h"
+#include "net/minecraft/world/level/block/entity/TileEntity.h"
 
 class PistonPieceEntity : public TileEntity
 {

@@ -9,11 +9,11 @@
  * $Date: 2008-02-27 12:00:24 -0800 (Wed, 27 Feb 2008) $
  */
 
-#include "boost/date_time/year_month_day.hpp"
-#include "boost/date_time/special_defs.hpp"
-#include "boost/date_time/gregorian/greg_day.hpp"
-#include "boost/date_time/gregorian/greg_year.hpp"
-#include "boost/date_time/gregorian/greg_month.hpp"
+#include "../year_month_day.hpp"
+#include "../special_defs.hpp"
+#include "greg_day.hpp"
+#include "greg_year.hpp"
+#include "greg_month.hpp"
 
 namespace boost {
 namespace gregorian {

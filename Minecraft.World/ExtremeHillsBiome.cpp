@@ -1,7 +1,7 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.tile.h"
-#include "net.minecraft.world.level.levelgen.feature.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/tile.h"
+#include "net/minecraft/world/level/levelgen/feature.h"
 #include "ExtremeHillsBiome.h"
 
 ExtremeHillsBiome::ExtremeHillsBiome(int id) : Biome(id)

@@ -1,6 +1,6 @@
 #include "stdafx.h"
-#include "net.minecraft.world.item.h"
-#include "Tile.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/world/level/block/Tile.h"
 #include "FurnaceRecipes.h"
 
 FurnaceRecipes *FurnaceRecipes::instance = nullptr;

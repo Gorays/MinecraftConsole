@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 
 #define DURANGO_STUBBED
 //printf("missing function on Xbox One : %s\n", __FUNCTION__);

@@ -1,13 +1,13 @@
 #include "stdafx.h"
 #include "AchievementPopup.h"
-#include "ItemRenderer.h"
-#include "Font.h"
-#include "Textures.h"
-#include "Lighting.h"
-#include "..\Minecraft.World\System.h"
-#include "..\Minecraft.World\net.minecraft.locale.h"
-#include "..\Minecraft.World\net.minecraft.stats.h"
-#include "..\Minecraft.World\SharedConstants.h"
+#include "net/minecraft/client/renderer/entity/ItemRenderer.h"
+#include "net/minecraft/client/gui/Font.h"
+#include "net/minecraft/client/renderer/texture/Textures.h"
+#include "com/mojang/blaze3d/platform/Lighting.h"
+#include "../Minecraft.World/net/minecraft/client/gui/components/toasts/System.h"
+#include "../Minecraft.World/net/minecraft/locale.h"
+#include "../Minecraft.World/net/minecraft/stats.h"
+#include "../Minecraft.World/net/minecraft/SharedConstants.h"
 
 AchievementPopup::AchievementPopup(Minecraft *mc)
 {

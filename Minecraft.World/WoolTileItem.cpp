@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.tile.h"
+#include "net/minecraft/world/level/tile.h"
 #include "ItemInstance.h"
 #include "DyePowderItem.h"
 #include "WoolTileItem.h"

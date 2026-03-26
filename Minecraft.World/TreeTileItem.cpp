@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.tile.h"
+#include "net/minecraft/world/level/tile.h"
 #include "TreeTileItem.h"
 
 TreeTileItem::TreeTileItem(int id, Tile *parentTile) : TileItem(id)

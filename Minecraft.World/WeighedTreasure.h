@@ -1,6 +1,6 @@
 #pragma once
 
-#include "WeighedRandom.h"
+#include "net/minecraft/util/WeighedRandom.h"
 
 class WeighedTreasure : public WeighedRandomItem
 {

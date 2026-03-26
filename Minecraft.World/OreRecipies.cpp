@@ -1,9 +1,9 @@
 #include "stdafx.h"
-#include "net.minecraft.world.item.h"
+#include "net/minecraft/world/item.h"
 #include "DyePowderItem.h"
-#include "Tile.h"
-#include "Recipy.h"
-#include "Recipes.h"
+#include "net/minecraft/world/level/block/Tile.h"
+#include "net/minecraft/world/item/crafting/Recipy.h"
+#include "net/minecraft/world/item/crafting/Recipes.h"
 #include "OreRecipies.h"
 
 void OreRecipies::_init()

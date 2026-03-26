@@ -1,5 +1,5 @@
 #pragma once
-#include "TorchTile.h"
+#include "net/minecraft/world/level/block/TorchTile.h"
 using namespace std;
 
 class Random;

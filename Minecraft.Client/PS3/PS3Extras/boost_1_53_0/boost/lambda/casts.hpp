@@ -14,8 +14,8 @@
 #if !defined(BOOST_LAMBDA_CASTS_HPP)
 #define BOOST_LAMBDA_CASTS_HPP
 
-#include "boost/lambda/detail/suppress_unused.hpp"
-#include "boost/lambda/core.hpp"
+#include "detail/suppress_unused.hpp"
+#include "../spirit/home/phoenix/core.hpp"
 
 #include <typeinfo>
 

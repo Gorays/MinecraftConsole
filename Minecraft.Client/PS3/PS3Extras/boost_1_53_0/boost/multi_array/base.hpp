@@ -18,22 +18,22 @@
 // functionality is acquired
 //
 
-#include "boost/multi_array/extent_range.hpp"
-#include "boost/multi_array/extent_gen.hpp"
-#include "boost/multi_array/index_range.hpp"
-#include "boost/multi_array/index_gen.hpp"
-#include "boost/multi_array/storage_order.hpp"
-#include "boost/multi_array/types.hpp"
-#include "boost/config.hpp"
-#include "boost/multi_array/concept_checks.hpp" //for ignore_unused_...
-#include "boost/mpl/eval_if.hpp"
-#include "boost/mpl/if.hpp"
-#include "boost/mpl/size_t.hpp"
-#include "boost/mpl/aux_/msvc_eti_base.hpp"
-#include "boost/iterator/reverse_iterator.hpp"
-#include "boost/static_assert.hpp"
-#include "boost/type.hpp"
-#include "boost/assert.hpp"
+#include "extent_range.hpp"
+#include "extent_gen.hpp"
+#include "index_range.hpp"
+#include "index_gen.hpp"
+#include "storage_order.hpp"
+#include "types.hpp"
+#include "../variant/detail/config.hpp"
+#include "concept_checks.hpp" //for ignore_unused_...
+#include "../mpl/eval_if.hpp"
+#include "../spirit/home/phoenix/statement/if.hpp"
+#include "../spirit/home/support/detail/lexer/size_t.hpp"
+#include "../mpl/aux_/msvc_eti_base.hpp"
+#include "../range/reverse_iterator.hpp"
+#include "../static_assert.hpp"
+#include "../type.hpp"
+#include "../spirit/home/classic/core/assert.hpp"
 #include <cstddef>
 #include <memory>
 

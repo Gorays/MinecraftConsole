@@ -3,7 +3,7 @@
 //
 // Interface for creating a GCM GDraw driver.
 
-#include "gdraw.h"
+#include "../../../Windows64/Iggy/include/gdraw.h"
 
 #define IDOC
 //idoc(parent, GDraw_ps3gcm)

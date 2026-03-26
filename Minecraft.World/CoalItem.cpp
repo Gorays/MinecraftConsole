@@ -1,8 +1,8 @@
 #include "stdafx.h"
-#include "net.minecraft.world.item.h"
-#include "net.minecraft.world.entity.item.h"
-#include "net.minecraft.world.entity.player.h"
-#include "net.minecraft.world.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/world/entity/player.h"
+#include "net/minecraft/world.h"
 #include "CoalItem.h"
 
 CoalItem::CoalItem(int id) : Item( id )

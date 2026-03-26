@@ -1,7 +1,7 @@
 #pragma once
 class Entity;
 //class ServerPlayer;
-#include "ServerPlayer.h"
+#include "net/minecraft/server/level/ServerPlayer.h"
 class Packet;
 using namespace std;
 

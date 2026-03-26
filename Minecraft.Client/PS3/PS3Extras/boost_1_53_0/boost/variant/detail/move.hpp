@@ -22,10 +22,10 @@
 #include <iterator> // for iterator_traits
 #include <new> // for placement new
 
-#include "boost/config.hpp"
-#include "boost/detail/workaround.hpp"
-#include "boost/mpl/if.hpp"
-#include "boost/type_traits/is_base_and_derived.hpp"
+#include "config.hpp"
+#include "../../test/detail/workaround.hpp"
+#include "../../spirit/home/phoenix/statement/if.hpp"
+#include "../../type_traits/is_base_and_derived.hpp"
 
 namespace boost {
 namespace detail { namespace variant {

@@ -1,6 +1,6 @@
 #pragma once
 using namespace std;
-#include "../media/xuiscene_ingameinfo.h"
+#include "../../PS3/Media/xuiscene_ingameinfo.h"
 #include "XUI_CustomMessages.h"
 
 class INetworkPlayer;

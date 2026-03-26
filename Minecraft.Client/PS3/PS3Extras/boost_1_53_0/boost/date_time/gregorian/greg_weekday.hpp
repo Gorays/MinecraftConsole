@@ -9,9 +9,9 @@
  * $Date: 2008-11-12 11:37:53 -0800 (Wed, 12 Nov 2008) $
  */
 
-#include "boost/date_time/constrained_value.hpp"
-#include "boost/date_time/date_defs.hpp"
-#include "boost/date_time/compiler_config.hpp"
+#include "../constrained_value.hpp"
+#include "../date_defs.hpp"
+#include "../compiler_config.hpp"
 #include <stdexcept>
 #include <string>
 

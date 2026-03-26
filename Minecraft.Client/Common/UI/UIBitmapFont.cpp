@@ -1,6 +1,6 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 
-#include "BufferedImage.h"
+#include "../../BufferedImage.h"
 #include "UIFontData.h"
 
 #include <unordered_set>

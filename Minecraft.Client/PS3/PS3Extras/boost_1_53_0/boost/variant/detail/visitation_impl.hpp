@@ -13,27 +13,27 @@
 #ifndef BOOST_VARIANT_DETAIL_VISITATION_IMPL_HPP
 #define BOOST_VARIANT_DETAIL_VISITATION_IMPL_HPP
 
-#include "boost/config.hpp"
+#include "config.hpp"
 
-#include "boost/variant/detail/backup_holder.hpp"
-#include "boost/variant/detail/cast_storage.hpp"
-#include "boost/variant/detail/forced_return.hpp"
-#include "boost/variant/detail/generic_result_type.hpp"
+#include "backup_holder.hpp"
+#include "cast_storage.hpp"
+#include "forced_return.hpp"
+#include "generic_result_type.hpp"
 
-#include "boost/assert.hpp"
-#include "boost/mpl/eval_if.hpp"
-#include "boost/mpl/bool.hpp"
-#include "boost/mpl/identity.hpp"
-#include "boost/mpl/int.hpp"
-#include "boost/mpl/next.hpp"
-#include "boost/mpl/deref.hpp"
-#include "boost/mpl/or.hpp"
-#include "boost/preprocessor/cat.hpp"
-#include "boost/preprocessor/inc.hpp"
-#include "boost/preprocessor/repeat.hpp"
-#include "boost/type_traits/is_same.hpp"
-#include "boost/type_traits/has_nothrow_copy.hpp"
-#include "boost/variant/detail/has_nothrow_move.hpp"
+#include "../../spirit/home/classic/core/assert.hpp"
+#include "../../mpl/eval_if.hpp"
+#include "../../spirit/home/qi/numeric/bool.hpp"
+#include "../../preprocessor/identity.hpp"
+#include "../../spirit/home/qi/numeric/int.hpp"
+#include "../../mpl/next.hpp"
+#include "../../mpl/deref.hpp"
+#include "../../preprocessor/logical/or.hpp"
+#include "../../preprocessor/seq/cat.hpp"
+#include "../../preprocessor/inc.hpp"
+#include "../../spirit/home/qi/directive/repeat.hpp"
+#include "../../type_traits/is_same.hpp"
+#include "../../type_traits/has_nothrow_copy.hpp"
+#include "has_nothrow_move.hpp"
 
 #if BOOST_WORKAROUND(BOOST_MSVC, >= 1400) 
 # pragma warning (push) 

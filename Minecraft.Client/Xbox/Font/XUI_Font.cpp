@@ -1,5 +1,5 @@
-#include "stdafx.h"
-#include "..\..\Tesselator.h"
+#include "../../stdafx.h"
+#include "../../com/mojang/blaze3d/vertex/Tesselator.h"
 #include "XUI_FontData.h"
 #include "XUI_Font.h"
 

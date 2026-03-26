@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "Glowstonetile.h"
-#include "net.minecraft.world.item.h"
+#include "net/minecraft/world/item.h"
 
 Glowstonetile::Glowstonetile(int id, Material *material) : Tile(id, material)
 {

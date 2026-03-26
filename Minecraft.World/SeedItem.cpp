@@ -1,10 +1,10 @@
 using namespace std;
 
 #include "stdafx.h"
-#include "Item.h"
-#include "net.minecraft.world.entity.player.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.tile.h"
+#include "net/minecraft/world/item/Item.h"
+#include "net/minecraft/world/entity/player.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/tile.h"
 #include "ItemInstance.h"
 #include "SeedItem.h"
 

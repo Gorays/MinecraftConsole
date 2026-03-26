@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "File.h"
+#include "net/minecraft/File.h"
 #include "FileOutputStream.h"
 
 //Creates a file output stream to write to the file represented by the specified File object. A new FileDescriptor object is

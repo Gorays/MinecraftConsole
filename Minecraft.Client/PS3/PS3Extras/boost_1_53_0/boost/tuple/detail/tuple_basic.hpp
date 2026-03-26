@@ -35,11 +35,11 @@
 
 #include <utility> // needed for the assignment from pair to tuple
 
-#include "boost/type_traits/cv_traits.hpp"
-#include "boost/type_traits/function_traits.hpp"
-#include "boost/utility/swap.hpp"
+#include "../../type_traits/cv_traits.hpp"
+#include "../../type_traits/function_traits.hpp"
+#include "../../utility/swap.hpp"
 
-#include "boost/detail/workaround.hpp" // needed for BOOST_WORKAROUND
+#include "../../test/detail/workaround.hpp" // needed for BOOST_WORKAROUND
 
 namespace boost {
 namespace tuples {

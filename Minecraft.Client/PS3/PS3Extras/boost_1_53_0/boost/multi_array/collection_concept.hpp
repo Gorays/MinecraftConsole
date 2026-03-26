@@ -13,7 +13,7 @@
 #ifndef COLLECTION_CONCEPT_RG103101_HPP
 #define COLLECTION_CONCEPT_RG103101_HPP
 
-#include "boost/concept_check.hpp"
+#include "../icl/detail/concept_check.hpp"
 
 namespace boost {
 namespace detail {

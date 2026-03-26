@@ -1,4 +1,4 @@
-#include "stdafx.h" // 4J
+#include "../../../stdafx.h" // 4J
 
 // gdraw_d3d11.cpp - author: Fabian Giesen - copyright 2011 RAD Game Tools
 //
@@ -36,12 +36,12 @@
 
 #include <windows.h>
 #include <d3d11_x.h>		// 4J changed to use monolithic version
-#include "gdraw.h"
-#include "iggy.h"
+#include "../../../Windows64/Iggy/include/gdraw.h"
+#include "../../../Windows64/Iggy/include/iggy.h"
 #include <string.h>
 #include <math.h>
 
-#include "gdraw_d3d11.h"
+#include "../../../Windows64/Iggy/gdraw/gdraw_d3d11.h"
 
 #pragma warning (pop)
 
@@ -107,7 +107,7 @@ static ID3D11BlendState *create_blend_state(ID3D11Device *dev, BOOL blend, D3D11
 }
 
 #define GDRAW_SHADER_FILE "gdraw_d3d10_shaders.inl"
-#include "gdraw_d3d1x_shared.inl"
+#include "../../../Windows64/Iggy/gdraw/gdraw_d3d1x_shared.inl"
 
 static void create_pixel_shader(ProgramWithCachedVariableLocations *p, ProgramWithCachedVariableLocations *src)
 {

@@ -11,7 +11,7 @@
 #ifndef BOOST_LAMBDA_ALGORITHM_HPP
 #define BOOST_LAMBDA_ALGORITHM_HPP
 
-#include "boost/lambda/core.hpp"
+#include "../spirit/home/phoenix/core.hpp"
 
 #include <algorithm>
 #include <iterator>  // for iterator_traits

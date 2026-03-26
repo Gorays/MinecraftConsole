@@ -1,8 +1,8 @@
 #pragma once
 
 #include "IUIScene_AbstractContainerMenu.h"
-#include "../../../Minecraft.World/Container.h"
-#include "../../../Minecraft.World/Inventory.h"
+#include "../../../Minecraft.World/net/minecraft/world/Container.h"
+#include "../../../Minecraft.World/net/minecraft/world/entity/player/Inventory.h"
 
 class IUIScene_HopperMenu : public virtual IUIScene_AbstractContainerMenu
 {

@@ -5,11 +5,11 @@
 //
 
 
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "SocialManager.h"
 #include <assert.h>
 #include <xgraphics.h>
-#include "..\Sentient\SentientManager.h"
+#include "../Sentient/SentientManager.h"
 
 ///////////////////////////////////////////////////////////////////////////
 // Constants.

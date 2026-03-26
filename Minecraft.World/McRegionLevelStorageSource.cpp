@@ -5,13 +5,13 @@
 // 4J - not required anymore
 #include "Matcher.h"
 #endif
-#include "ProgressListener.h"
-#include "net.minecraft.world.level.chunk.storage.h"
-#include "net.minecraft.world.level.chunk.h"
-#include "LevelSummary.h"
+#include "net/minecraft/util/ProgressListener.h"
+#include "net/minecraft/world/level/storage.h"
+#include "net/minecraft/world/level/chunk.h"
+#include "net/minecraft/world/level/storage/LevelSummary.h"
 #include "McRegionLevelStorage.h"
-#include "File.h"
-#include "LevelData.h"
+#include "net/minecraft/File.h"
+#include "net/minecraft/world/level/storage/LevelData.h"
 #include "McRegionLevelStorageSource.h"
 
 #include "ConsoleSaveFileIO.h"

@@ -1,6 +1,6 @@
 #include "stdafx.h"
 
-#include "File.h"
+#include "net/minecraft/File.h"
 #include "FileInputStream.h"
 
 //Creates a FileInputStream by opening a connection to an actual file, the file named by the File object file in the file system.

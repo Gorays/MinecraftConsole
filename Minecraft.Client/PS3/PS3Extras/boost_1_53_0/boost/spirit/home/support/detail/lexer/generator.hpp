@@ -13,10 +13,10 @@
 #include "partition/equivset.hpp"
 #include <memory>
 #include "parser/tree/node.hpp"
-#include "parser/parser.hpp"
+#include "../../../../../xpressive/detail/dynamic/parser.hpp"
 #include "containers/ptr_list.hpp"
 #include "rules.hpp"
-#include "state_machine.hpp"
+#include "../../../../../statechart/state_machine.hpp"
 
 namespace boost
 {

@@ -1,5 +1,5 @@
 #pragma once
-#include "Command.h"
+#include "net/minecraft/commands/Command.h"
 
 class GameCommandPacket;
 

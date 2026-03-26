@@ -1,10 +1,10 @@
 #include "stdafx.h"
 #include "RenameWorldScreen.h"
-#include "EditBox.h"
-#include "Button.h"
-#include "..\Minecraft.World\net.minecraft.locale.h"
-#include "..\Minecraft.World\net.minecraft.world.level.h"
-#include "..\Minecraft.World\net.minecraft.world.level.storage.h"
+#include "net/minecraft/client/gui/components/EditBox.h"
+#include "net/minecraft/client/gui/components/Button.h"
+#include "../Minecraft.World/net/minecraft/locale.h"
+#include "../Minecraft.World/net/minecraft/world/level.h"
+#include "../Minecraft.World/net/minecraft/world/level/storage.h"
 
 RenameWorldScreen::RenameWorldScreen(Screen *lastScreen, const wstring& levelId)
 {

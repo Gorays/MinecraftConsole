@@ -13,7 +13,7 @@
 #include <algorithm>
 #include <typeinfo>
 
-#include "boost/config.hpp"
+#include "variant/detail/config.hpp"
 #include <boost/type_traits/remove_reference.hpp>
 #include <boost/type_traits/is_reference.hpp>
 #include <boost/throw_exception.hpp>

@@ -17,7 +17,7 @@
 //
 // types.hpp - supply types that are needed by several headers
 //
-#include "boost/config.hpp"
+#include "../variant/detail/config.hpp"
 #include <cstddef>
 
 namespace boost {

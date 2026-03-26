@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Entity.h"
+#include "net/minecraft/world/entity/Entity.h"
 
 class DamageSource;
 

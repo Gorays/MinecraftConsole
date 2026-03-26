@@ -3,7 +3,7 @@
 #ifndef __RAD_INCLUDE_IGGYPERFMON_H__
 #define __RAD_INCLUDE_IGGYPERFMON_H__
 
-#include "rrCore.h"
+#include "../../../Windows64/Iggy/include/rrCore.h"
 
 #define IDOC
 

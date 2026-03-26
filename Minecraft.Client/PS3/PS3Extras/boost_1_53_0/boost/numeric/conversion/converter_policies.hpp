@@ -17,10 +17,10 @@
 
 #include <functional>
 
-#include "boost/type_traits/is_arithmetic.hpp"
+#include "../../type_traits/is_arithmetic.hpp"
 
-#include "boost/mpl/if.hpp"
-#include "boost/mpl/integral_c.hpp"
+#include "../../spirit/home/phoenix/statement/if.hpp"
+#include "../../proto/transform/integral_c.hpp"
 
 namespace boost { namespace numeric
 {

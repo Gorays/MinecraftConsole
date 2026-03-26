@@ -1,7 +1,7 @@
 #pragma once
 using namespace std;
 
-#include "Stat.h"
+#include "net/minecraft/stats/Stat.h"
 
 class GeneralStat : public Stat 
 {

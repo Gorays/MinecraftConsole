@@ -1,6 +1,6 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.biome.h"
-#include "net.minecraft.world.level.newbiome.layer.h"
+#include "net/minecraft/world/level/biome.h"
+#include "net/minecraft/world/level/newbiome/layer.h"
 
 TemperatureLayer::TemperatureLayer(shared_ptr<Layer> parent) : Layer(0)
 {

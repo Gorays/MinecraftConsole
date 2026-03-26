@@ -1,13 +1,13 @@
 // Minecraft.cpp : Defines the entry point for the application.
 //
 
-#include "stdafx.h"
+#include "../../stdafx.h"
 
 #include <assert.h>
-#include "..\..\Minecraft.h"
-#include "..\..\ProgressRenderer.h"
-#include "..\..\..\Minecraft.World\StringHelpers.h"
-#include "..\..\Common\Tutorial\TutorialMode.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../../net/minecraft/client/gui/screens/ProgressRenderer.h"
+#include "../../../Minecraft.World/StringHelpers.h"
+#include "../Tutorial/TutorialMode.h"
 
 //----------------------------------------------------------------------------------
 // Performs initialization tasks - retrieves controls.

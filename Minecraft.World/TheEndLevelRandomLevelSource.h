@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ChunkSource.h"
+#include "net/minecraft/world/level/chunk/ChunkSource.h"
 class PerlinNoise;
 
 class TheEndLevelRandomLevelSource : public ChunkSource

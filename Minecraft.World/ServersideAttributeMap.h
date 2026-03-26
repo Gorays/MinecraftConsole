@@ -1,6 +1,6 @@
 #pragma once
 
-#include "BaseAttributeMap.h"
+#include "net/minecraft/world/entity/ai/attributes/BaseAttributeMap.h"
 
 class ServersideAttributeMap : public BaseAttributeMap
 {

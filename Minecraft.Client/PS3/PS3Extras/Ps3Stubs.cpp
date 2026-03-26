@@ -1,7 +1,7 @@
 #ifdef __PS3__
 
 
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include <libsn.h>
 #include <cell/cell_fs.h>
 #include <sys/vm.h>
@@ -15,7 +15,7 @@
 #include <sysutil/sysutil_common.h>
 #include <sysutil/sysutil_sysparam.h>
 
-#include "ShutdownManager.h"
+#include "../../PSVita/PSVitaExtras/ShutdownManager.h"
 
 
 static char dirName[CELL_GAME_PATH_MAX];

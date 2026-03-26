@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "net.minecraft.stats.h"
+#include "net/minecraft/stats.h"
 #include "GeneralStat.h"
 
 GeneralStat::GeneralStat(int id, const wstring& name, StatFormatter *formatter) : Stat(id, name, formatter)

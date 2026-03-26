@@ -1,11 +1,11 @@
-#include "stdafx.h"
-#include "..\..\Minecraft.h"
-#include "..\..\ScreenSizeCalculator.h"
-#include "..\..\Lighting.h"
+#include "../../stdafx.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../../ScreenSizeCalculator.h"
+#include "../../com/mojang/blaze3d/platform/Lighting.h"
 #include "XUI_Ctrl_SplashPulser.h"
-#include "..\..\Font.h"
-#include "..\..\..\Minecraft.World\Mth.h"
-#include "..\..\..\Minecraft.World\System.h"
+#include "../../net/minecraft/client/gui/Font.h"
+#include "../../../Minecraft.World/net/minecraft/util/Mth.h"
+#include "../../../Minecraft.World/net/minecraft/client/gui/components/toasts/System.h"
 
 //-----------------------------------------------------------------------------
 //  CXuiCtrlSplashPulser class

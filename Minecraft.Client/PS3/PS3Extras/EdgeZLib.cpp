@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include <stdlib.h>
 #include "EdgeZLib.h"
 #include "edge/zlib/edgezlib_ppu.h"

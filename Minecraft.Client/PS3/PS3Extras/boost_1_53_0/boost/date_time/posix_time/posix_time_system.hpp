@@ -10,10 +10,10 @@
  */
 
 
-#include "boost/date_time/posix_time/posix_time_config.hpp"
-#include "boost/date_time/time_system_split.hpp"
-#include "boost/date_time/time_system_counted.hpp"
-#include "boost/date_time/compiler_config.hpp"
+#include "posix_time_config.hpp"
+#include "../time_system_split.hpp"
+#include "../time_system_counted.hpp"
+#include "../compiler_config.hpp"
 
 
 namespace boost {

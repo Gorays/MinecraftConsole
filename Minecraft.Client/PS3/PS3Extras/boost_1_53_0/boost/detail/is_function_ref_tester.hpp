@@ -12,8 +12,8 @@
 #ifndef BOOST_DETAIL_IS_FUNCTION_REF_TESTER_HPP_INCLUDED
 #define BOOST_DETAIL_IS_FUNCTION_REF_TESTER_HPP_INCLUDED
 
-#include "boost/type_traits/detail/yes_no_type.hpp"
-#include "boost/type_traits/config.hpp"
+#include "../type_traits/detail/yes_no_type.hpp"
+#include "../variant/detail/config.hpp"
 
 #if defined(BOOST_TT_PREPROCESSING_MODE)
 #   include "boost/preprocessor/iterate.hpp"

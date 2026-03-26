@@ -15,13 +15,13 @@
 
 #include <exception>
 
-#include "boost/config.hpp"
-#include "boost/detail/workaround.hpp"
-#include "boost/utility/addressof.hpp"
-#include "boost/variant/variant_fwd.hpp"
+#include "detail/config.hpp"
+#include "../test/detail/workaround.hpp"
+#include "../utility/addressof.hpp"
+#include "variant_fwd.hpp"
 
-#include "boost/type_traits/add_reference.hpp"
-#include "boost/type_traits/add_pointer.hpp"
+#include "../type_traits/add_reference.hpp"
+#include "../type_traits/add_pointer.hpp"
 
 #if BOOST_WORKAROUND(BOOST_MSVC, < 1300)
 #   include "boost/mpl/bool.hpp"

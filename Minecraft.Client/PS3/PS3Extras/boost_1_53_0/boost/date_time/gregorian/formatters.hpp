@@ -9,15 +9,15 @@
  * $Date: 2008-02-27 12:00:24 -0800 (Wed, 27 Feb 2008) $
  */
 
-#include "boost/date_time/compiler_config.hpp"
-#include "boost/date_time/gregorian/gregorian_types.hpp"
+#include "../compiler_config.hpp"
+#include "gregorian_types.hpp"
 #if defined(BOOST_DATE_TIME_INCLUDE_LIMITED_HEADERS)
-#include "boost/date_time/date_formatting_limited.hpp"
+#include "../date_formatting_limited.hpp"
 #else
-#include "boost/date_time/date_formatting.hpp"
+#include "../date_formatting.hpp"
 #endif
-#include "boost/date_time/iso_format.hpp"
-#include "boost/date_time/date_format_simple.hpp"
+#include "../iso_format.hpp"
+#include "../date_format_simple.hpp"
 
 /* NOTE: "to_*_string" code for older compilers, ones that define 
  * BOOST_DATE_TIME_INCLUDE_LIMITED_HEADERS, is located in 

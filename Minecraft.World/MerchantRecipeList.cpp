@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "net.minecraft.world.item.trading.h"
+#include "net/minecraft/world/item/trading.h"
 #include "MerchantRecipeList.h"
 
 MerchantRecipeList::MerchantRecipeList()

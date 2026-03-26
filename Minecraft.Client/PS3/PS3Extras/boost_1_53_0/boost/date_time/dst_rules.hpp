@@ -13,9 +13,9 @@
   Contains template class to provide static dst rule calculations
 */
 
-#include "boost/date_time/date_generators.hpp"
-#include "boost/date_time/period.hpp"
-#include "boost/date_time/date_defs.hpp"
+#include "date_generators.hpp"
+#include "period.hpp"
+#include "date_defs.hpp"
 #include <stdexcept>
 
 namespace boost {

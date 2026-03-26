@@ -1,7 +1,7 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 
 #include "SonyCommerce_Vita.h"
-#include "ShutdownManager.h"
+#include "../PSVitaExtras/ShutdownManager.h"
 #include <np_toolkit.h>
 #include <libsysmodule.h>
 #include <netcheck_dialog.h>

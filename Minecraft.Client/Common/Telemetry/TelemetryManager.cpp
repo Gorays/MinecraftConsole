@@ -1,10 +1,10 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 
-#include "MultiPlayerLocalPlayer.h"
+#include "../../MultiPlayerLocalPlayer.h"
 
-#include "..\Minecraft.World\LevelSettings.h"
-#include "..\Minecraft.World\LevelData.h"
-#include "..\Minecraft.World\Level.h"
+#include "../../../Minecraft.World/net/minecraft/world/level/LevelSettings.h"
+#include "../../../Minecraft.World/net/minecraft/world/level/storage/LevelData.h"
+#include "../../../Minecraft.World/net/minecraft/world/level/Level.h"
 
 #include "TelemetryManager.h"
 
@@ -428,7 +428,7 @@ INT CTelemetryManager::GetAudioSettings(DWORD dwUserId)
 /*
 Refers to the highest level performance metric for your game.
 For example, a performance metric could points earned, race time, total kills, etc.
-This is entirely up to you and will help us understand how well the player performed, or how far the player progressed  in the level before exiting.
+This is entirely up to you and will help us understand how well the player performed, or how far the player progressed Â in the level before exiting.
 How far did users progress before failing/exiting the level?
 */
 INT CTelemetryManager::GetLevelExitProgressStat1()
@@ -440,7 +440,7 @@ INT CTelemetryManager::GetLevelExitProgressStat1()
 /*
 Refers to the highest level performance metric for your game.
 For example, a performance metric could points earned, race time, total kills, etc.
-This is entirely up to you and will help us understand how well the player performed, or how far the player progressed  in the level before exiting.
+This is entirely up to you and will help us understand how well the player performed, or how far the player progressed Â in the level before exiting.
 How far did users progress before failing/exiting the level?
 */
 INT CTelemetryManager::GetLevelExitProgressStat2()

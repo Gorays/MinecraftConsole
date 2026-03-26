@@ -1,7 +1,7 @@
 #include "stdafx.h"
-#include "net.minecraft.network.packet.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.tile.h"
+#include "net/minecraft/network/packet.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/tile.h"
 #include "MobSpawnerTileEntity.h"
 
 MobSpawnerTileEntity::TileEntityMobSpawner::TileEntityMobSpawner(MobSpawnerTileEntity *parent)

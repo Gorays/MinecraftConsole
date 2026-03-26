@@ -18,10 +18,10 @@
 // multi_arrays
 //
 
-#include "boost/multi_array/base.hpp"
-#include "boost/multi_array/concept_checks.hpp"
-#include "boost/limits.hpp"
-#include "boost/type.hpp"
+#include "../units/systems/si/base.hpp"
+#include "concept_checks.hpp"
+#include "../units/limits.hpp"
+#include "../type.hpp"
 #include <algorithm>
 #include <cstddef>
 #include <functional>

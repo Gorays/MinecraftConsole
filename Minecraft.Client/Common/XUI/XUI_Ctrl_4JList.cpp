@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "XUI_Ctrl_4JList.h"
 
 static bool TimeSortFn(const void *a, const void *b);

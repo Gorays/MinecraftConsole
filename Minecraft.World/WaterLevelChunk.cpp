@@ -1,9 +1,9 @@
 #include "stdafx.h"
 #include "Arrays.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.phys.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/phys.h"
 #include "WaterLevelChunk.h"
-#include "net.minecraft.world.level.biome.h"
+#include "net/minecraft/world/level/biome.h"
 
 WaterLevelChunk::WaterLevelChunk(Level *level, byteArray blocks, int x, int z): LevelChunk(level,blocks,x,z)
 {

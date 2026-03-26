@@ -1,7 +1,7 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.tile.h"
-#include "net.minecraft.world.level.storage.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/tile.h"
+#include "net/minecraft/world/level/storage.h"
 #include "HellFlatLevelSource.h"
 
 HellFlatLevelSource::HellFlatLevelSource(Level *level, int64_t seed)

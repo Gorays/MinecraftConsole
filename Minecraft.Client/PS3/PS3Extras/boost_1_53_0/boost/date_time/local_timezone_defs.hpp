@@ -9,7 +9,7 @@
  * $Date: 2008-11-13 12:10:23 -0800 (Thu, 13 Nov 2008) $
  */
 
-#include "boost/date_time/dst_rules.hpp"
+#include "dst_rules.hpp"
 
 namespace boost {
   namespace date_time {

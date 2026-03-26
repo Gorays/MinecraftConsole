@@ -4,8 +4,8 @@
 
 #define GDRAW_ASSERTS
 
-#include "iggy.h"
-#include "gdraw.h"
+#include "../include/iggy.h"
+#include "../include/gdraw.h"
 #include "gdraw_wgl.h"
 #include <windows.h>
 #include <gl/gl.h>

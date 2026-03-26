@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Entity.h"
-#include "Projectile.h"
+#include "net/minecraft/world/entity/Entity.h"
+#include "net/minecraft/world/entity/projectile/Projectile.h"
 
 class Mob;
 class HitResult;

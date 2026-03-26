@@ -1,7 +1,7 @@
-#include "stdafx.h"
-#include "../../../Minecraft.World/CustomPayloadPacket.h"
-#include "MultiPlayerLocalPlayer.h"
-#include "ClientConnection.h"
+#include "../../stdafx.h"
+#include "../../../Minecraft.World/net/minecraft/network/protocol/game/CustomPayloadPacket.h"
+#include "../../MultiPlayerLocalPlayer.h"
+#include "../../ClientConnection.h"
 #include "IUIScene_CommandBlockMenu.h"
 
 void IUIScene_CommandBlockMenu::Initialise(CommandBlockEntity *commandBlock)

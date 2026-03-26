@@ -1,6 +1,6 @@
 #include "stdafx.h"
-#include "TileItem.h"
-#include "net.minecraft.world.level.tile.h"
+#include "net/minecraft/world/item/TileItem.h"
+#include "net/minecraft/world/level/tile.h"
 #include "SaplingTileItem.h"
 
 SaplingTileItem::SaplingTileItem(int id) : TileItem(id)

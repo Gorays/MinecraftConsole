@@ -9,9 +9,9 @@
  * $Date: 2008-11-23 03:13:35 -0800 (Sun, 23 Nov 2008) $
  */
 
-#include "boost/date_time/gregorian/gregorian_types.hpp"
-#include "boost/date_time/date_formatting_locales.hpp" // sets BOOST_DATE_TIME_NO_LOCALE
-#include "boost/date_time/gregorian/parsers.hpp"
+#include "gregorian_types.hpp"
+#include "../date_formatting_locales.hpp" // sets BOOST_DATE_TIME_NO_LOCALE
+#include "../../program_options/parsers.hpp"
 
 //This file is basically commented out if locales are not supported
 #ifndef BOOST_DATE_TIME_NO_LOCALE

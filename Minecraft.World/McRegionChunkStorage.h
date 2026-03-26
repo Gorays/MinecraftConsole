@@ -1,11 +1,11 @@
 #pragma once
 using namespace std;
 
-#include "ChunkStorage.h"
-#include "LevelChunk.h"
-#include "RegionFileCache.h"
-#include "com.mojang.nbt.h"
-#include "OldChunkStorage.h"
+#include "net/minecraft/world/level/chunk/storage/ChunkStorage.h"
+#include "net/minecraft/world/level/chunk/LevelChunk.h"
+#include "net/minecraft/world/level/chunk/storage/RegionFileCache.h"
+#include "net/minecraft/nbt.h"
+#include "net/minecraft/world/level/chunk/storage/OldChunkStorage.h"
 
 class ConsoleSaveFile;
 

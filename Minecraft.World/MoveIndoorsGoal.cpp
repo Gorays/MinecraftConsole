@@ -1,11 +1,11 @@
 #include "stdafx.h"
-#include "net.minecraft.world.entity.ai.control.h"
-#include "net.minecraft.world.entity.ai.util.h"
-#include "net.minecraft.world.entity.ai.navigation.h"
-#include "net.minecraft.world.entity.ai.village.h"
-#include "net.minecraft.world.entity.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.dimension.h"
+#include "net/minecraft/world/entity/ai/control.h"
+#include "net/minecraft/world/entity/ai/util.h"
+#include "net/minecraft/world/entity/ai/navigation.h"
+#include "net/minecraft/world/entity/ai/village.h"
+#include "net/minecraft/world/entity.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/dimension.h"
 #include "MoveIndoorsGoal.h"
 
 MoveIndoorsGoal::MoveIndoorsGoal(PathfinderMob *mob)

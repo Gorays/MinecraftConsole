@@ -1,14 +1,14 @@
 #include "stdafx.h"
 #include "MultiPlayerChunkCache.h"
-#include "ServerChunkCache.h"
-#include "..\Minecraft.World\net.minecraft.world.level.chunk.h"
-#include "..\Minecraft.World\net.minecraft.world.level.dimension.h"
-#include "..\Minecraft.World\Arrays.h"
-#include "..\Minecraft.World\StringHelpers.h"
-#include "MinecraftServer.h"
-#include "ServerLevel.h"
-#include "..\Minecraft.World\Tile.h"
-#include "..\Minecraft.World\WaterLevelChunk.h"
+#include "net/minecraft/server/level/ServerChunkCache.h"
+#include "../Minecraft.World/net/minecraft/world/level/chunk.h"
+#include "../Minecraft.World/net/minecraft/world/level/dimension.h"
+#include "../Minecraft.World/Arrays.h"
+#include "../Minecraft.World/StringHelpers.h"
+#include "net/minecraft/server/MinecraftServer.h"
+#include "net/minecraft/server/level/ServerLevel.h"
+#include "../Minecraft.World/net/minecraft/world/level/block/Tile.h"
+#include "../Minecraft.World/WaterLevelChunk.h"
 
 MultiPlayerChunkCache::MultiPlayerChunkCache(Level *level)
 {

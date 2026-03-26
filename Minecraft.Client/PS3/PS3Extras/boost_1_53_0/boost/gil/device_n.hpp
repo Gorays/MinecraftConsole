@@ -23,8 +23,8 @@
 
 #include <cstddef>
 #include "gil_config.hpp"
-#include "utilities.hpp"
-#include "metafunctions.hpp"
+#include "../intrusive/detail/utilities.hpp"
+#include "../range/metafunctions.hpp"
 #include <boost/type_traits.hpp>
 #include <boost/mpl/range_c.hpp>
 #include <boost/mpl/vector_c.hpp>

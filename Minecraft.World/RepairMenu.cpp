@@ -1,9 +1,9 @@
 #include "stdafx.h"
-#include "net.minecraft.world.inventory.h"
-#include "net.minecraft.world.entity.player.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.item.h"
-#include "net.minecraft.world.item.enchantment.h"
+#include "net/minecraft/world/inventory.h"
+#include "net/minecraft/world/entity/player.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/world/item/enchantment.h"
 #include "RepairMenu.h"
 
 RepairMenu::RepairMenu(shared_ptr<Inventory> inventory, Level *level, int xt, int yt, int zt, shared_ptr<Player> player)

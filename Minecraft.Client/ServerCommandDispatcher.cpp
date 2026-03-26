@@ -1,10 +1,10 @@
 #include "stdafx.h"
-#include "MinecraftServer.h"
-#include "PlayerList.h"
-#include "ServerPlayer.h"
-#include "..\Minecraft.World\net.minecraft.commands.h"
-#include "..\Minecraft.World\net.minecraft.commands.common.h"
-#include "TeleportCommand.h"
+#include "net/minecraft/server/MinecraftServer.h"
+#include "net/minecraft/server/players/PlayerList.h"
+#include "net/minecraft/server/level/ServerPlayer.h"
+#include "../Minecraft.World/net/minecraft/commands.h"
+#include "../Minecraft.World/net/minecraft/commands/common.h"
+#include "net/minecraft/server/commands/TeleportCommand.h"
 #include "ServerCommandDispatcher.h"
 
 ServerCommandDispatcher::ServerCommandDispatcher()

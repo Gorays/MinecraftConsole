@@ -1,7 +1,7 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.h"
+#include "net/minecraft/world/level.h"
 #include "ConsoleSaveFileIO.h"
-#include "LevelData.h"
+#include "net/minecraft/world/level/storage/LevelData.h"
 #include "McRegionChunkStorage.h"
 
 CRITICAL_SECTION		McRegionChunkStorage::cs_memory;

@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "XUI_TrialExitUpsell.h"
 
 // wchImages[TRIAL_EXIT_UPSELL_IMAGE_COUNT]

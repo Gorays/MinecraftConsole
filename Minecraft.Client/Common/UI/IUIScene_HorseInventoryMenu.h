@@ -1,9 +1,9 @@
 #pragma once
 
 #include "IUIScene_AbstractContainerMenu.h"
-#include "../../../Minecraft.World/Container.h"
-#include "../../../Minecraft.World/Inventory.h"
-#include "../../../Minecraft.World/EntityHorse.h"
+#include "../../../Minecraft.World/net/minecraft/world/Container.h"
+#include "../../../Minecraft.World/net/minecraft/world/entity/player/Inventory.h"
+#include "../../../Minecraft.World/net/minecraft/util/datafix/fixes/EntityHorse.h"
 
 class IUIScene_HorseInventoryMenu : public virtual IUIScene_AbstractContainerMenu
 {

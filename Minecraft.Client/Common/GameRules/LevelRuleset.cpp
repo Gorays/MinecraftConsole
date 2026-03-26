@@ -1,6 +1,6 @@
-#include "stdafx.h"
-#include "..\..\..\Minecraft.World\StringHelpers.h"
-#include "..\..\StringTable.h"
+#include "../../stdafx.h"
+#include "../../../Minecraft.World/StringHelpers.h"
+#include "../../net/minecraft/nbt/StringTable.h"
 #include "ConsoleGameRules.h"
 #include "LevelRuleset.h"
 

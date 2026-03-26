@@ -1,8 +1,8 @@
 #include "stdafx.h"
-#include "net.minecraft.world.item.h"
-#include "Tile.h"
-#include "Recipy.h"
-#include "Recipes.h"
+#include "net/minecraft/world/item.h"
+#include "net/minecraft/world/level/block/Tile.h"
+#include "net/minecraft/world/item/crafting/Recipy.h"
+#include "net/minecraft/world/item/crafting/Recipes.h"
 #include "ToolRecipies.h"
 
 // 4J-PB - adding "" on the end of these so we can detect it

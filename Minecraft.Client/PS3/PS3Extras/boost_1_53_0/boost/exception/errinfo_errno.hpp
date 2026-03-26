@@ -12,7 +12,7 @@
 #pragma warning(push,1)
 #endif
 
-#include "boost/exception/info.hpp"
+#include "../spirit/home/support/info.hpp"
 #include <errno.h>
 #include <string.h>
 

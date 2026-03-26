@@ -1,0 +1,16 @@
+#pragma once
+
+#include "crafting/Recipes.h"
+#include "crafting/Recipy.h"
+#include "crafting/ArmorDyeRecipe.h"
+#include "../../../../ArmorRecipes.h"
+#include "../../../../ClothDyeRecipes.h"
+#include "../../../../FoodRecipies.h"
+#include "crafting/FireworksRecipe.h"
+#include "../../../../FurnaceRecipes.h"
+#include "../../../../OreRecipies.h"
+#include "crafting/ShapedRecipy.h"
+#include "crafting/ShapelessRecipy.h"
+#include "../level/levelgen/structure/StructureRecipies.h"
+#include "../../../../ToolRecipies.h"
+#include "../../../../WeaponRecipies.h"

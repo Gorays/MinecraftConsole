@@ -9,10 +9,10 @@
  * $Date: 2008-02-27 12:00:24 -0800 (Wed, 27 Feb 2008) $
  */
 
-#include "boost/date_time/constrained_value.hpp"
-#include "boost/date_time/date_defs.hpp"
-#include "boost/shared_ptr.hpp"
-#include "boost/date_time/compiler_config.hpp"
+#include "../constrained_value.hpp"
+#include "../date_defs.hpp"
+#include "../../smart_ptr/shared_ptr.hpp"
+#include "../compiler_config.hpp"
 #include <stdexcept>
 #include <string>
 #include <map>

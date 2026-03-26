@@ -1,5 +1,5 @@
 #pragma once
-#include "File.h"
+#include "net/minecraft/File.h"
 class FileEntry;
 class ConsoleSaveFile;
 class ProgressRenderer;

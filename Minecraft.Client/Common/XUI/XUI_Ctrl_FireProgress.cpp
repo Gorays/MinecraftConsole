@@ -1,7 +1,7 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 
-#include "..\..\..\Minecraft.World\FurnaceMenu.h"
-#include "..\..\..\Minecraft.World\FurnaceTileEntity.h"
+#include "../../../Minecraft.World/net/minecraft/world/inventory/FurnaceMenu.h"
+#include "../../../Minecraft.World/net/minecraft/world/level/block/entity/FurnaceTileEntity.h"
 #include "XUI_Scene_Furnace.h"
 #include "XUI_Ctrl_FireProgress.h"
 

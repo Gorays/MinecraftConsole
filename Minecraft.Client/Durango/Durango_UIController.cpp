@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../stdafx.h"
 #include "Durango_UIController.h"
 
 #define _ENABLEIGGY

@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include <sce_atomic.h>
 #include <fios2.h>
 #include <libsysmodule.h>

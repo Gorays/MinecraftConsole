@@ -1,7 +1,7 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.h"
+#include "net/minecraft/world/level.h"
 #include "ReadOnlyChunkCache.h"
-#include "Biome.h"
+#include "net/minecraft/world/level/biome/Biome.h"
 
 ReadOnlyChunkCache::ReadOnlyChunkCache(Level *level, ChunkStorage *storage)
 {

@@ -1,8 +1,8 @@
 #pragma once
 
-#include "EntityTile.h"
-#include "CompoundTag.h"
-#include "TileEntity.h"
+#include "net/minecraft/world/level/block/EntityTile.h"
+#include "net/minecraft/nbt/CompoundTag.h"
+#include "net/minecraft/world/level/block/entity/TileEntity.h"
 
 class CompoundTag;
 class ChunkRebuildData;

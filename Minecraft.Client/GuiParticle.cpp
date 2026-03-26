@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "GuiParticle.h"
-#include "..\Minecraft.World\Random.h"
+#include "../Minecraft.World/net/minecraft/world/entity/ai/util/Random.h"
 
 Random *GuiParticle::random = new Random();
 

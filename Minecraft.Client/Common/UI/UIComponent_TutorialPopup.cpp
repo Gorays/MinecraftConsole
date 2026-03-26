@@ -1,12 +1,12 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "UI.h"
 #include "UIComponent_TutorialPopup.h"
 #include "UISplitScreenHelpers.h"
-#include "..\..\Common\Tutorial\Tutorial.h"
-#include "..\..\..\Minecraft.World\StringHelpers.h"
-#include "..\..\MultiplayerLocalPlayer.h"
-#include "..\..\Minecraft.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.level.tile.h"
+#include "../Tutorial/Tutorial.h"
+#include "../../../Minecraft.World/StringHelpers.h"
+#include "../../MultiplayerLocalPlayer.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../../../Minecraft.World/net/minecraft/world/level/tile.h"
 
 UIComponent_TutorialPopup::UIComponent_TutorialPopup(int iPad, void *initData, UILayer *parentLayer) : UIScene(iPad, parentLayer)
 {

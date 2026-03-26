@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "InputOutputStream.h"
-#include "PacketListener.h"
+#include "net/minecraft/network/PacketListener.h"
 #include "GetInfoPacket.h"
 
 void GetInfoPacket::read(DataInputStream *dis)

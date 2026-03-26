@@ -16,7 +16,7 @@
 #ifndef BOOST_CONTAINER_DETAIL_MATH_FUNCTIONS_HPP
 #define BOOST_CONTAINER_DETAIL_MATH_FUNCTIONS_HPP
 
-#include "config_begin.hpp"
+#include "../../move/detail/config_begin.hpp"
 #include <climits>
 #include <boost/static_assert.hpp>
 

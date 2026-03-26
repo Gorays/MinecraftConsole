@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "LeaderboardInterface.h"
 
 LeaderboardInterface::LeaderboardInterface(LeaderboardManager *man)

@@ -415,7 +415,7 @@ namespace boost { namespace program_options {
 
 }}
 
-#include "boost/program_options/detail/value_semantic.hpp"
+#include "value_semantic.hpp"
 
 #endif
 

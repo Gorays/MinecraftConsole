@@ -25,8 +25,8 @@
 #include <memory>
 #include "gil_config.hpp"
 #include "image_view.hpp"
-#include "metafunctions.hpp"
-#include "algorithm.hpp"
+#include "../range/metafunctions.hpp"
+#include "../xpressive/detail/utility/algorithm.hpp"
 
 namespace boost { namespace gil {
 

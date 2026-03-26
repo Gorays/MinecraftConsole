@@ -1,9 +1,9 @@
 #include "stdafx.h"
 #include "TheEndPortalFrameTile.h"
-#include "net.minecraft.world.level.h"
-#include "net.minecraft.world.level.redstone.h"
-#include "net.minecraft.world.h"
-#include "Facing.h"
+#include "net/minecraft/world/level.h"
+#include "net/minecraft/world/level/redstone.h"
+#include "net/minecraft/world.h"
+#include "net/minecraft/core/Facing.h"
 
 const wstring TheEndPortalFrameTile::TEXTURE_EYE = L"endframe_eye";
 

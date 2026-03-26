@@ -1,8 +1,8 @@
 #pragma once
 
 #include "UIScene.h"
-#include "Common/UI/UIControl_CheckBox.h"
-#include "Common/UI/UIControl_Slider.h"
+#include "UIControl_CheckBox.h"
+#include "UIControl_Slider.h"
 
 class UIScene_SettingsGraphicsMenu : public UIScene
 {

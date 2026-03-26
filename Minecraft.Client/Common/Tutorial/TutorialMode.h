@@ -1,7 +1,7 @@
 #pragma once
 using namespace std;
 
-#include "..\..\MultiPlayerGameMode.h"
+#include "../../net/minecraft/client/multiplayer/MultiPlayerGameMode.h"
 #include "Tutorial.h"
 
 class TutorialMode : public MultiPlayerGameMode

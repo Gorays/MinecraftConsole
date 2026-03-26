@@ -1,11 +1,11 @@
-#include "stdafx.h"
+#include "../stdafx.h"
 #include "PS3_UIController.h"
-#include "Common/UI/UIController.h"
+#include "../Common/UI/UIController.h"
 #include <cell/gcm.h>
 
 // Temp
-#include "..\Minecraft.h"
-#include "..\Textures.h"
+#include "../net/minecraft/client/Minecraft.h"
+#include "../net/minecraft/client/renderer/texture/Textures.h"
 
 #define _ENABLEIGGY
 

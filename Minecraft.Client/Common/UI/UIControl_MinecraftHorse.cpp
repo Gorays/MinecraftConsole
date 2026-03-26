@@ -1,22 +1,22 @@
-#include "stdafx.h"
-#include "..\..\Minecraft.h"
-#include "..\..\ScreenSizeCalculator.h"
-#include "..\..\EntityRenderDispatcher.h"
+#include "../../stdafx.h"
+#include "../../net/minecraft/client/Minecraft.h"
+#include "../../ScreenSizeCalculator.h"
+#include "../../net/minecraft/client/renderer/entity/EntityRenderDispatcher.h"
 
-#include "..\..\PlayerRenderer.h"
-#include "..\..\HorseRenderer.h"
+#include "../../net/minecraft/client/renderer/entity/player/PlayerRenderer.h"
+#include "../../net/minecraft/client/renderer/entity/HorseRenderer.h"
 
-#include "..\..\HumanoidModel.h"
-#include "..\..\ModelHorse.h"
+#include "../../net/minecraft/client/model/HumanoidModel.h"
+#include "../../net/minecraft/client/model/ModelHorse.h"
 
-#include "..\..\Lighting.h"
-#include "..\..\ModelPart.h"
-#include "..\..\Options.h"
+#include "../../com/mojang/blaze3d/platform/Lighting.h"
+#include "../../net/minecraft/client/model/geom/ModelPart.h"
+#include "../../net/minecraft/client/Options.h"
 
-#include "..\..\..\Minecraft.World\net.minecraft.world.entity.player.h"
-//#include "..\..\..\Minecraft.World\net.minecraft.world.entity.animal.EntityHorse.h"
+#include "../../../Minecraft.World/net/minecraft/world/entity/player.h"
+//#include "../../../Minecraft.World/net/minecraft/util/datafix/fixes/EntityHorse.h"
 
-#include "..\..\MultiplayerLocalPlayer.h"
+#include "../../MultiplayerLocalPlayer.h"
 #include "UI.h"
 #include "UIControl_MinecraftHorse.h"
 

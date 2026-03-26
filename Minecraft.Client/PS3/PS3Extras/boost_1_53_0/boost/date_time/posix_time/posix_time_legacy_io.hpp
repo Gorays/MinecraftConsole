@@ -18,12 +18,12 @@
 #include <iostream>
 #include <string>
 #include <sstream>
-#include "boost/date_time/compiler_config.hpp"
-#include "boost/date_time/gregorian/gregorian.hpp"
-#include "boost/date_time/posix_time/posix_time_duration.hpp"
-#include "boost/date_time/posix_time/ptime.hpp"
-#include "boost/date_time/posix_time/time_period.hpp"
-#include "boost/date_time/time_parsing.hpp"
+#include "../compiler_config.hpp"
+#include "../../icl/gregorian.hpp"
+#include "posix_time_duration.hpp"
+#include "../../icl/ptime.hpp"
+#include "time_period.hpp"
+#include "../time_parsing.hpp"
 
 namespace boost {
 namespace posix_time {

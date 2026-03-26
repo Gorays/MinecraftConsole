@@ -4,11 +4,11 @@
 
 using namespace std;
 
-#include "Packet.h"
+#include "net/minecraft/network/protocol/Packet.h"
 
 #include "stdafx.h"
 #include <iostream>
-#include "PacketListener.h"
+#include "net/minecraft/network/PacketListener.h"
 
 class TradeItemPacket : public Packet, public enable_shared_from_this<TradeItemPacket>
 {

@@ -13,18 +13,18 @@
 #ifndef BOOST_VARIANT_STATIC_VISITOR_HPP
 #define BOOST_VARIANT_STATIC_VISITOR_HPP
 
-#include "boost/config.hpp"
-#include "boost/detail/workaround.hpp"
+#include "detail/config.hpp"
+#include "../test/detail/workaround.hpp"
 
-#include "boost/mpl/if.hpp"
-#include "boost/type_traits/is_base_and_derived.hpp"
+#include "../spirit/home/phoenix/statement/if.hpp"
+#include "../type_traits/is_base_and_derived.hpp"
 
 #if BOOST_WORKAROUND(BOOST_MSVC, < 1300)
 #   include "boost/type_traits/is_same.hpp"
 #endif
 
 // should be the last #include
-#include "boost/type_traits/detail/bool_trait_def.hpp"
+#include "detail/bool_trait_def.hpp"
 
 namespace boost {
 
@@ -92,6 +92,6 @@ BOOST_TT_AUX_BOOL_TRAIT_DEF1(
 
 } // namespace boost
 
-#include "boost/type_traits/detail/bool_trait_undef.hpp"
+#include "detail/bool_trait_undef.hpp"
 
 #endif // BOOST_VARIANT_STATIC_VISITOR_HPP

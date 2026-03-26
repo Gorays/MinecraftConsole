@@ -1,7 +1,7 @@
 // Minecraft.cpp : Defines the entry point for the application.
 //
 
-#include "stdafx.h"
+#include "../stdafx.h"
 
 #ifdef __PS3__
 
@@ -17,13 +17,13 @@ SYS_PROCESS_PARAM(1001, 0x10000);  // thread priority, and stack size
 #include <sysutil/sysutil_gamecontent.h>
 //#include <sysutil/sysutil_screenshot.h>
 
-#include "Leaderboards\PS3LeaderboardManager.h"
-#include "PS3\PS3Extras\PS3Strings.h"
-#include "PS3\PS3Extras\ShutdownManager.h"
+#include "Leaderboards/PS3LeaderboardManager.h"
+#include "PS3Extras/PS3Strings.h"
+#include "../PSVita/PSVitaExtras/ShutdownManager.h"
 #include <sysutil/sysutil_bgmplayback.h>
 #include <sysutil/sysutil_msgdialog.h>
 
-#include "PS3/Network/SonyRemoteStorage_PS3.h"
+#include "Network/SonyRemoteStorage_PS3.h"
 
 // define to use spurs (otherwise SPU threads or raw will be used)
 #define USE_SPURS
@@ -54,49 +54,49 @@ char secureFileId[CELL_SAVEDATA_SECUREFILEID_SIZE] =
 // --wrap malloc --wrap free --wrap memalign --wrap calloc --wrap realloc --wrap reallocalign  --wrap _malloc_init
 
 #if HEAPINSPECTOR_PS3
-#include "HeapInspector\Server\HeapInspectorServer.h"
-#include "HeapInspector\Server\PS3\HeapHooks.hpp"
+#include "PS3Extras/HeapInspector/Server/HeapInspectorServer.h"
+#include "PS3Extras/HeapInspector/Server/PS3/HeapHooks.hpp"
 #endif
 
 #include "PS3_App.h"
-#include "GameConfig\Minecraft.spa.h"
-#include "..\MinecraftServer.h"
-#include "..\LocalPlayer.h"
-#include "..\..\Minecraft.World\ItemInstance.h"
-#include "..\..\Minecraft.World\MapItem.h"
-#include "..\..\Minecraft.World\Recipes.h"
-#include "..\..\Minecraft.World\Recipy.h"
-#include "..\..\Minecraft.World\Language.h"
-#include "..\..\Minecraft.World\StringHelpers.h"
-#include "..\..\Minecraft.World\AABB.h"
-#include "..\..\Minecraft.World\Vec3.h"
-#include "..\..\Minecraft.World\Level.h"
-#include "..\..\Minecraft.World\net.minecraft.world.level.tile.h"
+#include "../Xbox/GameConfig/Minecraft.spa.h"
+#include "../net/minecraft/server/MinecraftServer.h"
+#include "../net/minecraft/client/player/LocalPlayer.h"
+#include "../../Minecraft.World/ItemInstance.h"
+#include "../../Minecraft.World/net/minecraft/world/item/MapItem.h"
+#include "../../Minecraft.World/net/minecraft/world/item/crafting/Recipes.h"
+#include "../../Minecraft.World/net/minecraft/world/item/crafting/Recipy.h"
+#include "../../Minecraft.World/net/minecraft/client/resources/language/Language.h"
+#include "../../Minecraft.World/StringHelpers.h"
+#include "../../Minecraft.World/net/minecraft/world/phys/AABB.h"
+#include "../../Minecraft.World/net/minecraft/world/phys/Vec3.h"
+#include "../../Minecraft.World/net/minecraft/world/level/Level.h"
+#include "../../Minecraft.World/net/minecraft/world/level/tile.h"
 
-#include "..\ClientConnection.h"
-#include "..\User.h"
-#include "..\..\Minecraft.World\Socket.h"
-#include "..\..\Minecraft.World\ThreadName.h"
-#include "..\..\Minecraft.Client\StatsCounter.h"
-#include "..\ConnectScreen.h"
-//#include "Social\SocialManager.h"
-//#include "Leaderboards\LeaderboardManager.h"
-//#include "XUI\XUI_Scene_Container.h"
+#include "../ClientConnection.h"
+#include "../net/minecraft/client/User.h"
+#include "../../Minecraft.World/Socket.h"
+#include "../../Minecraft.World/ThreadName.h"
+#include "../net/minecraft/stats/StatsCounter.h"
+#include "../net/minecraft/client/gui/screens/ConnectScreen.h"
+//#include "../Xbox/Social/SocialManager.h"
+//#include "../Common/Leaderboards/LeaderboardManager.h"
+//#include "../Common/XUI/XUI_Scene_Container.h"
 //#include "NetworkManager.h"
-#include "..\..\Minecraft.Client\Tesselator.h"
-#include "..\Common\Console_Awards_enum.h"
-#include "..\..\Minecraft.Client\Options.h"
-#include "..\GameRenderer.h"
-#include "Sentient\SentientManager.h"
-#include "..\..\Minecraft.World\IntCache.h"
-#include "..\Textures.h"
-#include "Resource.h"
-#include "..\..\Minecraft.World\compression.h"
-#include "..\..\Minecraft.World\OldChunkStorage.h"
-#include "PS3\PS3Extras\EdgeZLib.h"
-#include "C4JThread_SPU.h"
-#include "Common\Network\Sony\SQRNetworkManager.h"
-#include "Common\UI\IUIScene_PauseMenu.h"
+#include "../com/mojang/blaze3d/vertex/Tesselator.h"
+#include "../Common/Console_Awards_enum.h"
+#include "../net/minecraft/client/Options.h"
+#include "../net/minecraft/client/renderer/GameRenderer.h"
+#include "../Xbox/Sentient/SentientManager.h"
+#include "../../Minecraft.World/IntCache.h"
+#include "../net/minecraft/client/renderer/texture/Textures.h"
+#include "../Xbox/Resource.h"
+#include "../../Minecraft.World/compression.h"
+#include "../../Minecraft.World/net/minecraft/world/level/chunk/storage/OldChunkStorage.h"
+#include "PS3Extras/EdgeZLib.h"
+#include "PS3Extras/C4JThread_SPU.h"
+#include "../Common/Network/Sony/SQRNetworkManager.h"
+#include "../Common/UI/IUIScene_PauseMenu.h"
 
 #include <cell/sysmodule.h>
 

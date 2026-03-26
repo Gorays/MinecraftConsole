@@ -11,9 +11,9 @@
 #include <cstddef>
 #include <boost/typeof/typeof.hpp>
 #include <boost/tr1/memory.hpp>
-#include "boost/tr1/unordered_map.hpp"
-#include "boost/tr1/unordered_set.hpp"
-#include "boost/pool/pool_alloc.hpp"
+#include "boost_1_53_0/boost/unordered_map.hpp"
+#include "boost_1_53_0/boost/unordered_set.hpp"
+#include "boost_1_53_0/boost/pool/pool_alloc.hpp"
 #include <boost/mpl/equal_to.hpp>
 
 
@@ -71,7 +71,7 @@ extern Cnullptr nullptr;
 
 
 // #include <math.h>
-// #include "DirectX\DirectXMath.h"
+// #include "DirectX/DirectXMath.h"
 // using namespace DirectX;
 
 #define S_OK 0

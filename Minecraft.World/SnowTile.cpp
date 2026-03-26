@@ -1,7 +1,7 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.h"
+#include "net/minecraft/world/level.h"
 
-#include "net.minecraft.world.item.h"
+#include "net/minecraft/world/item.h"
 #include "SnowTile.h"
 
 SnowTile::SnowTile(int id) : Tile(id, Material::snow)

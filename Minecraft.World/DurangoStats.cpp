@@ -1,27 +1,27 @@
 #include "stdafx.h"
 
-#include "ItemStat.h"
+#include "net/minecraft/world/item/ItemStat.h"
 
-#include "Achievement.h"
-#include "Achievements.h"
+#include "net/minecraft/advancements/Achievement.h"
+#include "net/minecraft/advancements/Achievements.h"
 
-#include "DamageSource.h"
-#include "Player.h"
+#include "net/minecraft/world/damagesource/DamageSource.h"
+#include "net/minecraft/world/entity/player/Player.h"
 #include "ItemInstance.h"
-#include "Tile.h"
-#include "Item.h"
-#include "Level.h"
+#include "net/minecraft/world/level/block/Tile.h"
+#include "net/minecraft/world/item/Item.h"
+#include "net/minecraft/world/level/Level.h"
 
-#include "..\Minecraft.Client\Minecraft.h"
-#include "LevelData.h"
-#include "LevelSettings.h"
+#include "../Minecraft.Client/Minecraft.h"
+#include "net/minecraft/world/level/storage/LevelData.h"
+#include "net/minecraft/world/level/LevelSettings.h"
 
-#include "..\Minecraft.Client\LocalPlayer.h"
-#include "..\Minecraft.Client\MultiPlayerLocalPlayer.h"
+#include "../Minecraft.Client/LocalPlayer.h"
+#include "../Minecraft.Client/MultiPlayerLocalPlayer.h"
 
-#include "EntityIO.h"
+#include "net/minecraft/world/entity/EntityIO.h"
 
-#include "..\Minecraft.Client\Durango\ServiceConfig\Events-XBLA.8-149E11AEEvents.h"
+#include "../Minecraft.Client/Durango/ServiceConfig/Events-XBLA.8-149E11AEEvents.h"
 
 #include "DurangoStats.h"
 

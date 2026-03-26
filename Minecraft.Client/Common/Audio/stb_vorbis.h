@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 // Ogg Vorbis audio decoder - v1.22 - public domain
 // http://nothings.org/stb_vorbis/
 //

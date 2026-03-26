@@ -9,16 +9,16 @@
 #ifndef BOOST_VARIANT_DETAIL_HAS_NOTHROW_MOVE_HPP_INCLUDED
 #define BOOST_VARIANT_DETAIL_HAS_NOTHROW_MOVE_HPP_INCLUDED
 
-#include "boost/config.hpp" // for STATIC_CONSTANT
-#include "boost/variant/detail/has_trivial_move.hpp"
-#include "boost/type_traits/has_nothrow_copy.hpp"
-#include "boost/type_traits/has_nothrow_assign.hpp"
+#include "config.hpp" // for STATIC_CONSTANT
+#include "has_trivial_move.hpp"
+#include "../../type_traits/has_nothrow_copy.hpp"
+#include "../../type_traits/has_nothrow_assign.hpp"
 
-#include "boost/mpl/and.hpp"
-#include "boost/mpl/or.hpp"
+#include "../../preprocessor/logical/and.hpp"
+#include "../../preprocessor/logical/or.hpp"
 
 // should be the last #include
-#include "boost/variant/detail/bool_trait_def.hpp"
+#include "bool_trait_def.hpp"
 
 namespace boost {
 namespace detail { namespace variant {
@@ -101,6 +101,6 @@ BOOST_VARIANT_TT_AUX_TRAIT_SUFFIX(1,::boost::detail::variant::has_nothrow_move_a
 
 } // namespace boost
 
-#include "boost/variant/detail/bool_trait_undef.hpp"
+#include "bool_trait_undef.hpp"
 
 #endif // BOOST_VARIANT_DETAIL_HAS_NOTHROW_MOVE_HPP_INCLUDED

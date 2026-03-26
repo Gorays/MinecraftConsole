@@ -1,5 +1,5 @@
 #pragma once
-#include "..\Minecraft.World\MapItem.h"
+#include "../Minecraft.World/net/minecraft/world/item/MapItem.h"
 class Options;
 class Font;
 class Textures;

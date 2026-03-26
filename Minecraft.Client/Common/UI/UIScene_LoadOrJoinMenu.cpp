@@ -1,22 +1,22 @@
-#include "stdafx.h"
+#include "../../stdafx.h"
 #include "UI.h"
 #include "UIScene_LoadOrJoinMenu.h"
 
-#include "..\..\..\Minecraft.World\StringHelpers.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.item.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.level.h"
-#include "..\..\..\Minecraft.World\net.minecraft.world.level.chunk.storage.h"
-#include "..\..\..\Minecraft.World\ConsoleSaveFile.h"
-#include "..\..\..\Minecraft.World\ConsoleSaveFileOriginal.h"
-#include "..\..\ProgressRenderer.h"
-#include "..\..\MinecraftServer.h"
-#include "..\..\TexturePackRepository.h"
-#include "..\..\TexturePack.h"
-#include "..\Network\SessionInfo.h"
+#include "../../../Minecraft.World/StringHelpers.h"
+#include "../../../Minecraft.World/net/minecraft/world/item.h"
+#include "../../../Minecraft.World/net/minecraft/world/level.h"
+#include "../../../Minecraft.World/net/minecraft/world/level/storage.h"
+#include "../../../Minecraft.World/ConsoleSaveFile.h"
+#include "../../../Minecraft.World/ConsoleSaveFileOriginal.h"
+#include "../../net/minecraft/client/gui/screens/ProgressRenderer.h"
+#include "../../net/minecraft/server/MinecraftServer.h"
+#include "../../TexturePackRepository.h"
+#include "../../TexturePack.h"
+#include "../Network/SessionInfo.h"
 #if defined(__PS3__) || defined(__ORBIS__) || defined(__PSVITA__)
-#include "Common\Network\Sony\SonyHttp.h"
-#include "Common\Network\Sony\SonyRemoteStorage.h"
-#include "DLCTexturePack.h"
+#include "../Network/Sony/SonyHttp.h"
+#include "../Network/Sony/SonyRemoteStorage.h"
+#include "../../DLCTexturePack.h"
 #endif
 #if defined(__ORBIS__) || defined(__PSVITA__)
 #include <ces.h>
@@ -26,8 +26,8 @@
 #endif
 
 #ifdef _WINDOWS64
-#include "..\..\..\Minecraft.World\NbtIo.h"
-#include "..\..\..\Minecraft.World\compression.h"
+#include "../../../Minecraft.World/net/minecraft/nbt/NbtIo.h"
+#include "../../../Minecraft.World/compression.h"
 
 static wstring ReadLevelNameFromSaveFile(const wstring& filePath)
 {

@@ -9,7 +9,7 @@
  * $Date: 2008-02-27 12:00:24 -0800 (Wed, 27 Feb 2008) $
  */
 
-#include "boost/date_time/c_time.hpp"
+#include "c_time.hpp"
 
 
 namespace boost {

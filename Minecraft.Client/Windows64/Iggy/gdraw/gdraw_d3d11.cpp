@@ -1,4 +1,4 @@
-#include "stdafx.h" // 4J
+#include "../../../stdafx.h" // 4J
 
 // gdraw_d3d11.cpp - author: Fabian Giesen - copyright 2011 RAD Game Tools
 //
@@ -36,8 +36,8 @@
 
 #include <windows.h>
 #include <d3d11.h>
-#include "gdraw.h"
-#include "iggy.h"
+#include "../include/gdraw.h"
+#include "../include/iggy.h"
 #include <string.h>
 #include <math.h>
 

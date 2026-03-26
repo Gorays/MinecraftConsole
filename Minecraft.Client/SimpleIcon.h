@@ -1,7 +1,7 @@
 #pragma once
 using namespace std;
 
-#include "StitchedTexture.h"
+#include "net/minecraft/client/renderer/texture/StitchedTexture.h"
 
 // 4J Added this class to store the uv data that we have pre-calculated and loaded from a file
 class SimpleIcon : public StitchedTexture

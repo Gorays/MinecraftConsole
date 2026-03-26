@@ -1,7 +1,7 @@
 #include "stdafx.h"
-#include "net.minecraft.world.level.chunk.storage.h"
+#include "net/minecraft/world/level/storage.h"
 #include "MemoryLevelStorage.h"
-#include "LevelSummary.h"
+#include "net/minecraft/world/level/storage/LevelSummary.h"
 #include "MemoryLevelStorageSource.h"
 
 MemoryLevelStorageSource::MemoryLevelStorageSource()
