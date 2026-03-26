@@ -653,7 +653,7 @@ shared_ptr<Packet> TrackedEntity::getAddEntityPacket()
 
 		PlayerUID xuid = INVALID_XUID;
 		PlayerUID OnlineXuid = INVALID_XUID;
-		// do not pass xuid/onlinxuid to clients
+		// do not pass xuid/onlinexuid to clients
 		//if( player != nullptr )
 		//{
 		//	xuid = player->getXuid();
