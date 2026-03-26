@@ -504,7 +504,14 @@ void PlayerConnection::handlePlayerAction(shared_ptr<PlayerActionPacket> packet)
 				if (cancelled)
 					return;
 				player->inventory->removeItem(player->inventory->selected, 1);
-				player->drop(std::make_shared<ItemInstance>(outId, outCount, outAux));
+				// oops
+				// fix enchants disappearing
+				shared_ptr<ItemInstance> dropItem = (outId == selected->id)
+					? selected->copy()
+					: std::make_shared<ItemInstance>(outId, outCount, outAux);
+				dropItem->count = outCount;
+				if (outAux != selected->getAuxValue()) dropItem->setAuxValue(outAux);
+				player->drop(dropItem);
 				return;
 			}
 		}
@@ -526,7 +533,12 @@ void PlayerConnection::handlePlayerAction(shared_ptr<PlayerActionPacket> packet)
 				if (cancelled)
 					return;
 				player->inventory->removeItem(player->inventory->selected, selected->count);
-				player->drop(std::make_shared<ItemInstance>(outId, outCount, outAux));
+				shared_ptr<ItemInstance> dropItem = (outId == selected->id)
+					? selected->copy()
+					: std::make_shared<ItemInstance>(outId, outCount, outAux);
+				dropItem->count = outCount;
+				if (outAux != selected->getAuxValue()) dropItem->setAuxValue(outAux);
+				player->drop(dropItem);
 				return;
 			}
 		}
