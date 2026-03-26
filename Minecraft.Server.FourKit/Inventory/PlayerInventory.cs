@@ -44,6 +44,7 @@ public class PlayerInventory : Inventory
             int id = buf[i * 3];
             int count = buf[i * 3 + 1];
             int aux = buf[i * 3 + 2];
+            _items[i]?.UnbindFromInventory();
             if (id > 0 && count > 0)
             {
                 var stack = new ItemStack(id, count, (short)aux);
@@ -51,6 +52,7 @@ public class PlayerInventory : Inventory
                 if (meta != null)
                     stack.setItemMetaInternal(meta);
                 _items[i] = stack;
+                stack.BindToInventory(this, i);
             }
             else
             {

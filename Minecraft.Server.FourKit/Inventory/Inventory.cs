@@ -51,10 +51,16 @@ public class Inventory : IEnumerable<ItemStack>
             int id = buf[i * 3];
             int count = buf[i * 3 + 1];
             int aux = buf[i * 3 + 2];
+            _items[i]?.UnbindFromInventory();
             if (id > 0 && count > 0)
+            {
                 _items[i] = new ItemStack(id, count, (short)aux);
+                _items[i]!.BindToInventory(this, i);
+            }
             else
+            {
                 _items[i] = null;
+            }
         }
     }
 
@@ -79,7 +85,9 @@ public class Inventory : IEnumerable<ItemStack>
     {
         EnsureSynced();
         if (index < 0 || index >= _items.Length) return null;
-        return _items[index];
+        var item = _items[index];
+        item?.BindToInventory(this, index);
+        return item;
     }
 
     /// <summary>
@@ -91,6 +99,12 @@ public class Inventory : IEnumerable<ItemStack>
     {
         if (index >= 0 && index < _items.Length)
         {
+            var old = _items[index];
+            if (old != item)
+            {
+                old?.UnbindFromInventory();
+                item?.BindToInventory(this, index);
+            }
             _items[index] = item;
             _slotModifiedByPlugin = true;
         }
@@ -569,6 +583,9 @@ public class Inventory : IEnumerable<ItemStack>
     {
         for (int i = start; i < _items.Length; i++)
             if (_items[i] != null)
+            {
+                _items[i]!.BindToInventory(this, i);
                 yield return _items[i]!;
+            }
     }
 }
