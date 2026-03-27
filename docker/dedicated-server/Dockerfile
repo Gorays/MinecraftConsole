@@ -52,8 +52,6 @@ RUN echo "mclce ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/mclce \
 
 USER mclce
 
-WORKDIR /srv/mc
-
 # ownership
 RUN sudo chmod 0755 /srv/mc && \
     sudo chmod 0755 /srv/persist && \
@@ -70,5 +68,7 @@ COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod 0755 /usr/local/bin/entrypoint.sh \
     && mkdir -p /var/opt/wineprefix64 /srv/mc \
     && test -f /srv/mc/Minecraft.Server.exe
+
+WORKDIR /srv/mc
 
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]
