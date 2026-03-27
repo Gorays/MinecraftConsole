@@ -53,9 +53,7 @@ RUN echo "mclce ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/mclce \
 USER mclce
 
 # ownership
-RUN sudo chmod 0755 /srv/mc && \
-    sudo chmod 0755 /srv/persist && \
-    sudo chmod 0755 /var/opt/wineprefix64
+RUN mkdir -p /srv/mc && sudo chmod 0755 /srv/mc
 
 # latest server build
 RUN curl -Lo /tmp/LCEServerWindows64.zip \
