@@ -43,6 +43,7 @@ if [ ! -f "$SERVER_EXE" ]; then
 fi
 
 mkdir -p "${PERSIST_DIR}"
+chmod 0755 "${PERSIST_DIR}" 
 
 # created because it is not implemented on the server side
 mkdir -p "${PERSIST_DIR}/GameHDD"
