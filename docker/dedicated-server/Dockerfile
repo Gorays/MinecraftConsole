@@ -4,6 +4,11 @@ ARG DEBIAN_FRONTEND=noninteractive
 # basically, it only works with a Release build.(libs are not included in Debug build)
 ARG MC_RUNTIME_DIR=srv/mc
 
+ENV PROTONPATH=GE-Proton
+ENV PROTON_ENABLE_WAYLAND=1
+ENV WINEARCH=win64
+ENV WINEPREFIX=/var/opt/wineprefix64
+
 RUN dpkg --add-architecture i386 \
     && apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -37,12 +42,17 @@ RUN set -eux; \
     apt-get install -y /tmp/umu-launcher.deb; \
     rm -f /tmp/umu-launcher.deb;
 
-ENV PROTONPATH=GE-Proton
-ENV PROTON_ENABLE_WAYLAND=1
-ENV WINEARCH=win64
-ENV WINEPREFIX=/var/opt/wineprefix64
+# Create user
+RUN useradd -m -s /bin/bash mclce
 
-WORKDIR /srv/mc
+# Give maxima sudo without password
+RUN echo "maxima ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/mclce \
+ && chmod 0440 /etc/sudoers.d/mclce
+
+USER mclce
+
+# games dir
+RUN sudo chmod 0755 /srv/mc
 
 # latest server build
 RUN curl -Lo /tmp/LCEServerWindows64.zip \
@@ -55,5 +65,7 @@ COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod 0755 /usr/local/bin/entrypoint.sh \
     && mkdir -p /var/opt/wineprefix64 /srv/mc \
     && test -f /srv/mc/Minecraft.Server.exe
+
+WORKDIR /srv/mc
 
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]
