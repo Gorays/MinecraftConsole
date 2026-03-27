@@ -47,14 +47,15 @@ RUN set -eux; \
 RUN useradd -m -s /bin/bash mclce
 
 # Give sudo without password
-RUN echo "maxima ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/mclce \
+RUN echo "mclce ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/mclce \
  && chmod 0440 /etc/sudoers.d/mclce
 
 USER mclce
 
-# games dir
+# ownership
 RUN sudo chmod 0755 /srv/mc && \
-    sudo chmod 0755 /srv/persist
+    sudo chmod 0755 /srv/persist && \
+    sudo chmod 0755 /var/opt/wineprefix64
 
 # latest server build
 RUN curl -Lo /tmp/LCEServerWindows64.zip \
