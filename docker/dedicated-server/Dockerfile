@@ -52,7 +52,8 @@ RUN echo "maxima ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/mclce \
 USER mclce
 
 # games dir
-RUN sudo chmod 0755 /srv/mc
+RUN sudo chmod 0755 /srv/mc && \
+    sudo chmod 0755 /srv/persist
 
 # latest server build
 RUN curl -Lo /tmp/LCEServerWindows64.zip \
