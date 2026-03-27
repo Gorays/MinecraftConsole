@@ -67,4 +67,4 @@ args=(
 )
 
 echo "[info] Starting ${SERVER_EXE} on ${SERVER_BIND_IP}:${SERVER_PORT}"
-exec wlheadless-run -c cage -- "${SERVER_EXE}" "${args[@]}"
+exec wlheadless-run -c cage -- umu-run "${SERVER_EXE}" "${args[@]}"
