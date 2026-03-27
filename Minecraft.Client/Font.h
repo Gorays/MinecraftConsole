@@ -93,6 +93,15 @@ public:
 	void setEnforceUnicodeSheet(bool enforceUnicodeSheet);
 	void setBidirectional(bool bidirectional);
 
+	int getCols() const { return m_cols; }
+	int getRows() const { return m_rows; }
+	int getCharWidth() const { return m_charWidth; }
+	int getCharHeight() const { return m_charHeight; }
+	ResourceLocation* getTextureLocation() const { return m_textureLocation; }
+	Textures* getTextures() const { return textures; }
+	wchar_t mapChar(wchar_t c) { return (wchar_t)MapCharacter(c); }
+	int getCharPixelWidth(wchar_t c) const { return charWidths[(int)(unsigned short)c]; }
+
 	// 4J-PB - check for invalid player name - Japanese local name
 	bool AllCharactersValid(const wstring &str);
 };

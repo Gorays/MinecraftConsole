@@ -1,4 +1,5 @@
 #pragma once
+#include <unordered_map>
 #include <unordered_set>
 #include "..\Minecraft.World\net.minecraft.network.h"
 class Minecraft;
@@ -6,6 +7,8 @@ class MultiPlayerLevel;
 class SavedDataStorage;
 class Socket;
 class MultiplayerLocalPlayer;
+class AuthSchemePacket;
+class AuthResultPacket;
 
 class ClientConnection : public PacketListener
 {
@@ -14,6 +17,7 @@ private:
 	{
 		eCCPreLoginSent = 0,
 		eCCPreLoginReceived,
+		eCCAuthWaiting,
 		eCCLoginSent,
 		eCCLoginReceived,
 		eCCConnected
@@ -48,6 +52,7 @@ private:
 
 	std::unordered_set<int> m_trackedEntityIds;
 	std::unordered_set<int64_t> m_visibleChunks;
+	std::unordered_map<int, BYTE> m_pendingRemotePlayerSmallIds;
 
 	static int64_t chunkKey(int x, int z) { return ((int64_t)x << 32) | ((int64_t)z & 0xFFFFFFFF); }
 
@@ -55,6 +60,9 @@ private:
 	bool shouldProcessForEntity(int entityId) const;
 	bool shouldProcessForPosition(int blockX, int blockZ) const;
 	bool anyOtherConnectionHasChunk(int x, int z) const;
+#ifdef _WINDOWS64
+	bool ensureRemoteNetworkPlayer(BYTE smallId, const std::wstring *playerName, PlayerUID xuid);
+#endif
 
 public:
 	bool isTrackingEntity(int entityId) const { return m_trackedEntityIds.count(entityId) > 0; }
@@ -163,6 +171,16 @@ public:
     virtual void handleSetPlayerTeamPacket(shared_ptr<SetPlayerTeamPacket> packet);
     virtual void handleParticleEvent(shared_ptr<LevelParticlesPacket> packet);
 	virtual void handleUpdateAttributes(shared_ptr<UpdateAttributesPacket> packet);
+
+	// fuck ass shit to make the skins work waaah waaah waah
+	virtual void handleAuthScheme(shared_ptr<AuthSchemePacket> packet);
+	virtual void handleAuthResult(shared_ptr<AuthResultPacket> packet);
+private:
+	void sendLoginPacketAfterAuth();
+	std::wstring m_authAssignedUuid;
+	std::wstring m_authAssignedUsername;
+	std::wstring m_authSkinKey;
+	DWORD m_preLoginUgcPlayersVersion = 0;
 
 private:
 	// 4J: Entity link packet deferred

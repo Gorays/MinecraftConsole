@@ -58,6 +58,12 @@
 #ifdef _WINDOWS64
 #include "Xbox\Network\NetworkPlayerXbox.h"
 #include "Common\Network\PlatformNetworkManagerStub.h"
+#include "..\newauth\include\newauth.h"
+#include "..\newauth\include\newauthManager.h"
+#include "..\Minecraft.World\AuthSchemePacket.h"
+#include "..\Minecraft.World\AuthResponsePacket.h"
+#include "..\Minecraft.World\AuthResultPacket.h"
+#include "..\Minecraft.World\GameUUID.h"
 #endif
 
 
@@ -368,6 +374,14 @@ void ClientConnection::handleLogin(shared_ptr<LoginPacket> packet)
 		minecraft->player->setCustomSkin( app.GetPlayerSkinId(m_userIndex) );
 		minecraft->player->setCustomCape( app.GetPlayerCapeId(m_userIndex) );
 
+#ifdef _WINDOWS64
+		// gives me a skin.
+		if (!m_authSkinKey.empty() && app.IsFileInMemoryTextures(m_authSkinKey))
+		{
+			minecraft->player->customTextureUrl = m_authSkinKey;
+			app.DebugPrintf("Auth: Applied MS skin '%ls' to local player\n", m_authSkinKey.c_str());
+		}
+#endif
 
 		minecraft->createPrimaryLocalPlayer(ProfileManager.GetPrimaryPad());
 
@@ -751,6 +765,45 @@ void ClientConnection::handleAddEntity(shared_ptr<AddEntityPacket> packet)
 	}
 }
 
+#ifdef _WINDOWS64
+bool ClientConnection::ensureRemoteNetworkPlayer(BYTE smallId, const std::wstring *playerName, PlayerUID xuid)
+{
+	if (smallId >= MINECRAFT_NET_MAX_PLAYERS)
+		return false;
+
+	extern CPlatformNetworkManagerStub* g_pPlatformNetworkManager;
+	if (g_pPlatformNetworkManager == nullptr)
+		return false;
+
+	INetworkPlayer *networkPlayer = g_NetworkManager.GetPlayerBySmallId(smallId);
+	IQNetPlayer *qnetPlayer = nullptr;
+	if (networkPlayer != nullptr)
+	{
+		qnetPlayer = static_cast<NetworkPlayerXbox *>(networkPlayer)->GetQNetPlayer();
+	}
+
+	if (qnetPlayer == nullptr)
+	{
+		qnetPlayer = &IQNet::m_player[smallId];
+		extern void Win64_SetupRemoteQNetPlayer(IQNetPlayer * player, BYTE smallId, bool isHost, bool isLocal);
+		Win64_SetupRemoteQNetPlayer(qnetPlayer, smallId, false, false);
+		g_pPlatformNetworkManager->NotifyPlayerJoined(qnetPlayer);
+	}
+
+	if (playerName != nullptr && !playerName->empty())
+	{
+		wcsncpy_s(qnetPlayer->m_gamertag, 32, playerName->c_str(), _TRUNCATE);
+	}
+
+	if (xuid != INVALID_XUID)
+	{
+		qnetPlayer->m_resolvedXuid = xuid;
+	}
+
+	return true;
+}
+#endif
+
 void ClientConnection::handleAddExperienceOrb(shared_ptr<AddExperienceOrbPacket> packet)
 {
 	shared_ptr<Entity> e = std::make_shared<ExperienceOrb>(level, packet->x / 32.0, packet->y / 32.0, packet->z / 32.0, packet->value);
@@ -882,6 +935,15 @@ void ClientConnection::handleAddPlayer(shared_ptr<AddPlayerPacket> packet)
 
 #ifdef _WINDOWS64
 	{
+		BYTE pendingSmallId = 0xFF;
+		auto pendingInfo = m_pendingRemotePlayerSmallIds.find(packet->id);
+		if (pendingInfo != m_pendingRemotePlayerSmallIds.end())
+		{
+			pendingSmallId = pendingInfo->second;
+			ensureRemoteNetworkPlayer(pendingSmallId, &packet->name, player->getXuid());
+			m_pendingRemotePlayerSmallIds.erase(pendingInfo);
+		}
+
 		IQNetPlayer* matchedQNetPlayer = nullptr;
 		PlayerUID pktXuid = player->getXuid();
 		const PlayerUID WIN64_XUID_BASE = (PlayerUID)0xe000d45248242f2e;
@@ -890,6 +952,16 @@ void ClientConnection::handleAddPlayer(shared_ptr<AddPlayerPacket> packet)
 		{
 			BYTE smallId = (BYTE)(pktXuid - WIN64_XUID_BASE);
 			INetworkPlayer* np = g_NetworkManager.GetPlayerBySmallId(smallId);
+			if (np != nullptr)
+			{
+				NetworkPlayerXbox* npx = (NetworkPlayerXbox*)np;
+				matchedQNetPlayer = npx->GetQNetPlayer();
+			}
+		}
+
+		if (matchedQNetPlayer == nullptr && pendingSmallId != 0xFF)
+		{
+			INetworkPlayer* np = g_NetworkManager.GetPlayerBySmallId(pendingSmallId);
 			if (np != nullptr)
 			{
 				NetworkPlayerXbox* npx = (NetworkPlayerXbox*)np;
@@ -1087,6 +1159,8 @@ void ClientConnection::handleRemoveEntity(shared_ptr<RemoveEntitiesPacket> packe
 	{
 		for (int i = 0; i < packet->ids.length; i++)
 		{
+			m_pendingRemotePlayerSmallIds.erase(packet->ids[i]);
+
 			shared_ptr<Entity> entity = getEntity(packet->ids[i]);
 			if (entity != nullptr && entity->GetType() == eTYPE_PLAYER)
 			{
@@ -2004,8 +2078,15 @@ void ClientConnection::handlePreLogin(shared_ptr<PreLoginPacket> packet)
 	// 4J - Check that we can play with all the players already in the game who have Friends-Only UGC set
 	BOOL canPlay = TRUE;
 	BOOL canPlayLocal = TRUE;
+#ifdef _WINDOWS64
+	// yes, this looks wrong, but on Win64 we don't have the API to check friends of friends, so just assume that there -
+	// - is at least one friend and that we are friends with the host. fuck xbl. we can remedy this with discord in the future or some shit -- mattsumi
+	BOOL isAtLeastOneFriend = TRUE;
+	BOOL isFriendsWithHost = TRUE;
+#else
 	BOOL isAtLeastOneFriend = g_NetworkManager.IsHost();
 	BOOL isFriendsWithHost = TRUE;
+#endif
 	BOOL cantPlayContentRestricted = FALSE;
 
 	if(!g_NetworkManager.IsHost())
@@ -2443,8 +2524,14 @@ void ClientConnection::handlePreLogin(shared_ptr<PreLoginPacket> packet)
 		}
 		BOOL allAllowed, friendsAllowed;
 		ProfileManager.AllowedPlayerCreatedContent(m_userIndex,true,&allAllowed,&friendsAllowed);
+
+#ifdef _WINDOWS64
+		// Save ugcPlayersVersion for the deferred LoginPacket sent after auth handshake
+		m_preLoginUgcPlayersVersion = packet->m_ugcPlayersVersion;
+#else
 		send(std::make_shared<LoginPacket>(minecraft->user->name, SharedConstants::NETWORK_PROTOCOL_VERSION, offlineXUID, onlineXUID, (allAllowed != TRUE && friendsAllowed == TRUE),
                                            packet->m_ugcPlayersVersion, app.GetPlayerSkinId(m_userIndex), app.GetPlayerCapeId(m_userIndex), ProfileManager.IsGuest(m_userIndex)));
+#endif
 
 		if(!g_NetworkManager.IsHost() )
 		{
@@ -3556,9 +3643,31 @@ bool ClientConnection::isServerPacketListener()
 
 void ClientConnection::handlePlayerInfo(shared_ptr<PlayerInfoPacket> packet)
 {
-	unsigned int startingPrivileges = app.GetPlayerPrivileges(packet->m_networkSmallId);
+	BYTE networkSmallId = static_cast<BYTE>(packet->m_networkSmallId);
+	unsigned int startingPrivileges = app.GetPlayerPrivileges(networkSmallId);
 
-	INetworkPlayer *networkPlayer = g_NetworkManager.GetPlayerBySmallId(packet->m_networkSmallId);
+	INetworkPlayer *networkPlayer = g_NetworkManager.GetPlayerBySmallId(networkSmallId);
+
+#ifdef _WINDOWS64
+	if (networkPlayer == nullptr && packet->m_entityId >= 0)
+	{
+		shared_ptr<Entity> entity = getEntity(packet->m_entityId);
+		if (entity != nullptr && entity->instanceof(eTYPE_PLAYER))
+		{
+			shared_ptr<Player> player = dynamic_pointer_cast<Player>(entity);
+			if (player != nullptr)
+			{
+				std::wstring playerName = player->getName();
+				ensureRemoteNetworkPlayer(networkSmallId, &playerName, player->getXuid());
+				networkPlayer = g_NetworkManager.GetPlayerBySmallId(networkSmallId);
+			}
+		}
+		else
+		{
+			m_pendingRemotePlayerSmallIds[packet->m_entityId] = networkSmallId;
+		}
+	}
+#endif
 
 	if(networkPlayer != nullptr && networkPlayer->IsHost())
 	{
@@ -3568,7 +3677,7 @@ void ClientConnection::handlePlayerInfo(shared_ptr<PlayerInfoPacket> packet)
 	}
 
 	// 4J Stu - Repurposed this packet for player info that we want
-	app.UpdatePlayerInfo(packet->m_networkSmallId, packet->m_playerColourIndex, packet->m_playerPrivileges);
+	app.UpdatePlayerInfo(networkSmallId, packet->m_playerColourIndex, packet->m_playerPrivileges);
 
 	shared_ptr<Entity> entity = getEntity(packet->m_entityId);
 	if(entity != nullptr && entity->instanceof(eTYPE_PLAYER))
@@ -4129,3 +4238,301 @@ ClientConnection::DeferredEntityLinkPacket::DeferredEntityLinkPacket(shared_ptr<
 	m_recievedTick = GetTickCount();
 	m_packet = packet;
 }
+
+#ifdef _WINDOWS64
+void ClientConnection::handleAuthScheme(shared_ptr<AuthSchemePacket> packet)
+{
+	app.DebugPrintf("Auth: Received AuthSchemePacket with %d scheme(s)\n", (int)packet->schemes.size());
+
+	newauthManager& authMgr = newauthManager::Get();
+	std::string serverId(packet->serverId.begin(), packet->serverId.end());
+	wstring chosenScheme;
+	bool isElyby = false;
+	bool offlineAvailable = false;
+	bool wantsOnlineAuth = false;
+	for (const auto& scheme : packet->schemes)
+	{
+		if (scheme == L"offline")
+			offlineAvailable = true;
+	}
+
+	if (!g_NetworkManager.IsHost())
+	{
+		auto accounts = authMgr.GetJavaAccounts();
+		int activeIdx = authMgr.GetActiveJavaAccountIndex();
+		if (activeIdx >= 0 && activeIdx < (int)accounts.size())
+		{
+			bool acctIsOffline = accounts[activeIdx].isOffline || accounts[activeIdx].authProvider == "offline";
+			bool acctIsElyby = (accounts[activeIdx].authProvider == "elyby");
+			for (const auto& scheme : packet->schemes)
+			{
+				if (scheme == L"mojang" && !acctIsOffline && !acctIsElyby)
+				{
+					chosenScheme = L"mojang";
+					wantsOnlineAuth = true;
+					break;
+				}
+				else if (scheme == L"elyby" && !acctIsOffline && acctIsElyby)
+				{
+					chosenScheme = L"elyby";
+					isElyby = true;
+					wantsOnlineAuth = true;
+					break;
+				}
+			}
+		}
+	}
+
+	if (chosenScheme.empty() && offlineAvailable)
+	{
+		chosenScheme = L"offline";
+	}
+
+	if (chosenScheme.empty())
+	{
+		app.DebugPrintf("Auth: No compatible scheme found, disconnecting\n");
+		app.SetDisconnectReason(DisconnectPacket::eDisconnect_AuthFailed);
+		app.SetAction(ProfileManager.GetPrimaryPad(), eAppAction_ExitWorld, (void*)TRUE);
+		return;
+	}
+
+	std::string chosenStr(chosenScheme.begin(), chosenScheme.end());
+	app.DebugPrintf("Auth: Chose scheme '%s'\n", chosenStr.c_str());
+
+	if (chosenScheme == L"offline")
+	{
+		newauth::JavaSession session = authMgr.GetSlotSession((int)m_userIndex);
+		wstring uuid, username;
+		if (!session.uuid.empty())
+		{
+			uuid = wstring(session.uuid.begin(), session.uuid.end());
+			username = wstring(session.username.begin(), session.username.end());
+		}
+		else
+		{
+			auto accounts = authMgr.GetJavaAccounts();
+			int activeIdx = authMgr.GetActiveJavaAccountIndex();
+			if (activeIdx >= 0 && activeIdx < (int)accounts.size() && !accounts[activeIdx].uuid.empty())
+			{
+				const auto& acct = accounts[activeIdx];
+				uuid = wstring(acct.uuid.begin(), acct.uuid.end());
+				username = wstring(acct.username.begin(), acct.username.end());
+			}
+			else
+			{
+				username = minecraft->user->name;
+				std::string narrowName(username.begin(), username.end());
+				std::string offUuid = GameUUID::generateOffline(narrowName).toDashed();
+				uuid = wstring(offUuid.begin(), offUuid.end());
+			}
+		}
+		send(std::make_shared<AuthResponsePacket>(L"offline", uuid, username));
+		return;
+	}
+	newauth::JavaSession session = authMgr.GetSlotSession((int)m_userIndex);
+	if (wantsOnlineAuth && (session.accessToken.empty() || session.uuid.empty() || session.username.empty()))
+	{
+		app.DebugPrintf("Auth: Waiting for slot %d online session to become ready\n", (int)m_userIndex);
+		authMgr.WaitForSlotReady((int)m_userIndex, 5000);
+		session = authMgr.GetSlotSession((int)m_userIndex);
+		if ((session.accessToken.empty() || session.uuid.empty() || session.username.empty()) && m_userIndex != 0)
+		{
+			app.DebugPrintf("Auth: Slot %d session still empty, retrying with primary slot session\n", (int)m_userIndex);
+			authMgr.WaitForSlotReady(0, 5000);
+			session = authMgr.GetSlotSession(0);
+		}
+	}
+
+	if (session.accessToken.empty() || session.uuid.empty() || session.username.empty())
+	{
+		app.DebugPrintf("Auth: Online session unavailable for chosen scheme '%s'\n", chosenStr.c_str());
+		if (offlineAvailable)
+		{
+			app.DebugPrintf("Auth: Falling back to offline scheme because no online session is available\n");
+			wstring fbUsername = minecraft->user->name;
+			std::string narrowName(fbUsername.begin(), fbUsername.end());
+			std::string offUuid = GameUUID::generateOffline(narrowName).toDashed();
+			wstring fbUuid(offUuid.begin(), offUuid.end());
+			send(std::make_shared<AuthResponsePacket>(L"offline", fbUuid, fbUsername));
+			return;
+		}
+		app.SetDisconnectReason(DisconnectPacket::eDisconnect_AuthFailed);
+		app.SetAction(ProfileManager.GetPrimaryPad(), eAppAction_ExitWorld, (void*)TRUE);
+		return;
+	}
+
+	std::string token = session.accessToken;
+	std::string uuid = session.uuid;
+	std::string undashedUuid = newauth::UndashUuid(uuid);
+
+	std::string joinError;
+	bool joinOk = false;
+	if (isElyby)
+		joinOk = newauth::ElybyJoinServer(token, undashedUuid, serverId, joinError);
+	else
+		joinOk = newauth::JoinServer(token, undashedUuid, serverId, joinError);
+
+	if (!joinOk)
+	{
+		app.DebugPrintf("Auth: JoinServer failed: %s\n", joinError.c_str());
+		if (offlineAvailable)
+		{
+			app.DebugPrintf("Auth: Falling back to offline scheme\n");
+			newauth::JavaSession fallbackSession = authMgr.GetSlotSession((int)m_userIndex);
+			wstring fbUuid, fbUsername;
+			if (!fallbackSession.uuid.empty())
+			{
+				fbUuid = wstring(fallbackSession.uuid.begin(), fallbackSession.uuid.end());
+				fbUsername = wstring(fallbackSession.username.begin(), fallbackSession.username.end());
+			}
+			else
+			{
+				fbUsername = minecraft->user->name;
+				std::string narrowName(fbUsername.begin(), fbUsername.end());
+				std::string offUuid = GameUUID::generateOffline(narrowName).toDashed();
+				fbUuid = wstring(offUuid.begin(), offUuid.end());
+			}
+			send(std::make_shared<AuthResponsePacket>(L"offline", fbUuid, fbUsername));
+			return;
+		}
+		app.SetDisconnectReason(DisconnectPacket::eDisconnect_AuthFailed);
+		app.SetAction(ProfileManager.GetPrimaryPad(), eAppAction_ExitWorld, (void*)TRUE);
+		return;
+	}
+	std::string dashedUuid = newauth::DashUuid(uuid);
+	wstring wUuid(dashedUuid.begin(), dashedUuid.end());
+	wstring wUsername(session.username.begin(), session.username.end());
+
+	send(std::make_shared<AuthResponsePacket>(chosenScheme, wUuid, wUsername));
+	app.DebugPrintf("Auth: Sent AuthResponsePacket\n");
+}
+
+void ClientConnection::handleAuthResult(shared_ptr<AuthResultPacket> packet)
+{
+	if (!packet->success)
+	{
+		std::wstring errMsg = packet->errorMessage;
+		app.DebugPrintf("Auth: Server rejected authentication: %ls\n", errMsg.c_str());
+		app.SetDisconnectReason(DisconnectPacket::eDisconnect_AuthFailed);
+		app.SetAction(ProfileManager.GetPrimaryPad(), eAppAction_ExitWorld, (void*)TRUE);
+		return;
+	}
+
+	m_authAssignedUuid = packet->assignedUuid;
+	m_authAssignedUsername = packet->assignedUsername;
+
+	if (!m_authAssignedUsername.empty())
+	{
+		minecraft->user->name = m_authAssignedUsername;
+		extern char g_Win64Username[17];
+		extern wchar_t g_Win64UsernameW[17];
+		wcsncpy_s(g_Win64UsernameW, 17, m_authAssignedUsername.c_str(), _TRUNCATE);
+		WideCharToMultiByte(CP_ACP, 0, g_Win64UsernameW, -1, g_Win64Username, 17, nullptr, nullptr);
+
+		IQNetPlayer* localQNetPlayer = nullptr;
+		INetworkPlayer* localNetworkPlayer = g_NetworkManager.GetLocalPlayerByUserIndex(m_userIndex);
+		if (localNetworkPlayer != nullptr)
+		{
+			localQNetPlayer = static_cast<NetworkPlayerXbox*>(localNetworkPlayer)->GetQNetPlayer();
+		}
+		if (localQNetPlayer == nullptr && m_userIndex >= 0 && m_userIndex < MINECRAFT_NET_MAX_PLAYERS)
+		{
+			localQNetPlayer = &IQNet::m_player[m_userIndex];
+		}
+		if (localQNetPlayer != nullptr)
+		{
+			wcsncpy_s(localQNetPlayer->m_gamertag, 32, m_authAssignedUsername.c_str(), _TRUNCATE);
+		}
+	}
+
+	app.DebugPrintf("Auth: Success! uuid=%ls username=%ls\n",
+		m_authAssignedUuid.c_str(), m_authAssignedUsername.c_str());
+
+	if (!packet->skinKey.empty() && !packet->skinData.empty())
+	{
+		if (newauth::ValidateSkinPng(packet->skinData.data(), packet->skinData.size()))
+		{
+			DWORD skinBytes = (DWORD)packet->skinData.size();
+			PBYTE skinCopy = new BYTE[skinBytes];
+			memcpy(skinCopy, packet->skinData.data(), skinBytes);
+			app.AddMemoryTextureFile(packet->skinKey,
+				skinCopy,
+				skinBytes);
+			m_authSkinKey = packet->skinKey;
+			app.DebugPrintf("Auth: Registered skin texture '%ls' (%d bytes)\n",
+				packet->skinKey.c_str(), (int)packet->skinData.size());
+		}
+	}
+	else if (!m_authAssignedUuid.empty())
+	{
+		std::string uuid(m_authAssignedUuid.begin(), m_authAssignedUuid.end());
+		newauthManager& authMgr = newauthManager::Get();
+		auto accounts = authMgr.GetJavaAccounts();
+		int activeIdx = authMgr.GetActiveJavaAccountIndex();
+		bool isElyby = (activeIdx >= 0 && activeIdx < (int)accounts.size()
+			&& accounts[activeIdx].authProvider == "elyby");
+
+		std::string skinKey = isElyby
+			? newauth::MakeElybySkinKey(uuid)
+			: newauth::MakeSkinKey(uuid);
+		std::string skinErr;
+		std::string skinUrl = isElyby
+			? newauth::ElybyFetchProfileSkinUrl(uuid, skinErr)
+			// honbestlky, this makes me reconsider elyby considering it could just be used to generate alts but whatever
+			: newauth::FetchProfileSkinUrl(uuid, skinErr);
+		if (!skinUrl.empty())
+		{
+			std::string fetchErr;
+			auto skinPng = newauth::FetchSkinPng(skinUrl, fetchErr);
+			if (!skinPng.empty() && newauth::ValidateSkinPng(skinPng.data(), skinPng.size()))
+			{
+				DWORD skinBytes = (DWORD)skinPng.size();
+				PBYTE skinCopy = new BYTE[skinBytes];
+				memcpy(skinCopy, skinPng.data(), skinBytes);
+				std::wstring wSkinKey(skinKey.begin(), skinKey.end());
+				app.AddMemoryTextureFile(wSkinKey, skinCopy, skinBytes);
+				m_authSkinKey = wSkinKey;
+				app.DebugPrintf("Auth: Client-side skin fetch for uuid=%s (%d bytes)\n",
+					uuid.c_str(), (int)skinPng.size());
+			}
+		}
+	}
+
+	sendLoginPacketAfterAuth();
+}
+
+void ClientConnection::sendLoginPacketAfterAuth()
+{
+	PlayerUID offlineXUID = INVALID_XUID;
+	PlayerUID onlineXUID = INVALID_XUID;
+
+	if (ProfileManager.IsSignedInLive(m_userIndex))
+	{
+		ProfileManager.GetXUID(m_userIndex, &onlineXUID, true);
+	}
+	if (!ProfileManager.IsGuest(m_userIndex))
+	{
+		ProfileManager.GetXUID(m_userIndex, &offlineXUID, false);
+	}
+
+	BOOL allAllowed, friendsAllowed;
+	ProfileManager.AllowedPlayerCreatedContent(m_userIndex, true, &allAllowed, &friendsAllowed);
+
+	send(std::make_shared<LoginPacket>(
+		minecraft->user->name,
+		SharedConstants::NETWORK_PROTOCOL_VERSION,
+		offlineXUID, onlineXUID,
+		(allAllowed != TRUE && friendsAllowed == TRUE),
+		m_preLoginUgcPlayersVersion,
+		app.GetPlayerSkinId(m_userIndex),
+		app.GetPlayerCapeId(m_userIndex),
+		ProfileManager.IsGuest(m_userIndex)));
+
+	if (!g_NetworkManager.IsHost())
+	{
+		Minecraft::GetInstance()->progressRenderer->progressStagePercentage((eCCLoginSent * 100) / (eCCConnected));
+	}
+
+	app.DebugPrintf("Auth: Sent LoginPacket after auth\n");
+}
+#endif

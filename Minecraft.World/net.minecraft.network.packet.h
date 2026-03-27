@@ -108,4 +108,7 @@
 #include "KickPlayerPacket.h"
 #include "XZPacket.h"
 #include "GameCommandPacket.h"
+#include "AuthSchemePacket.h"
+#include "AuthResponsePacket.h"
+#include "AuthResultPacket.h"
 

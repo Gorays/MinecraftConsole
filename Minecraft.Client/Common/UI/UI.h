@@ -67,6 +67,9 @@
 #include "UIScene_Intro.h"
 #include "UIScene_SaveMessage.h"
 #include "UIScene_MainMenu.h"
+#ifndef MINECRAFT_SERVER_BUILD
+#include "UIScene_MSAuth.h"
+#endif
 #include "UIScene_LoadMenu.h"
 #include "UIScene_JoinMenu.h"
 #include "UIScene_LoadOrJoinMenu.h"

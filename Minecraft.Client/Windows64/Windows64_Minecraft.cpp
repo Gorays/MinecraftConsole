@@ -49,6 +49,7 @@
 #include "Network\WinsockNetLayer.h"
 #include "Windows64_Xuid.h"
 #include "Common/UI/UI.h"
+#include "..\\..\\newauth\\include\\newauthManager.h"
 
 // Forward-declare the internal Renderer class and its global instance from 4J_Render_PC_d.lib.
 // C4JRender (RenderManager) is a stateless wrapper — all D3D state lives in InternalRenderManager.
@@ -1275,6 +1276,8 @@ static Minecraft* InitialiseMinecraftRuntime()
 	WinsockNetLayer::Initialize();
 
 	ProfileManager.SetDebugFullOverride(true);
+
+	newauthManager::Get().TryRestoreActiveJavaAccount();
 
 	Tesselator::CreateNewThreadStorage(1024 * 1024);
 	AABB::CreateNewThreadStorage();

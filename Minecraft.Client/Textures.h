@@ -290,6 +290,9 @@ public:
 public:
 	void clearLastBoundId();
 
+	// i guess the nativeui wasn't a terrible idea. it just needed to be written right.
+	int loadTextureByPath(const wstring& path) { return loadTexture(TN_COUNT, path); }
+
 private:
 	int loadTexture(TEXTURE_NAME texId, const wstring& resourceName);
 public:

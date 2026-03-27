@@ -19,6 +19,7 @@ CPlatformNetworkManagerStub *g_pPlatformNetworkManager;
 void CPlatformNetworkManagerStub::NotifyPlayerJoined(IQNetPlayer *pQNetPlayer	)
 {
 	const char * pszDescription;
+	bool exposePlayer = Win64_ShouldExposeSessionPlayer(pQNetPlayer);
 
 	// 4J Stu - We create a fake socket for every where that we need an INBOUND queue of game data. Outbound
 	// is all handled by QNet so we don't need that. Therefore each client player has one, and the host has one
@@ -79,7 +80,10 @@ void CPlatformNetworkManagerStub::NotifyPlayerJoined(IQNetPlayer *pQNetPlayer	)
 				m_machineQNetPrimaryPlayers.push_back( pQNetPlayer );
 		}
     }
-	g_NetworkManager.PlayerJoining( networkPlayer );
+	if (exposePlayer)
+	{
+		g_NetworkManager.PlayerJoining( networkPlayer );
+	}
 
 	if( createFakeSocket == true && !m_bHostChanged )
 	{
@@ -101,10 +105,13 @@ void CPlatformNetworkManagerStub::NotifyPlayerJoined(IQNetPlayer *pQNetPlayer	)
 		SystemFlagAddPlayer( networkPlayer );
 	}
 
-	for( int idx = 0; idx < XUSER_MAX_COUNT; ++idx)
+	if (exposePlayer)
 	{
-		if(playerChangedCallback[idx] != nullptr)
-			playerChangedCallback[idx]( playerChangedCallbackParam[idx], networkPlayer, false );
+		for( int idx = 0; idx < XUSER_MAX_COUNT; ++idx)
+		{
+			if(playerChangedCallback[idx] != nullptr)
+				playerChangedCallback[idx]( playerChangedCallbackParam[idx], networkPlayer, false );
+		}
 	}
 
 	if(m_pIQNet->GetState() == QNET_STATE_GAME_PLAY)
@@ -142,12 +149,18 @@ void CPlatformNetworkManagerStub::NotifyPlayerLeaving(IQNetPlayer* pQNetPlayer)
 		SystemFlagRemovePlayer(networkPlayer);
 	}
 
-	g_NetworkManager.PlayerLeaving(networkPlayer);
-
-	for (int idx = 0; idx < XUSER_MAX_COUNT; ++idx)
+	if (Win64_ShouldExposeSessionPlayer(pQNetPlayer))
 	{
-		if (playerChangedCallback[idx] != nullptr)
-			playerChangedCallback[idx](playerChangedCallbackParam[idx], networkPlayer, true);
+		g_NetworkManager.PlayerLeaving(networkPlayer);
+	}
+
+	if (Win64_ShouldExposeSessionPlayer(pQNetPlayer))
+	{
+		for (int idx = 0; idx < XUSER_MAX_COUNT; ++idx)
+		{
+			if (playerChangedCallback[idx] != nullptr)
+				playerChangedCallback[idx](playerChangedCallbackParam[idx], networkPlayer, true);
+		}
 	}
 
 	removeNetworkPlayer(pQNetPlayer);
@@ -544,6 +557,7 @@ int CPlatformNetworkManagerStub::JoinGame(FriendSessionInfo* searchResult, int l
 	m_bLeaveGameOnTick = false;
 	IQNet::s_isHosting = false;
 	m_pIQNet->ClientJoinGame();
+	Win64_SetJoinedDedicatedServer(searchResult->data.isDedicatedServer);
 
 	IQNet::m_player[0].m_smallId = 0;
 	IQNet::m_player[0].m_isRemote = true;
@@ -865,6 +879,7 @@ void CPlatformNetworkManagerStub::SearchForGames()
 		info->data.subTexturePackId = lanSessions[i].subTexturePackId;
 		info->data.isReadyToJoin = lanSessions[i].isJoinable;
 		info->data.isJoinable = lanSessions[i].isJoinable;
+		info->data.isDedicatedServer = lanSessions[i].isDedicatedServer;
 		strncpy_s(info->data.hostIP, sizeof(info->data.hostIP), lanSessions[i].hostIP, _TRUNCATE);
 		info->data.hostPort = lanSessions[i].hostPort;
 		wcsncpy_s(info->data.hostName, XUSER_NAME_SIZE, lanSessions[i].hostName, _TRUNCATE);
@@ -916,6 +931,7 @@ void CPlatformNetworkManagerStub::SearchForGames()
 					info->displayLabelViewableStartIndex = 0;
 					info->data.isReadyToJoin = true;
 					info->data.isJoinable = true;
+					info->data.isDedicatedServer = true;
 					strncpy_s(info->data.hostIP, sizeof(info->data.hostIP), ipBuf, _TRUNCATE);
 					info->data.hostPort = port;
 					info->sessionId = static_cast<uint64_t>(inet_addr(ipBuf)) | static_cast<uint64_t>(port) << 32;

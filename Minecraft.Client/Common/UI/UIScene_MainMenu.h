@@ -1,6 +1,9 @@
 #pragma once
 
 #include "UIScene.h"
+#ifdef _WINDOWS64
+#include "../../../newauth/include/newauthManager.h"
+#endif
 
 class UIScene_MainMenu : public UIScene
 {
@@ -55,6 +58,9 @@ private:
 
 #ifdef _XBOX_ONE
 	bool m_bWaitingForDLCInfo;
+#endif
+#ifdef _WINDOWS64
+	bool m_bPendingPlayAfterAuth;
 #endif
 	
 	float m_fScreenWidth,m_fScreenHeight;

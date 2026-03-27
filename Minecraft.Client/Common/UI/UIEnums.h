@@ -114,6 +114,7 @@ enum EUIScene
 
 #ifndef _XBOX
 	// Anything non-xbox should be added here. The ordering of scenes above is required for sentient reporting on xbox 360 to continue to be accurate
+	eUIScene_MSAuth,
 	eUIComponent_Panorama,
 	eUIComponent_Logo,
 	eUIComponent_DebugUIConsole,
