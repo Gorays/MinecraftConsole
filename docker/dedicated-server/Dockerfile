@@ -12,6 +12,7 @@ ENV WINEPREFIX=/var/opt/wineprefix64
 RUN dpkg --add-architecture i386 \
     && apt-get update \
     && apt-get install -y --no-install-recommends \
+    sudo \
     ca-certificates \
     xwayland-run \
     cage \
@@ -45,7 +46,7 @@ RUN set -eux; \
 # Create user
 RUN useradd -m -s /bin/bash mclce
 
-# Give maxima sudo without password
+# Give sudo without password
 RUN echo "maxima ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/mclce \
  && chmod 0440 /etc/sudoers.d/mclce
 
