@@ -112,7 +112,7 @@ private:
     vector<ConsoleInput *> consoleInput;	// 4J - was synchronizedList - TODO - investigate
 	CRITICAL_SECTION m_consoleInputCS;
 public:
-    bool onlineMode;
+    std::string authProvider;  // mojang, elyby, or offline. not recommended.
     bool animals;
 	bool npcs;
     bool pvp;

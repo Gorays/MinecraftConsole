@@ -33,6 +33,7 @@
 #include "..\Minecraft.World\net.minecraft.world.damagesource.h"
 #ifdef _WINDOWS64
 #include "Windows64\Network\WinsockNetLayer.h"
+#include "..\newauth\include\newauthManager.h"
 #endif
 #include <sstream>
 #ifdef SPLIT_SAVES
@@ -644,9 +645,32 @@ bool MinecraftServer::initServer(int64_t seed, NetworkGameInitData *initData, DW
 
 	// 4J - Unused
 	//localIp = settings->getString(L"server-ip", L"");
-	//onlineMode = settings->getBoolean(L"online-mode", true);
 	//motd = settings->getString(L"motd", L"A Minecraft Server");
 	//motd.replace('�', '$');
+
+#if defined(_WINDOWS64) && defined(MINECRAFT_SERVER_BUILD)
+	{
+		wstring wProvider = settings->getString(L"auth-provider", L"mojang");
+		authProvider = std::string(wProvider.begin(), wProvider.end());
+		if (authProvider != "elyby" && authProvider != "offline")
+			authProvider = "mojang";
+	}
+#elif defined(_WINDOWS64)
+// // singleplayer worlds should always be in offline mode right? 
+// // fuck ts makes me upset considering LAN worlds too
+// yeah nvm that shit works now
+	{
+		newauthManager& authMgr = newauthManager::Get();
+		auto accounts = authMgr.GetJavaAccounts();
+		int activeIdx = authMgr.GetActiveJavaAccountIndex();
+		if (activeIdx >= 0 && activeIdx < (int)accounts.size() && !accounts[activeIdx].authProvider.empty())
+			authProvider = accounts[activeIdx].authProvider;
+		else
+			authProvider = "mojang";
+	}
+#else
+	authProvider = "mojang";
+#endif
 
 	setAnimals(GetDedicatedServerBool(settings, L"spawn-animals", true));
 	setNpcsEnabled(GetDedicatedServerBool(settings, L"spawn-npcs", true));
@@ -680,11 +704,11 @@ bool MinecraftServer::initServer(int64_t seed, NetworkGameInitData *initData, DW
 		return false;
 	}
 
-	if (!onlineMode) {
+	if (authProvider == "offline") {
 		logger.warning("**** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!");
 		logger.warning("The server will make no attempt to authenticate usernames. Beware.");
 		logger.warning("While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.");
-		logger.warning("To change this, set \"online-mode\" to \"true\" in the server.settings file.");
+		logger.warning("To change this, set \"auth-provider\" to \"mojang\" or \"elyby\" in server.properties.");
 	}
 #endif
 	setPlayers(new PlayerList(this));

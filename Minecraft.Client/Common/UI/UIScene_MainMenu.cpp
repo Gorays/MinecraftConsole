@@ -33,6 +33,9 @@ UIScene_MainMenu::UIScene_MainMenu(int iPad, void *initData, UILayer *parentLaye
 	m_bIgnorePress=false;
 
 
+#ifdef _WINDOWS64
+	m_bPendingPlayAfterAuth = false;
+#endif
 	m_buttons[static_cast<int>(eControl_PlayGame)].init(IDS_PLAY_GAME,eControl_PlayGame);
 
 #ifdef _XBOX_ONE
@@ -43,6 +46,10 @@ UIScene_MainMenu::UIScene_MainMenu(int iPad, void *initData, UILayer *parentLaye
 	m_buttons[static_cast<int>(eControl_Leaderboards)].init(IDS_LEADERBOARDS,eControl_Leaderboards);
 	m_buttons[static_cast<int>(eControl_Achievements)].init( (UIString)IDS_ACHIEVEMENTS,eControl_Achievements);
 	m_buttons[static_cast<int>(eControl_HelpAndOptions)].init(IDS_HELP_AND_OPTIONS,eControl_HelpAndOptions);
+#ifdef _WINDOWS64
+	m_bTrialVersion=false;
+	m_buttons[static_cast<int>(eControl_UnlockOrDLC)].init(L"Auth / Accounts",eControl_UnlockOrDLC);
+#else
 	if(ProfileManager.IsFullVersion())
 	{
 		m_bTrialVersion=false;
@@ -53,6 +60,7 @@ UIScene_MainMenu::UIScene_MainMenu(int iPad, void *initData, UILayer *parentLaye
 		m_bTrialVersion=true;
 		m_buttons[static_cast<int>(eControl_UnlockOrDLC)].init(IDS_UNLOCK_FULL_GAME,eControl_UnlockOrDLC);
 	}
+#endif
 
 #ifndef _DURANGO
 	m_buttons[static_cast<int>(eControl_Exit)].init(app.GetString(IDS_EXIT_GAME),eControl_Exit);
@@ -153,6 +161,15 @@ void UIScene_MainMenu::handleGainFocus(bool navBack)
 	ui.ShowPlayerDisplayname(false);
 	m_bIgnorePress=false;
 	
+#ifdef _WINDOWS64
+	if (navBack && m_bPendingPlayAfterAuth)
+	{
+		m_bPendingPlayAfterAuth = false;
+		proceedToScene(ProfileManager.GetPrimaryPad(), eUIScene_LoadOrJoinMenu);
+		return;
+	}
+#endif
+
 	if (eNavigateWhenReady >= 0)
 	{
 		return;
@@ -181,8 +198,10 @@ void UIScene_MainMenu::handleGainFocus(bool navBack)
 		
 	if(navBack && ProfileManager.IsFullVersion())
 	{
+#ifndef _WINDOWS64
 		// Replace the Unlock Full Game with Downloadable Content
 		m_buttons[static_cast<int>(eControl_UnlockOrDLC)].setLabel(IDS_DOWNLOADABLECONTENT);
+#endif
 	}
 
 #if TO_BE_IMPLEMENTED
@@ -356,8 +375,12 @@ void UIScene_MainMenu::handlePress(F64 controlId, F64 childId)
 		//CD - Added for audio
 		ui.PlayUISFX(eSFX_Press);
 
+#ifdef _WINDOWS64
+		ui.NavigateToScene(primaryPad, eUIScene_MSAuth);
+#else
 		m_eAction=eAction_RunUnlockOrDLC;
 		signInReturnedFunc = &UIScene_MainMenu::UnlockFullGame_SignInReturned;
+#endif
 		break;
 	case eControl_Exit:
 		//CD - Added for audio
@@ -1419,7 +1442,22 @@ void UIScene_MainMenu::RunPlayGame(int iPad)
 #ifdef _XBOX_ONE
 				ui.ShowPlayerDisplayname(true);
 #endif
+#ifdef _WINDOWS64
+				{
+					const auto& slot = newauthManager::Get().GetSlot(0);
+					if (slot.accountIndex < 0 && newauthManager::Get().GetJavaAccounts().empty())
+					{
+						m_bPendingPlayAfterAuth = true;
+						ui.NavigateToScene(ProfileManager.GetPrimaryPad(), eUIScene_MSAuth);
+					}
+					else
+					{
+						proceedToScene(ProfileManager.GetPrimaryPad(), eUIScene_LoadOrJoinMenu);
+					}
+				}
+#else
 				proceedToScene(ProfileManager.GetPrimaryPad(), eUIScene_LoadOrJoinMenu);
+#endif
 #endif
 			}
 			else
@@ -2129,7 +2167,9 @@ void UIScene_MainMenu::LoadTrial(void)
 
 void UIScene_MainMenu::handleUnlockFullVersion()
 {
+#ifndef _WINDOWS64
 	m_buttons[static_cast<int>(eControl_UnlockOrDLC)].setLabel(IDS_DOWNLOADABLECONTENT,true);
+#endif
 }
 
 

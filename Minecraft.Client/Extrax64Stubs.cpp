@@ -238,8 +238,31 @@ ULONG_PTR IQNetPlayer::GetCustomDataValue() {
 IQNetPlayer IQNet::m_player[MINECRAFT_NET_MAX_PLAYERS];
 DWORD IQNet::s_playerCount = 1;
 bool IQNet::s_isHosting = true;
+static bool s_joinedDedicatedServer = false;
+// tldr checking if its a dedicated server or a singleplayer
 
 QNET_STATE _iQNetStubState = QNET_STATE_IDLE;
+
+void Win64_SetJoinedDedicatedServer(bool isDedicated)
+{
+	s_joinedDedicatedServer = isDedicated;
+}
+
+bool Win64_IsJoinedDedicatedServer()
+{
+	return s_joinedDedicatedServer;
+}
+
+bool Win64_ShouldExposeSessionPlayer(IQNetPlayer *player)
+{
+	if (player == nullptr)
+		return false;
+
+	if (!IQNet::s_isHosting && s_joinedDedicatedServer && player->m_isRemote && player->m_isHostPlayer)
+		return false;
+
+	return true;
+}
 
 void Win64_SetupRemoteQNetPlayer(IQNetPlayer * player, BYTE smallId, bool isHost, bool isLocal)
 {
@@ -317,7 +340,7 @@ IQNetPlayer* IQNet::GetPlayerByIndex(DWORD dwPlayerIndex)
 	DWORD found = 0;
 	for (DWORD i = 0; i < s_playerCount; i++)
 	{
-		if (Win64_IsActivePlayer(&m_player[i], i))
+		if (Win64_IsActivePlayer(&m_player[i], i) && Win64_ShouldExposeSessionPlayer(&m_player[i]))
 		{
 			if (found == dwPlayerIndex) return &m_player[i];
 			found++;
@@ -351,7 +374,7 @@ DWORD IQNet::GetPlayerCount()
 	DWORD count = 0;
 	for (DWORD i = 0; i < s_playerCount; i++)
 	{
-		if (Win64_IsActivePlayer(&m_player[i], i)) count++;
+		if (Win64_IsActivePlayer(&m_player[i], i) && Win64_ShouldExposeSessionPlayer(&m_player[i])) count++;
 	}
 	return count;
 }
@@ -362,13 +385,15 @@ void IQNet::HostGame()
 {
 	_iQNetStubState = QNET_STATE_SESSION_STARTING;
 	s_isHosting = true;
-	// Host slot keeps legacy XUID so old host player data remains addressable.
+	s_joinedDedicatedServer = false;
+	// linking xuid to new uuid, lazy but it works. 
 	m_player[0].m_resolvedXuid = Win64Xuid::GetLegacyEmbeddedHostXuid();
 }
 void IQNet::ClientJoinGame()
 {
 	_iQNetStubState = QNET_STATE_SESSION_STARTING;
 	s_isHosting = false;
+	s_joinedDedicatedServer = false;
 
 	for (int i = 0; i < MINECRAFT_NET_MAX_PLAYERS; i++)
 	{
@@ -384,6 +409,7 @@ void IQNet::EndGame()
 {
 	_iQNetStubState = QNET_STATE_IDLE;
 	s_isHosting = false;
+	s_joinedDedicatedServer = false;
 	s_playerCount = 1;
 	for (int i = 0; i < MINECRAFT_NET_MAX_PLAYERS; i++)
 	{

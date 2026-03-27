@@ -1000,7 +1000,7 @@ void UIScene::gainFocus()
 		updateTooltips();
 		updateComponents();
 
-		if(!m_bFocussedOnce)
+		if(swf && !m_bFocussedOnce)
 		{
 			IggyDataValue result;
 			IggyDataValue value[1];

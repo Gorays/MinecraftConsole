@@ -132,6 +132,10 @@ void XMemSet(void *a, int t, size_t s);
 void XMemSet128(void *a, int t, size_t s);
 void *XPhysicalAlloc(SIZE_T a, ULONG_PTR  b, ULONG_PTR c, DWORD d);
 void XPhysicalFree(void *a);
+class IQNetPlayer;
+void Win64_SetJoinedDedicatedServer(bool isDedicated);
+bool Win64_IsJoinedDedicatedServer();
+bool Win64_ShouldExposeSessionPlayer(IQNetPlayer *player);
 
 class DLCManager;
 

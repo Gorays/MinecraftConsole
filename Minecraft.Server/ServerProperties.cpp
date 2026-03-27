@@ -80,7 +80,8 @@ static const ServerPropertyDefault kServerPropertyDefaults[] =
 	{ "spawn-monsters", "true" },
 	{ "spawn-npcs", "true" },
 	{ "tnt", "true" },
-	{ "trust-players", "true" }
+	{ "trust-players", "true" },
+	{ "auth-provider", "mojang" }
 };
 
 static std::string BoolToString(bool value)
@@ -783,6 +784,11 @@ ServerPropertiesConfig LoadServerPropertiesConfig()
 		merged[it->first] = it->second;
 	}
 
+	if (merged.erase("online-mode") > 0)
+	{
+		shouldWrite = true;
+	}
+
 	std::string worldName = TrimAscii(merged["level-name"]);
 	if (worldName.empty())
 	{
@@ -903,6 +909,8 @@ bool SaveServerPropertiesConfig(const ServerPropertiesConfig &config)
 			merged[it->first] = it->second;
 		}
 	}
+
+	merged.erase("online-mode");
 
 	std::string worldName = TrimAscii(WideToUtf8(config.worldName));
 	if (worldName.empty())

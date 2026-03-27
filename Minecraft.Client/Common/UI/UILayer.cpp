@@ -367,6 +367,11 @@ bool UILayer::NavigateToScene(int iPad, EUIScene scene, void *initData)
 	case eUIScene_MainMenu:
 		newScene = new UIScene_MainMenu(iPad, initData, this);
 		break;
+	case eUIScene_MSAuth:
+#ifndef MINECRAFT_SERVER_BUILD
+		newScene = new UIScene_MSAuth(iPad, initData, this);
+#endif
+		break;
 	case eUIScene_LoadOrJoinMenu:
 		newScene = new UIScene_LoadOrJoinMenu(iPad, initData, this);
 		break;

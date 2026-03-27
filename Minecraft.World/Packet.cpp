@@ -131,6 +131,10 @@ void Packet::staticCtor()
 	map(166, true, true, false, false, typeid(XZPacket), XZPacket::create);
 	map(167, false, true, false, false, typeid(GameCommandPacket), GameCommandPacket::create);
 
+	map(170, true, false, true, false, typeid(AuthSchemePacket), AuthSchemePacket::create);   // Server -> Client
+	map(171, false, true, false, false, typeid(AuthResponsePacket), AuthResponsePacket::create); // Client -> Server
+	map(172, true, false, true, false, typeid(AuthResultPacket), AuthResultPacket::create);   // Server -> Client
+
 	map(200, true, false, true, false, typeid(AwardStatPacket), AwardStatPacket::create);
 	map(201, true, true, false, false, typeid(PlayerInfoPacket), PlayerInfoPacket::create); // TODO New for 1.8.2 - Repurposed by 4J
 	map(202, true, true, true, false, typeid(PlayerAbilitiesPacket), PlayerAbilitiesPacket::create);
