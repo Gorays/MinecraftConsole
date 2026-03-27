@@ -60,6 +60,7 @@ ln -sfn "${PERSIST_DIR}/GameHDD" "Windows64/GameHDD"
 
 if [ ! -d "${WINEPREFIX}" ] || [ -z "$(ls -A "${WINEPREFIX}" 2>/dev/null)" ]; then
   mkdir -p "${WINEPREFIX}"
+  sudo chmod 0755 "${WINEPREFIX}"
 fi
 
 args=(
