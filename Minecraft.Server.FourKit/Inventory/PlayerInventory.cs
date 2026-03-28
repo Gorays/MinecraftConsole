@@ -1,7 +1,9 @@
 namespace Minecraft.Server.FourKit.Inventory;
 
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
+using Minecraft.Server.FourKit.Enchantments;
 using Minecraft.Server.FourKit.Entity;
 using Minecraft.Server.FourKit.Inventory.Meta;
 
@@ -154,7 +156,10 @@ public class PlayerInventory : Inventory
     /// Gets the item the player is currently holding.
     /// </summary>
     /// <returns>The held ItemStack.</returns>
-    public ItemStack? getItemInHand() => getItem(_heldItemSlot);
+    public ItemStack? getItemInHand() {
+        EnsureSynced();
+        return getItem(_heldItemSlot);
+    }
 
     /// <summary>
     /// Sets the item in the player's hand.
@@ -278,7 +283,33 @@ public class PlayerInventory : Inventory
             }
         }
 
-        if (displayName == null && (lore == null || lore.Count == 0))
+        int enchantCount = 0;
+        if (offset + 4 <= bytesWritten)
+        {
+            enchantCount = BitConverter.ToInt32(buf, offset);
+            offset += 4;
+        }
+
+        Dictionary<EnchantmentType, int>? enchants = null;
+        if (enchantCount > 0)
+        {
+            enchants = new Dictionary<EnchantmentType, int>(enchantCount);
+            for (int i = 0; i < enchantCount; i++)
+            {
+                if (offset + (4 + 4) > bytesWritten)
+                    break;
+
+                int type = BitConverter.ToInt32(buf, offset);
+                offset += 4;
+
+                int level = BitConverter.ToInt32(buf, offset);
+                offset += 4;
+
+                enchants.Add((EnchantmentType)type, level);
+            }
+        }
+
+        if (displayName == null && (lore == null || lore.Count == 0) && (enchants == null || enchants.Count == 0))
             return null;
 
         var meta = new ItemMeta();
@@ -286,6 +317,8 @@ public class PlayerInventory : Inventory
             meta.setDisplayName(displayName);
         if (lore != null && lore.Count > 0)
             meta.setLore(lore);
+        if (enchants != null && enchants.Count > 0)
+            meta.setEnchants(enchants);
         return meta;
     }
 
@@ -327,6 +360,27 @@ public class PlayerInventory : Inventory
         }
         else
         {
+            bw.Write(0);
+        }
+
+        if (meta.hasEnchants())
+        {
+            
+            Debug.WriteLine("Writting Enchants");
+            var enchants = meta.getEnchants();
+            bw.Write(enchants.Count);
+            foreach (var enchant in enchants)
+            {
+                Debug.WriteLine("Wrote A Enchant");
+
+                bw.Write((int)enchant.Key);
+                bw.Write(enchant.Value);
+            }
+        }
+        else
+        {
+            Debug.WriteLine("Had No Enchants");
+
             bw.Write(0);
         }
 

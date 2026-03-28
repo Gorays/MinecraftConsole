@@ -126,6 +126,7 @@ public class ItemStack
     public bool setItemMeta(ItemMeta? itemMeta)
     {
         _meta = itemMeta?.clone();
+        SyncToOwner();
         return true;
     }
 
