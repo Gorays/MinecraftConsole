@@ -260,7 +260,22 @@ void __cdecl NativeTeleportEntity(int entityId, int dimId, double x, double y, d
     auto player = FindPlayer(entityId);
     if (player && player->connection)
     {
-        player->connection->teleport(x, y, z, player->yRot, player->xRot);
+        double outX = x, outY = y, outZ = z;
+        bool cancelled = FirePlayerTeleport(entityId, 
+            player->x, player->y, player->z, player->dimension,
+            x, y, z, dimId,
+            2 /* PLUGIN */,
+            &outX, &outY, &outZ
+        );
+
+        if (!cancelled)
+        {
+            if (dimId != player->dimension)
+            {
+                MinecraftServer::getInstance()->getPlayers()->toggleDimension(player, dimId);
+            }
+            player->connection->teleport(outX, outY, outZ, player->yRot, player->xRot);
+        }
         return;
     }
     ServerLevel *level = GetLevel(dimId);

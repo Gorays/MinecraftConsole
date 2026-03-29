@@ -49,7 +49,8 @@ public class Entity
     /// <returns><c>true</c> if the teleport was successful.</returns>
     public virtual bool teleport(Location location)
     {
-        NativeBridge.TeleportEntity?.Invoke(getEntityId(), _dimensionId, location.getX(), location.getY(), location.getZ());
+        int targetDimId = location.LocationWorld?.getDimensionId() ?? _dimensionId;
+        NativeBridge.TeleportEntity?.Invoke(getEntityId(), targetDimId, location.getX(), location.getY(), location.getZ());
         SetLocation(location);
         return true;
     }

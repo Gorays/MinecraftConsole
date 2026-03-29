@@ -44,7 +44,8 @@ public class Player : HumanEntity, OfflinePlayer, CommandSender
     /// <inheritdoc/>
     public override bool teleport(Location location)
     {
-        NativeBridge.TeleportPlayer?.Invoke(getEntityId(), location.X, location.Y, location.Z);
+        int targetDimId = location.LocationWorld?.getDimensionId() ?? getLocation().LocationWorld?.getDimensionId() ?? 0;
+        NativeBridge.TeleportEntity?.Invoke(getEntityId(), targetDimId, location.X, location.Y, location.Z);
         SetLocation(location);
         return true;
     }
