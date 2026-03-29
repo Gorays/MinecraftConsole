@@ -17,6 +17,7 @@ namespace FourKitBridge
 {
 
 typedef void(__stdcall *fn_initialize)();
+typedef int(__stdcall *fn_fire_player_prelogin)(const char* nameUtf8, int nameByteLen, const char* ipUtf8, int ipByteLen, int port);
 typedef void(__stdcall *fn_fire_player_join)(int entityId, const char *nameUtf8, int nameByteLen, const char *uuidUtf8, int uuidByteLen);
 typedef void(__stdcall *fn_fire_player_quit)(int entityId);
 typedef int(__stdcall *fn_fire_player_kick)(int entityId, int disconnectReason,
@@ -100,6 +101,7 @@ struct OpenContainerInfo
 static std::unordered_map<int, OpenContainerInfo> s_openContainerInfo;
 
 static fn_initialize s_managedInit = nullptr;
+static fn_fire_player_prelogin s_managedFirePreLogin = nullptr;
 static fn_fire_player_join s_managedFireJoin = nullptr;
 static fn_update_entity_id s_managedUpdateEntityId = nullptr;
 static fn_fire_player_quit s_managedFireQuit = nullptr;
@@ -165,6 +167,7 @@ void Initialize()
 
     struct { const wchar_t *name; void **target; } entries[] = {
         {L"Initialize", (void **)&s_managedInit},
+        {L"FirePlayerPreLogin", (void **)&s_managedFirePreLogin},
         {L"FirePlayerJoin", (void **)&s_managedFireJoin},
         {L"FirePlayerQuit", (void **)&s_managedFireQuit},
         {L"FirePlayerKick", (void **)&s_managedFireKick},
@@ -303,6 +306,23 @@ void Shutdown()
     s_managedShutdown();
     s_initialized = false;
     LogInfo("fourkit", "FourKit shut down.");
+}
+
+bool FirePlayerPreLogin(const std::wstring& name, const std::string& ip, int port) {
+    if (!s_initialized || !s_managedFirePreLogin)
+    {
+        return true;
+    }
+
+    std::string nameUtf8 = ServerRuntime::StringUtils::WideToUtf8(name);
+    int canceled = s_managedFirePreLogin(
+        nameUtf8.empty() ? "" : nameUtf8.data(), (int)nameUtf8.size(),
+        ip.empty() ? "" : ip.data(), (int)ip.size(),
+        port);
+
+    LogDebugf("fourkit", "Fired PlayerPreLogin: %s", nameUtf8.data());
+
+    return canceled != 0;
 }
 
 void FirePlayerJoin(int entityId, const std::wstring &name, const std::wstring &uuid)

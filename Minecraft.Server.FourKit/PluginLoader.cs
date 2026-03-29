@@ -1,3 +1,4 @@
+using Minecraft.Server.FourKit.Event.Server;
 using Minecraft.Server.FourKit.Plugin;
 using System.Reflection;
 
@@ -44,15 +45,30 @@ internal sealed class PluginLoader
 
             if (mainDll != null)
             {
-                try { LoadPluginAssembly(mainDll); }
-                catch (Exception ex) { ServerLog.Error("fourkit", $"Failed to load {Path.GetFileName(mainDll)}: {ex.Message}"); }
+                try
+                { 
+                    LoadPluginAssembly(mainDll);
+                }
+                catch (Exception ex) 
+                { 
+                    ServerLog.Error("fourkit", $"Failed to load {Path.GetFileName(mainDll)}: {ex.Message}");
+                    FourKit.FireEvent(new PluginLoadFailedEvent(mainDll, ex.Message));
+                }
             }
             else
             {
                 foreach (var dll in allDlls)
                 {
-                    try { LoadPluginAssembly(dll); }
-                    catch (Exception ex) { ServerLog.Error("fourkit", $"Failed to load {Path.GetFileName(dll)}: {ex.Message}"); }
+                    try
+                    {
+                        LoadPluginAssembly(dll);
+                    }
+                    catch (Exception ex)
+                    {
+                        ServerLog.Error("fourkit", $"Failed to load {Path.GetFileName(dll)}: {ex.Message}");
+                        FourKit.FireEvent(new PluginLoadFailedEvent(dll, ex.Message));
+
+                    }
                 }
             }
         }
@@ -108,6 +124,8 @@ internal sealed class PluginLoader
                 InvokePluginMethod(plugin, "onEnable", "OnEnable");
                 string pName = GetPluginString(plugin, "name", "getName", "GetName", plugin.GetType().Name);
                 ServerLog.Info("fourkit", $"Enabled: {pName}");
+
+                FourKit.FireEvent(new PluginEnableEvent(plugin));
             }
             catch (Exception ex)
             {
@@ -126,6 +144,8 @@ internal sealed class PluginLoader
                 InvokePluginMethod(_plugins[i], "onDisable", "OnDisable");
                 string pName = GetPluginString(_plugins[i], "name", "getName", "GetName", _plugins[i].GetType().Name);
                 ServerLog.Info("fourkit", $"Disabled: {pName}");
+
+                FourKit.FireEvent(new PluginDisableEvent(_plugins[i]));
             }
             catch (Exception ex)
             {

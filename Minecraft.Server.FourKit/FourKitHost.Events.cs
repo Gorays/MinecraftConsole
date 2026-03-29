@@ -7,11 +7,36 @@ using Minecraft.Server.FourKit.Event.Entity;
 using Minecraft.Server.FourKit.Event.Player;
 using Minecraft.Server.FourKit.Event.Inventory;
 using Minecraft.Server.FourKit.Inventory;
+using Minecraft.Server.FourKit.Net;
 
 namespace Minecraft.Server.FourKit;
 
 public static partial class FourKitHost
 {
+    [UnmanagedCallersOnly]
+    public static int FirePlayerPreLogin(IntPtr namePtr, int nameByteLen, IntPtr ipPtr, int ipByteLen, int port)
+    {
+        try
+        {
+            string name = nameByteLen > 0
+                ? Marshal.PtrToStringUTF8(namePtr, nameByteLen) ?? string.Empty
+                : string.Empty;
+
+            string ipStr = ipByteLen > 0
+                ? Marshal.PtrToStringUTF8(ipPtr, ipByteLen) ?? string.Empty
+                : string.Empty;
+
+            var evt = new PlayerPreLoginEvent(name, new InetSocketAddress(new InetAddress(ipStr), port));
+            FourKit.FireEvent(evt);
+            return evt.isCancelled() ? 1 : 0;
+        }
+        catch (Exception ex)
+        {
+            ServerLog.Error("fourkit", $"FirePlayerJoin error: {ex}");
+            return 0;
+        }
+    }
+
     [UnmanagedCallersOnly]
     public static void FirePlayerJoin(int entityId, IntPtr namePtr, int nameByteLen, IntPtr uuidPtr, int uuidByteLen)
     {
