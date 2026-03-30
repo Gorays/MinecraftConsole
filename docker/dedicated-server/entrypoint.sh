@@ -5,7 +5,7 @@ SERVER_DIR="/srv/mc"
 SERVER_EXE="Minecraft.Server.exe"
 # ip & port are fixed since they run inside the container
 SERVER_PORT="25565"
-SERVER_BIND_IP="0.0.0.0"
+SERVER_BIND_IP="::"
 
 PERSIST_DIR="/srv/persist"
 WINE_CMD=""
@@ -163,5 +163,11 @@ args=(
   -bind "${SERVER_BIND_IP}"
 )
 
-echo "[info] Starting ${SERVER_EXE} on ${SERVER_BIND_IP}:${SERVER_PORT}"
+if [[ "$SERVER_BIND_IP" == *:* ]]; then
+  display_ip="[${SERVER_BIND_IP}]"
+else
+  display_ip="$SERVER_BIND_IP"
+fi
+
+echo "[info] Starting ${SERVER_EXE} on ${display_ip}:${SERVER_PORT}"
 exec "${WINE_CMD}" "${SERVER_EXE}" "${args[@]}"

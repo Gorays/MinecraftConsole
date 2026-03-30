@@ -297,7 +297,7 @@ static void ApplyServerPropertiesToDedicatedConfig(const ServerPropertiesConfig 
 	strncpy_s(
 		config->bindIP,
 		sizeof(config->bindIP),
-		serverProperties.serverIp.empty() ? "0.0.0.0" : serverProperties.serverIp.c_str(),
+		serverProperties.serverIp.empty() ? "::" : serverProperties.serverIp.c_str(),
 		_TRUNCATE);
 	strncpy_s(
 		config->name,
@@ -351,7 +351,7 @@ int main(int argc, char **argv)
 {
 	DedicatedServerConfig config;
 	config.port = WIN64_NET_DEFAULT_PORT;
-	strncpy_s(config.bindIP, sizeof(config.bindIP), "0.0.0.0", _TRUNCATE);
+	strncpy_s(config.bindIP, sizeof(config.bindIP), "::", _TRUNCATE);
 	strncpy_s(config.name, sizeof(config.name), "DedicatedServer", _TRUNCATE);
 	config.maxPlayers = MINECRAFT_NET_MAX_PLAYERS;
 	config.worldSize = e_worldSize_Classic;
@@ -616,7 +616,13 @@ int main(int argc, char **argv)
 	}
 
 	LogStartupStep("server startup complete");
-	LogInfof("startup", "Dedicated server listening on %s:%d", g_Win64MultiplayerIP, g_Win64MultiplayerPort);
+
+	const std::string displayIp = strchr(g_Win64MultiplayerIP, ':')
+		? "[" + std::string(g_Win64MultiplayerIP) + "]" //ipv6 address will always have a :
+		: g_Win64MultiplayerIP;
+
+	LogInfof("startup", "Dedicated server listening on %s:%d", displayIp.c_str(), g_Win64MultiplayerPort);
+
 	if (worldBootstrap.status == eWorldBootstrap_CreatedNew && !IsShutdownRequested() && !app.m_bShutdown)
 	{
 		// Windows64 suppresses saveToDisc right after new world creation

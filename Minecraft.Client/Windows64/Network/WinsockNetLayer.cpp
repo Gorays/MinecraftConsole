@@ -230,6 +230,21 @@ void WinsockNetLayer::Shutdown()
 	}
 }
 
+bool WinsockNetLayer::IsNumericAddress(const char* addr)
+{
+	if (addr == nullptr)
+		return false;
+
+	in6_addr buf{};
+	if (inet_pton(AF_INET6, addr, &buf) == 1)
+		return true;
+
+	if (inet_pton(AF_INET, addr, &buf) == 1)
+		return true;
+
+	return false;
+}
+
 bool WinsockNetLayer::HostGame(int port, const char* bindIp)
 {
 	if (!s_initialized && !Initialize()) return false;
@@ -248,18 +263,26 @@ bool WinsockNetLayer::HostGame(int port, const char* bindIp)
 		s_smallIdToSocket[i] = INVALID_SOCKET;
 	LeaveCriticalSection(&s_smallIdToSocketLock);
 
-	struct addrinfo hints = {};
-	struct addrinfo* result = nullptr;
-
-	hints.ai_family = AF_INET;
-	hints.ai_socktype = SOCK_STREAM;
-	hints.ai_protocol = IPPROTO_TCP;
-	hints.ai_flags = (bindIp == nullptr || bindIp[0] == 0) ? AI_PASSIVE : 0;
-
 	char portStr[16];
 	sprintf_s(portStr, "%d", port);
+	const char* resolvedBindIp = (bindIp != NULL && bindIp[0] != 0) ? bindIp : NULL;
 
-	const char* resolvedBindIp = (bindIp != nullptr && bindIp[0] != 0) ? bindIp : nullptr;
+	struct addrinfo hints = {};
+	hints.ai_socktype = SOCK_STREAM;
+	hints.ai_protocol = IPPROTO_TCP;
+
+	if (resolvedBindIp == NULL)
+	{
+		hints.ai_family = AF_INET6;
+		hints.ai_flags = AI_PASSIVE;
+	}
+	else
+	{
+		hints.ai_family = AF_UNSPEC;
+		hints.ai_flags = IsNumericAddress(resolvedBindIp) ? AI_NUMERICHOST : 0;
+	}
+
+	struct addrinfo* result = NULL;
 	int iResult = getaddrinfo(resolvedBindIp, portStr, &hints, &result);
 	if (iResult != 0)
 	{
@@ -278,8 +301,14 @@ bool WinsockNetLayer::HostGame(int port, const char* bindIp)
 		return false;
 	}
 
-	int opt = 1;
-	setsockopt(s_listenSocket, SOL_SOCKET, SO_REUSEADDR, (const char*)&opt, sizeof(opt));
+	if (result->ai_family == AF_INET6)
+	{
+		DWORD ipv6only = 0;
+		if (setsockopt(s_listenSocket, IPPROTO_IPV6, IPV6_V6ONLY, (const char*)&ipv6only, sizeof(ipv6only)) == SOCKET_ERROR)
+		{
+			app.DebugPrintf("setsockopt() failed: %d\n", WSAGetLastError());
+		}
+	}
 
 	iResult = ::bind(s_listenSocket, result->ai_addr, static_cast<int>(result->ai_addrlen));
 	freeaddrinfo(result);
@@ -340,7 +369,12 @@ bool WinsockNetLayer::JoinGame(const char* ip, int port)
 	struct addrinfo hints = {};
 	struct addrinfo* result = nullptr;
 
-	hints.ai_family = AF_INET;
+	if (IsNumericAddress(ip))
+		hints.ai_flags = AI_NUMERICHOST;
+	else
+		hints.ai_flags = 0;
+
+	hints.ai_family = AF_UNSPEC;
 	hints.ai_socktype = SOCK_STREAM;
 	hints.ai_protocol = IPPROTO_TCP;
 
@@ -755,7 +789,7 @@ static bool RecvExact(SOCKET sock, BYTE* buf, int len)
 }
 
 #if defined(MINECRAFT_SERVER_BUILD)
-static bool TryGetNumericRemoteIp(const sockaddr_in &remoteAddress, std::string *outIp)
+static bool TryGetNumericRemoteIp(const sockaddr_storage& remoteAddress, int remoteAddressLength, std::string* outIp)
 {
 	if (outIp == nullptr)
 	{
@@ -763,14 +797,17 @@ static bool TryGetNumericRemoteIp(const sockaddr_in &remoteAddress, std::string 
 	}
 
 	outIp->clear();
-	char ipBuffer[64] = {};
-	const char *ip = inet_ntop(AF_INET, (void *)&remoteAddress.sin_addr, ipBuffer, sizeof(ipBuffer));
-	if (ip == nullptr || ip[0] == 0)
+	char host[NI_MAXHOST] = {};
+	if (getnameinfo((const sockaddr*)&remoteAddress, remoteAddressLength, host, sizeof(host), nullptr, 0, NI_NUMERICHOST) != 0)
+	{
+		return false;
+	}
+	if (host[0] == 0)
 	{
 		return false;
 	}
 
-	*outIp = ip;
+	*outIp = host;
 	return true;
 }
 #endif
@@ -809,7 +846,7 @@ DWORD WINAPI WinsockNetLayer::AcceptThreadProc(LPVOID param)
 {
 	while (s_active)
 	{
-		sockaddr_in remoteAddress;
+		sockaddr_storage remoteAddress;
 		ZeroMemory(&remoteAddress, sizeof(remoteAddress));
 		int remoteAddressLength = sizeof(remoteAddress);
 		SOCKET clientSocket = accept(s_listenSocket, (sockaddr*)&remoteAddress, &remoteAddressLength);
@@ -825,7 +862,7 @@ DWORD WINAPI WinsockNetLayer::AcceptThreadProc(LPVOID param)
 
 #if defined(MINECRAFT_SERVER_BUILD)
 		std::string remoteIp;
-		const bool hasRemoteIp = TryGetNumericRemoteIp(remoteAddress, &remoteIp);
+		const bool hasRemoteIp = TryGetNumericRemoteIp(remoteAddress, remoteAddressLength, &remoteIp);
 		const char *remoteIpForLog = hasRemoteIp ? remoteIp.c_str() : "unknown";
 		if (g_Win64DedicatedServer)
 		{
