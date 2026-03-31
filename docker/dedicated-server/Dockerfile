@@ -11,7 +11,8 @@ RUN dpkg --add-architecture i386 \
     wine \
     wine64 \
     wine32:i386 \
-    xvfb \
+    xwayland-run \
+    cage \
     tini \
     && rm -rf /var/lib/apt/lists/*
 
