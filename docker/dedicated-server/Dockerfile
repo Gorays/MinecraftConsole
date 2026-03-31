@@ -1,8 +1,9 @@
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
 ARG DEBIAN_FRONTEND=noninteractive
 # basically, it only works with a Release build.(libs are not included in Debug build)
 ARG MC_RUNTIME_DIR=x64/Minecraft.Server/Release
+ENV DISPLAY=" "
 
 RUN dpkg --add-architecture i386 \
     && apt-get update \
