@@ -381,7 +381,7 @@ void PlayerRenderer::additionalRendering(shared_ptr<LivingEntity> _mob, float a)
         glRotatef(lean2 / 2, 0, 0, 1);
         glRotatef(-lean2 / 2, 0, 1, 0);
         glRotatef(180, 0, 1, 0);
-		resModel->renderCloak(1 / 16.0f,true);
+		humanoidModel->renderCloak(1 / 16.0f,true);
         glPopMatrix();
     }
 
