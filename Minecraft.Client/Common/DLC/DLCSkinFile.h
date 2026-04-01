@@ -1,6 +1,8 @@
 #pragma once
 #include "DLCFile.h"
 #include "..\..\..\Minecraft.Client\HumanoidModel.h"
+// This is added to prevent a building failure, probably should move it to HumanoidModel.h later - Langtanium
+#include "..\..\..\Minecraft.Client\SkinOffset.h"
 
 class DLCSkinFile : public DLCFile
 {
@@ -12,6 +14,7 @@ private:
 	unsigned int m_uiAnimOverrideBitmask;
 	bool m_bIsFree;
 	vector<SKIN_BOX *> m_AdditionalBoxes;
+	vector<SKIN_OFFSET *> m_Offsets;
 
 public:
 
@@ -24,6 +27,8 @@ public:
     bool getParameterAsBool(DLCManager::EDLCParameterType type) override;
 	vector<SKIN_BOX *> *getAdditionalBoxes();
 	int getAdditionalBoxesCount();
+	vector<SKIN_OFFSET *> *getOffsets();
+	int getOffsetsCount();
 	unsigned int getAnimOverrideBitmask() { return m_uiAnimOverrideBitmask;}
 	bool isFree() {return m_bIsFree;}
 };
