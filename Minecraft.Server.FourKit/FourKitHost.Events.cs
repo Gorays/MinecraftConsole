@@ -8,6 +8,8 @@ using Minecraft.Server.FourKit.Event.Player;
 using Minecraft.Server.FourKit.Event.Inventory;
 using Minecraft.Server.FourKit.Inventory;
 using Minecraft.Server.FourKit.Net;
+using Minecraft.Server.FourKit.Event.World;
+using Minecraft.Server.FourKit.Enums;
 
 namespace Minecraft.Server.FourKit;
 
@@ -38,7 +40,38 @@ public static partial class FourKitHost
     }
 
     [UnmanagedCallersOnly]
-    public static void FirePlayerJoin(int entityId, IntPtr namePtr, int nameByteLen, IntPtr uuidPtr, int uuidByteLen)
+    public static int FirePlayerLogin(IntPtr namePtr, int nameByteLen, IntPtr ipPtr, int ipByteLen, int port, int type, IntPtr offlineXUIDPtr, IntPtr onlineXUIDPtr)
+    {
+        try
+        {
+            string name = nameByteLen > 0
+                ? Marshal.PtrToStringUTF8(namePtr, nameByteLen) ?? string.Empty
+                : string.Empty;
+
+            string ipStr = ipByteLen > 0
+                ? Marshal.PtrToStringUTF8(ipPtr, ipByteLen) ?? string.Empty
+                : string.Empty;
+
+            var evt = new PlayerLoginEvent(name, new InetSocketAddress(new InetAddress(ipStr), port), (LoginType)type, unchecked((ulong)Marshal.ReadInt64(onlineXUIDPtr)), unchecked((ulong)Marshal.ReadInt64(offlineXUIDPtr)));
+            FourKit.FireEvent(evt);
+
+            if (evt.hasChangedXuidValues())
+            {
+                Marshal.WriteInt64(offlineXUIDPtr, unchecked((long)evt.getOfflineXuid()));
+                Marshal.WriteInt64(onlineXUIDPtr, unchecked((long)evt.getOnlineXuid()));
+            }
+
+            return evt.isCancelled() ? 1 : 0;
+        }
+        catch (Exception ex)
+        {
+            ServerLog.Error("fourkit", $"FirePlayerLogin error: {ex}");
+            return 0;
+        }
+    }
+
+    [UnmanagedCallersOnly]
+    public static void FirePlayerJoin(int entityId, IntPtr namePtr, int nameByteLen, IntPtr uuidPtr, int uuidByteLen, ulong offlineXUIDPtr, ulong onlineXUIDPtr)
     {
         try
         {
@@ -52,6 +85,8 @@ public static partial class FourKitHost
 
             var player = FourKit.TrackPlayer(entityId, name);
             player.SetPlayerUniqueIdInternal(ParseOrHashGuid(uuidStr));
+            player.SetPlayerRawOnlineXUIDInternal(onlineXUIDPtr);
+            player.SetPlayerRawOfflineXUIDInternal(offlineXUIDPtr);
             SyncPlayerFromNative(player);
             var evt = new PlayerJoinEvent(player);
             FourKit.FireEvent(evt);
@@ -186,6 +221,25 @@ public static partial class FourKitHost
         catch (Exception ex)
         {
             ServerLog.Error("fourkit", $"UpdatePlayerEntityId error: {ex}");
+        }
+    }
+
+    [UnmanagedCallersOnly]
+    public static int FireStructureGrow(int dimId, int x, int y, int z, int treeType, int wasBonemeal, int entityId)
+    {
+        try
+        {
+            Location location = new Location(FourKit.getWorld(dimId), x, y, z);
+
+            StructureGrowEvent evt = new StructureGrowEvent(location, (TreeType)treeType, wasBonemeal == 1, (wasBonemeal == 1 && entityId != -1 ? FourKit.GetPlayerByEntityId(entityId) : null));
+            FourKit.FireEvent(evt);
+
+            return evt.isCancelled() ? 1 : 0;
+        }
+        catch (Exception ex)
+        {
+            ServerLog.Error("fourkit", $"FireStructureGrow error: {ex}");
+            return 0;
         }
     }
 

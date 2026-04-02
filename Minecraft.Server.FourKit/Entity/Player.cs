@@ -2,6 +2,7 @@ namespace Minecraft.Server.FourKit.Entity;
 
 using System.Runtime.InteropServices;
 using Minecraft.Server.FourKit.Command;
+using Minecraft.Server.FourKit.Experimental;
 using Minecraft.Server.FourKit.Inventory;
 using Minecraft.Server.FourKit.Net;
 
@@ -18,11 +19,15 @@ public class Player : HumanEntity, OfflinePlayer, CommandSender
     private float _exp;
     private int _totalExperience;
     private Guid _playerUniqueId;
+    private ulong _playerRawOnlineXUID;
+    private ulong _playerRawOfflineXUID;
     private string? _displayName;
     private bool _sneaking;
     private bool _sprinting;
     private bool _allowFlight;
     private bool _sleepingIgnored;
+
+    private PlayerConnection _connection;
 
     internal bool IsOnline { get; set; }
 
@@ -79,6 +84,12 @@ public class Player : HumanEntity, OfflinePlayer, CommandSender
     /// </summary>
     /// <returns>The player's unique identifier.</returns>
     public new Guid getUniqueId() => _playerUniqueId;
+
+
+    public ulong getRawOnlineXUID() => _playerRawOnlineXUID;
+
+    public ulong getRawOfflineXUID() => _playerRawOfflineXUID;
+
 
     /// <summary>
     /// Gets the player's current saturation level.
@@ -610,6 +621,8 @@ public class Player : HumanEntity, OfflinePlayer, CommandSender
     internal void SetSaturationInternal(float saturation) => _saturation = saturation;
     internal void SetWalkSpeedInternal(float walkSpeed) => _walkSpeed = walkSpeed;
     internal void SetPlayerUniqueIdInternal(Guid id) => _playerUniqueId = id;
+    internal void SetPlayerRawOnlineXUIDInternal(ulong xuid) => _playerRawOnlineXUID = xuid;
+    internal void SetPlayerRawOfflineXUIDInternal(ulong xuid) => _playerRawOfflineXUID = xuid;
     internal void SetSneakingInternal(bool sneaking) => _sneaking = sneaking;
     internal void SetSprintingInternal(bool sprinting) => _sprinting = sprinting;
     internal void SetAllowFlightInternal(bool allowFlight) => _allowFlight = allowFlight;

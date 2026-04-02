@@ -6,7 +6,8 @@ namespace FourKitBridge
     void Initialize();
     void Shutdown();
     bool FirePlayerPreLogin(const std::wstring& name, const std::string& ip, int port);
-    void FirePlayerJoin(int entityId, const std::wstring &name, const std::wstring &uuid);
+    bool FirePlayerLogin(const std::wstring& name, const std::string& ip, int port, int type, unsigned long long* onlineXUID, unsigned long long* offlineXUID);
+    void FirePlayerJoin(int entityId, const std::wstring& name, const std::wstring& uuid, unsigned long long onlineXUID, unsigned long long offlineXUID);
     bool FirePlayerQuit(int entityId);
     bool FirePlayerKick(int entityId, int disconnectReason,
                         std::wstring &outLeaveMessage);
@@ -14,6 +15,7 @@ namespace FourKitBridge
                         double fromX, double fromY, double fromZ,
                         double toX, double toY, double toZ,
                         double *outToX, double *outToY, double *outToZ);
+    bool FireStructureGrow(int dimId, int x, int y, int z, int treeType, bool wasBonemeal = false, int entityId = -1);
     bool FirePlayerChat(int entityId,
                         const std::wstring &message,
                         std::wstring &outFormatted);

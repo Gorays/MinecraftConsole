@@ -10,6 +10,40 @@ Events that implement \ref Minecraft.Server.FourKit.Event.Cancellable "Cancellab
 
 @section player_events Player Events
 
+@subsection playerloginevent PlayerLoginEvent
+
+\ref Minecraft.Server.FourKit.Event.Player.PlayerLoginEvent "PlayerLoginEvent" is fired when a player is about to log in, after pre-login checks but before the join event. You can inspect or modify the player's XUIDs, name, and IP address, and cancel the login. The XUID API is **experimental**: you can set and get the raw XUID values. The offline XUID is the main XUID used by the client; the online XUID is used for guests (splitscreen users).
+
+```csharp
+[EventHandler]
+public void onLogin(PlayerLoginEvent e)
+{
+    // block a specific XUID
+    if (e.getOfflineXuid() == 12345678901234567UL)
+    {
+        e.setCancelled(true);
+    }
+
+    // change the XUID (experimental)
+    e.setOfflineXuid(98765432109876543UL);
+}
+```
+
+| Method | Description |
+|--------|-------------|
+| `getName()` | The player's username attempting to log in. |
+| `getAddress()` | The \ref Minecraft.Server.FourKit.Net.InetSocketAddress "InetSocketAddress" of the connection. |
+| `getLoginType()` | The login type (e.g. online, offline). |
+| `getOfflineXuid()` | **Experimental.** The main XUID used by the client. |
+| `setOfflineXuid(ulong)` | **Experimental.** Set the offline XUID. |
+| `getOnlineXuid()` | **Experimental.** The XUID used for guests (splitscreen users). |
+| `setOnlineXuid(ulong)` | **Experimental.** Set the online XUID. |
+| `hasChangedXuidValues()` | **Experimental.** True if XUID values were changed. |
+| `isCancelled()` | Whether the login is cancelled. |
+| `setCancelled(bool)` | Cancel or allow the login. |
+
+> **Cancellable:** Yes
+
 @subsection playerpreloginevent PlayerPreLoginEvent
 
 \ref Minecraft.Server.FourKit.Event.Player.PlayerPreLoginEvent "PlayerPreLoginEvent" is fired before a player is allowed to join the server. You can inspect the players name and IP address, and cancel the event to prevent them from joining (such as for bans, whitelists, etc).
@@ -556,6 +590,44 @@ public void onPlayerDeath(PlayerDeathEvent e)
 
 ---
 
+
+@section world_events World Events
+
+@subsection structuregrowevent StructureGrowEvent
+
+\ref Minecraft.Server.FourKit.Event.World.StructureGrowEvent "StructureGrowEvent" is fired when an organic structure attempts to grow (Sapling -> Tree), (Mushroom -> Huge Mushroom), either naturally or using bonemeal. You can cancel it, inspect the location, species, and optionally the player who caused it.
+
+```csharp
+[EventHandler]
+public void onStructureGrow(StructureGrowEvent e)
+{
+    // prevent huge mushrooms from growing
+    if (e.getSpecies() == TreeType.BROWN_MUSHROOM || e.getSpecies() == TreeType.RED_MUSHROOM)
+    {
+        e.setCancelled(true);
+    }
+
+    // send a message if grown by player
+    var player = e.getPlayer();
+    if (player != null)
+    {
+        player.sendMessage($"You grew a {e.getSpecies()} at {e.getLocation()}");
+    }
+}
+```
+
+| Method | Description |
+|--------|-------------|
+| `getLocation()` | The location of the structure. |
+| `getSpecies()` | The species type (birch, normal, pine, red mushroom, brown mushroom). |
+| `isFromBonemeal()` | True if the structure was grown using bonemeal. |
+| `getPlayer()` | The player that created the structure, null if not created manually. |
+| `isCancelled()` | Whether the event is cancelled. |
+| `setCancelled(bool)` | Cancel or allow the structure growth. |
+
+> **Cancellable:** Yes
+
+---
 @section block_events Block Events
 
 @subsection blockbreakevent BlockBreakEvent

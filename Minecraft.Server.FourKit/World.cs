@@ -18,7 +18,11 @@ public class World
         _name = name;
     }
 
-    internal int getDimensionId() => _dimensionId;
+    /// <summary>
+    /// Gets the dimension ID of this world.
+    /// </summary>
+    /// <returns>Dimension ID of this world.</returns>
+    public int getDimensionId() => _dimensionId;
 
     /// <summary>
     /// Gets the unique name of this world.

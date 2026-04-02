@@ -241,6 +241,60 @@ void PendingConnection::handleLogin(shared_ptr<LoginPacket> packet)
 	//if (true)// 4J removed !server->onlineMode)
 	bool sentDisconnect = false;
 
+#if defined(_WINDOWS64) && defined(MINECRAFT_SERVER_BUILD)
+	std::string connectionIp = "";
+	int connectionPort = 0;
+
+	if (!connection || !connection->getSocket()) {
+		disconnect(DisconnectPacket::eDisconnect_EndOfStream); //idk what to use here, eventually it should be set by the event
+		return;
+	}
+
+	unsigned char smallId = connection->getSocket()->getSmallId();
+	if (smallId == 0) {
+		disconnect(DisconnectPacket::eDisconnect_EndOfStream); //idk what to use here, eventually it should be set by the event
+		return;
+	}
+
+	if (!ServerRuntime::ServerLogManager::TryGetConnectionRemoteIp(smallId, &connectionIp))
+	{
+		SOCKET sock = WinsockNetLayer::GetSocketForSmallId(smallId);
+		if (sock != INVALID_SOCKET)
+		{
+			sockaddr_in addr;
+			int addrLen = sizeof(addr);
+			if (getpeername(sock, (sockaddr*)&addr, &addrLen) == 0)
+			{
+				char ipBuf[64] = {};
+				if (inet_ntop(AF_INET, &addr.sin_addr, ipBuf, sizeof(ipBuf)))
+				{
+					connectionIp = ipBuf;
+					connectionPort = (int)ntohs(addr.sin_port);
+				}
+			}
+		}
+		if (connectionIp.empty()) {
+			disconnect(DisconnectPacket::eDisconnect_EndOfStream); //idk what to use here, eventually it should be set by the event
+			return;
+		}
+	}
+	else {
+		SOCKET sock = WinsockNetLayer::GetSocketForSmallId(smallId);
+		if (sock != INVALID_SOCKET)
+		{
+			sockaddr_in addr;
+			int addrLen = sizeof(addr);
+			if (getpeername(sock, (sockaddr*)&addr, &addrLen) == 0)
+				connectionPort = (int)ntohs(addr.sin_port);
+		}
+	}
+
+	if (FourKitBridge::FirePlayerLogin(packet->userName, connectionIp, connectionPort, 1, &packet->m_onlineXuid, &packet->m_offlineXuid)) {
+		disconnect(DisconnectPacket::eDisconnect_EndOfStream); //idk what to use here, eventually it should be set by the event
+		return;
+	}
+#endif
+
 	// Use the same Xuid choice as handleAcceptedLogin (offline first, online fallback).
 	// 
 	PlayerUID loginXuid = packet->m_offlineXuid;
@@ -381,11 +435,65 @@ void PendingConnection::handleAcceptedLogin(shared_ptr<LoginPacket> packet)
 		return;
 	}
 
+#if defined(_WINDOWS64) && defined(MINECRAFT_SERVER_BUILD)
+	std::string connectionIp = "";
+	int connectionPort = 0;
+
+	if (!connection || !connection->getSocket()) {
+		disconnect(DisconnectPacket::eDisconnect_EndOfStream); //idk what to use here, eventually it should be set by the event
+		return;
+	}
+
+	unsigned char smallId = connection->getSocket()->getSmallId();
+	if (smallId == 0) {
+		disconnect(DisconnectPacket::eDisconnect_EndOfStream); //idk what to use here, eventually it should be set by the event
+		return;
+	}
+
+	if (!ServerRuntime::ServerLogManager::TryGetConnectionRemoteIp(smallId, &connectionIp))
+	{
+		SOCKET sock = WinsockNetLayer::GetSocketForSmallId(smallId);
+		if (sock != INVALID_SOCKET)
+		{
+			sockaddr_in addr;
+			int addrLen = sizeof(addr);
+			if (getpeername(sock, (sockaddr*)&addr, &addrLen) == 0)
+			{
+				char ipBuf[64] = {};
+				if (inet_ntop(AF_INET, &addr.sin_addr, ipBuf, sizeof(ipBuf)))
+				{
+					connectionIp = ipBuf;
+					connectionPort = (int)ntohs(addr.sin_port);
+				}
+			}
+		}
+		if (connectionIp.empty()) {
+			disconnect(DisconnectPacket::eDisconnect_EndOfStream); //idk what to use here, eventually it should be set by the event
+			return;
+		}
+	}
+	else {
+		SOCKET sock = WinsockNetLayer::GetSocketForSmallId(smallId);
+		if (sock != INVALID_SOCKET)
+		{
+			sockaddr_in addr;
+			int addrLen = sizeof(addr);
+			if (getpeername(sock, (sockaddr*)&addr, &addrLen) == 0)
+				connectionPort = (int)ntohs(addr.sin_port);
+		}
+	}
+
+	if (FourKitBridge::FirePlayerLogin(packet->userName, connectionIp, connectionPort, 2, &packet->m_onlineXuid, &packet->m_offlineXuid)) {
+		disconnect(DisconnectPacket::eDisconnect_EndOfStream); //idk what to use here, eventually it should be set by the event
+		return;
+	}
+#endif
+
 	// Guests use the online xuid, everyone else uses the offline one
 	PlayerUID playerXuid = packet->m_offlineXuid;
-	if(playerXuid == INVALID_XUID) playerXuid = packet->m_onlineXuid;
+	if (playerXuid == INVALID_XUID) playerXuid = packet->m_onlineXuid;
 
-	shared_ptr<ServerPlayer> playerEntity = server->getPlayers()->getPlayerForLogin(this, name, playerXuid,packet->m_onlineXuid);
+	shared_ptr<ServerPlayer> playerEntity = server->getPlayers()->getPlayerForLogin(this, name, playerXuid, packet->m_onlineXuid);
 	if (playerEntity != nullptr)
 	{
 #if defined(_WINDOWS64) && defined(MINECRAFT_SERVER_BUILD)

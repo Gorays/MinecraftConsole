@@ -118,7 +118,7 @@ void PlayerConnection::tick()
 #if defined(_WINDOWS64) && defined(MINECRAFT_SERVER_BUILD)
     if (!hasDoneFirstTickFourKit)
     {
-		FourKitBridge::FirePlayerJoin(player->entityId, player->name, player->getUUID());
+		FourKitBridge::FirePlayerJoin(player->entityId, player->name, player->getUUID(), (unsigned long long)player->getOnlineXuid(), (unsigned long long)player->getXuid());
         hasDoneFirstTickFourKit = true;
     }
 #endif
