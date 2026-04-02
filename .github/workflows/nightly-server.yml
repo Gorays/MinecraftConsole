@@ -6,12 +6,11 @@ on:
     branches:
     - 'main'
     - 'feature/plugin-api'
-    paths:
-      - '**'
-      - '!.gitignore'
-      - '!*.md'
-      - '!.github/**'
-      - '.github/workflows/nightly-server.yml'
+    paths-ignore:
+      - '.gitignore'
+      - '*.md'
+      - '.github/**'
+      - '!.github/workflows/nightly-server.yml'
 
 permissions:
   contents: write
