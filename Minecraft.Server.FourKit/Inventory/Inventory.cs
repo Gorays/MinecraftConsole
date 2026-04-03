@@ -60,8 +60,17 @@ public class Inventory : IEnumerable<ItemStack>
             _items[i]?.UnbindFromInventory();
             if (id > 0 && count > 0)
             {
-                _items[i] = new ItemStack(id, count, (short)aux);
-                _items[i]!.BindToInventory(this, i);
+                if (_items[i] == null)
+                {
+                    _items[i] = new ItemStack(id, count, (short)aux);
+                }
+                else
+                {
+                    _items[i]!.setTypeId(id);
+                    _items[i]!.setAmount(count);
+                    _items[i]!.setDurability((short)aux);
+                }
+                _items[i]!.BindToInventory(this, i); //should we unbind and rebind or just keep the bind?
             }
             else
             {
