@@ -43,16 +43,25 @@ public class PlayerInventory : Inventory
 
         for (int i = 0; i < INVENTORY_SIZE; i++)
         {
-            int id = buf[i * 3];
-            int count = buf[i * 3 + 1];
-            int aux = buf[i * 3 + 2];
+            int id = buf[i * 3 + 0];
+            int aux = buf[i * 3 + 1];
+            int packed = buf[i * 3 + 2];
+
+            ushort count = (ushort)((packed >> 8) & 0xFFFF);
+
+            byte flags = (byte)((packed >> 24) & 0xFF);
+            bool hasMetadata = (flags & 0x1) != 0;
+
             _items[i]?.UnbindFromInventory();
             if (id > 0 && count > 0)
             {
                 var stack = new ItemStack(id, count, (short)aux);
-                var meta = ReadMetaFromNative(entityId, i);
-                if (meta != null)
-                    stack.setItemMetaInternal(meta);
+                if (hasMetadata)
+                {
+                    var meta = ReadMetaFromNative(entityId, i);
+                    if (meta != null)
+                        stack.setItemMetaInternal(meta);
+                }
                 _items[i] = stack;
                 stack.BindToInventory(this, i);
             }
