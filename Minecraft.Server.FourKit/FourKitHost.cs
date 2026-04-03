@@ -53,44 +53,45 @@ public static partial class FourKitHost
         return new Guid(System.Security.Cryptography.MD5.HashData(System.Text.Encoding.UTF8.GetBytes(s)));
     }
 
+    static double[] s_playerSnapshotBuffer = new double[27];
+    static GCHandle? s_playerSnapshotBuffer_Handle = null;
+
     // double[27] = { x, y, z, health, maxHealth, fallDistance, gameMode, walkSpeed, yaw, pitch, dimension, isSleeping, sleepTimer, sneaking, sprinting, onGround, velocityX, velocityY, velocityZ, allowFlight, sleepingIgnored, experienceLevel, experienceProgress, totalExperience, foodLevel, saturation, exhaustion }
     internal static void SyncPlayerFromNative(Player player)
     {
         if (NativeBridge.GetPlayerSnapshot == null)
             return;
-        double[] buf = new double[27];
-        var gh = GCHandle.Alloc(buf, GCHandleType.Pinned);
-        try
+
+        if (s_playerSnapshotBuffer_Handle == null)
         {
-            NativeBridge.GetPlayerSnapshot(player.getEntityId(), gh.AddrOfPinnedObject());
+            s_playerSnapshotBuffer_Handle = GCHandle.Alloc(s_playerSnapshotBuffer, GCHandleType.Pinned);
         }
-        finally
-        {
-            gh.Free();
-        }
-        int dimId = (int)buf[10];
+
+        NativeBridge.GetPlayerSnapshot(player.getEntityId(), s_playerSnapshotBuffer_Handle.GetValueOrDefault().AddrOfPinnedObject());
+
+        int dimId = (int)s_playerSnapshotBuffer[10];
         player.SetDimensionInternal(dimId);
         var world = FourKit.getWorld(dimId);
-        player.SetLocation(new Location(world, buf[0], buf[1], buf[2], (float)buf[8], (float)buf[9]));
-        player.SetHealthInternal(buf[3]);
-        player.SetMaxHealthInternal(buf[4]);
-        player.SetFallDistanceInternal((float)buf[5]);
-        player.SetGameModeInternal((GameMode)(int)buf[6]);
-        player.SetWalkSpeedInternal((float)buf[7]);
-        player.SetSleepingInternal(buf[11] != 0.0);
-        player.SetSleepTicksInternal((int)buf[12]);
-        player.SetSneakingInternal(buf[13] != 0.0);
-        player.SetSprintingInternal(buf[14] != 0.0);
-        player.SetOnGroundInternal(buf[15] != 0.0);
-        player.SetVelocityInternal(buf[16], buf[17], buf[18]);
-        player.SetAllowFlightInternal(buf[19] != 0.0);
-        player.SetSleepingIgnoredInternal(buf[20] != 0.0);
-        player.SetLevelInternal((int)buf[21]);
-        player.SetExpInternal((float)buf[22]);
-        player.SetTotalExperienceInternal((int)buf[23]);
-        player.SetFoodLevelInternal((int)buf[24]);
-        player.SetSaturationInternal((float)buf[25]);
-        player.SetExhaustionInternal((float)buf[26]);
+        player.SetLocation(new Location(world, s_playerSnapshotBuffer[0], s_playerSnapshotBuffer[1], s_playerSnapshotBuffer[2], (float)s_playerSnapshotBuffer[8], (float)s_playerSnapshotBuffer[9]));
+        player.SetHealthInternal(s_playerSnapshotBuffer[3]);
+        player.SetMaxHealthInternal(s_playerSnapshotBuffer[4]);
+        player.SetFallDistanceInternal((float)s_playerSnapshotBuffer[5]);
+        player.SetGameModeInternal((GameMode)(int)s_playerSnapshotBuffer[6]);
+        player.SetWalkSpeedInternal((float)s_playerSnapshotBuffer[7]);
+        player.SetSleepingInternal(s_playerSnapshotBuffer[11] != 0.0);
+        player.SetSleepTicksInternal((int)s_playerSnapshotBuffer[12]);
+        player.SetSneakingInternal(s_playerSnapshotBuffer[13] != 0.0);
+        player.SetSprintingInternal(s_playerSnapshotBuffer[14] != 0.0);
+        player.SetOnGroundInternal(s_playerSnapshotBuffer[15] != 0.0);
+        player.SetVelocityInternal(s_playerSnapshotBuffer[16], s_playerSnapshotBuffer[17], s_playerSnapshotBuffer[18]);
+        player.SetAllowFlightInternal(s_playerSnapshotBuffer[19] != 0.0);
+        player.SetSleepingIgnoredInternal(s_playerSnapshotBuffer[20] != 0.0);
+        player.SetLevelInternal((int)s_playerSnapshotBuffer[21]);
+        player.SetExpInternal((float)s_playerSnapshotBuffer[22]);
+        player.SetTotalExperienceInternal((int)s_playerSnapshotBuffer[23]);
+        player.SetFoodLevelInternal((int)s_playerSnapshotBuffer[24]);
+        player.SetSaturationInternal((float)s_playerSnapshotBuffer[25]);
+        player.SetExhaustionInternal((float)s_playerSnapshotBuffer[26]);
     }
 
     internal static void BroadcastNativeMessage(string message)

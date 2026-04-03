@@ -48,14 +48,29 @@ public class Inventory : IEnumerable<ItemStack>
 
         for (int i = 0; i < _items.Length; i++)
         {
-            int id = buf[i * 3];
-            int count = buf[i * 3 + 1];
-            int aux = buf[i * 3 + 2];
+            int id = buf[i * 3 + 0];
+            int aux = buf[i * 3 + 1];
+            int packed = buf[i * 3 + 2];
+
+            ushort count = (ushort)((packed >> 8) & 0xFFFF);
+
+            //byte flags = (byte)((packed >> 24) & 0xFF);
+            //bool hasMetadata = (flags & 0x1) != 0; //unused here
+
             _items[i]?.UnbindFromInventory();
             if (id > 0 && count > 0)
             {
-                _items[i] = new ItemStack(id, count, (short)aux);
-                _items[i]!.BindToInventory(this, i);
+                if (_items[i] == null)
+                {
+                    _items[i] = new ItemStack(id, count, (short)aux);
+                }
+                else
+                {
+                    _items[i]!.setTypeId(id);
+                    _items[i]!.setAmount(count);
+                    _items[i]!.setDurability((short)aux);
+                }
+                _items[i]!.BindToInventory(this, i); //should we unbind and rebind or just keep the bind?
             }
             else
             {
