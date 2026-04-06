@@ -4,6 +4,7 @@ using Minecraft.Server.FourKit.Command;
 using Minecraft.Server.FourKit.Entity;
 using Minecraft.Server.FourKit.Event;
 using Minecraft.Server.FourKit.Inventory;
+using Minecraft.Server.FourKit.Plugin;
 
 public static class FourKit
 {
@@ -351,4 +352,25 @@ public static class FourKit
     {
         return new Inventory.Inventory(title, type, type.getDefaultSize());
     }
+
+    /// <summary>
+    /// Checks if the given plugin is loaded and returns it when applicable.
+    /// <para>
+    /// Please note that the name of the plugin is case-sensitive.
+    /// </para>
+    /// </summary>
+    /// <param name="name">Name of the plugin to check.</param>
+    /// <returns>Plugin if it exists, otherwise null</returns>
+    public static ServerPlugin? getPlugin(string name) {
+        var loadedPlugins = Minecraft.Server.FourKit.FourKitHost.getLoadedPlugins().Where(x => x.name == name);
+
+	if (loadedPlugins.Count() > 1) ServerLog.Warn("fourkit", $"More than one instance of a(n) '{name}' plugin.");
+	return loadedPlugins.FirstOrDefault();
+    }
+
+    /// <summary>
+    /// Gets a list of all currently loaded plugins.
+    /// </summary>
+    /// <returns>The array of plugins.</returns>
+    public static ServerPlugin[] getPlugins() => Minecraft.Server.FourKit.FourKitHost.getLoadedPlugins().ToArray(); // returns an array for better compatibility for bukkit->fourkit
 }

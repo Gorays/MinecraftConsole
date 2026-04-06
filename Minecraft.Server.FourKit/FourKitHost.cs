@@ -9,6 +9,8 @@ public static partial class FourKitHost
 {
     private static PluginLoader? s_loader;
 
+    public static IReadOnlyList<Minecraft.Server.FourKit.Plugin.ServerPlugin> getLoadedPlugins() => s_loader?.Plugins ?? [];
+
     [UnmanagedCallersOnly]
     public static void Initialize()
     {
