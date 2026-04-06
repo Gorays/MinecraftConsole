@@ -365,7 +365,7 @@ public static class FourKit
     /// <param name="name">Name of the plugin to check.</param>
     /// <returns>Plugin if it exists, otherwise null</returns>
     public static ServerPlugin? getPlugin(string name) {
-        var loadedPlugins = Minecraft.Server.FourKit.FourKitHost.getLoadedPlugins().Where(x => x.name == name);
+        var loadedPlugins = FourKitHost.getLoadedPlugins().Where(x => x.name == name);
 
 	if (loadedPlugins.Count() > 1) ServerLog.Warn("fourkit", $"More than one instance of a(n) '{name}' plugin.");
 	return loadedPlugins.FirstOrDefault();
@@ -375,5 +375,17 @@ public static class FourKit
     /// Gets a list of all currently loaded plugins.
     /// </summary>
     /// <returns>The array of plugins.</returns>
-    public static ServerPlugin[] getPlugins() => Minecraft.Server.FourKit.FourKitHost.getLoadedPlugins().ToArray(); // returns an array for better compatibility for bukkit->fourkit
+    public static ServerPlugin[] getPlugins() => FourKitHost.getLoadedPlugins().ToArray(); // returns an array for better compatibility for bukkit->fourkit
+
+    /// <summary>
+    /// Enables the specified plugin.
+    /// </summary>
+    /// <param name="plugin">Plugin to enable.</param>
+    public static void enablePlugin(ServerPlugin plugin) => FourKitHost.s_loader?.EnablePlugin(plugin);
+
+    /// <summary>
+    /// Disables the specified plugin.
+    /// </summary>
+    /// <param name="plugin">Plugin to disable.</param>
+    public static void disablePlugin(ServerPlugin plugin) => FourKitHost.s_loader?.DisablePlugin(plugin);
 }
