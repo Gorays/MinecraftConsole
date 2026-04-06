@@ -88,6 +88,12 @@ internal static class NativeBridge
     internal delegate int NativeGetPlayerAddressDelegate(int entityId, IntPtr outIpBuf, int outIpBufSize, IntPtr outPort);
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate int NativeGetPlayerLatencyDelegate(int entityId);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate int NativeSendRawDelegate(int entityId, IntPtr dataBuf, int dataBufSize);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     internal delegate void NativeGetPlayerInventoryDelegate(int entityId, IntPtr outBuffer);
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
@@ -203,6 +209,8 @@ internal static class NativeBridge
     internal static NativeBanPlayerDelegate? BanPlayer;
     internal static NativeBanPlayerIpDelegate? BanPlayerIp;
     internal static NativeGetPlayerAddressDelegate? GetPlayerAddress;
+    internal static NativeGetPlayerLatencyDelegate? GetPlayerLatency;
+    internal static NativeSendRawDelegate? SendRaw;
     internal static NativeGetPlayerInventoryDelegate? GetPlayerInventory;
     internal static NativeSetPlayerInventorySlotDelegate? SetPlayerInventorySlot;
     internal static NativeGetContainerContentsDelegate? GetContainerContents;
@@ -264,12 +272,18 @@ internal static class NativeBridge
         DropItem = Marshal.GetDelegateForFunctionPointer<NativeDropItemDelegate>(dropItem);
     }
 
-    internal static void SetPlayerCallbacks(IntPtr kickPlayer, IntPtr banPlayer, IntPtr banPlayerIp, IntPtr getPlayerAddress)
+    internal static void SetPlayerCallbacks(IntPtr kickPlayer, IntPtr banPlayer, IntPtr banPlayerIp, IntPtr getPlayerAddress, IntPtr getPlayerLatency)
     {
         KickPlayer = Marshal.GetDelegateForFunctionPointer<NativeKickPlayerDelegate>(kickPlayer);
         BanPlayer = Marshal.GetDelegateForFunctionPointer<NativeBanPlayerDelegate>(banPlayer);
         BanPlayerIp = Marshal.GetDelegateForFunctionPointer<NativeBanPlayerIpDelegate>(banPlayerIp);
         GetPlayerAddress = Marshal.GetDelegateForFunctionPointer<NativeGetPlayerAddressDelegate>(getPlayerAddress);
+        GetPlayerLatency = Marshal.GetDelegateForFunctionPointer<NativeGetPlayerLatencyDelegate>(getPlayerLatency);
+    }
+
+    internal static void SetPlayerConnectionCallbacks(IntPtr sendRaw)
+    {
+        SendRaw = Marshal.GetDelegateForFunctionPointer<NativeSendRawDelegate>(sendRaw);
     }
 
     internal static void SetInventoryCallbacks(IntPtr getPlayerInventory, IntPtr setPlayerInventorySlot, IntPtr getContainerContents, IntPtr setContainerSlot, IntPtr getContainerViewerEntityIds, IntPtr closeContainer, IntPtr openVirtualContainer, IntPtr getItemMeta, IntPtr setItemMeta, IntPtr setHeldItemSlot)

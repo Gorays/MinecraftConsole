@@ -32,15 +32,28 @@ public static partial class FourKitHost
     }
 
     [UnmanagedCallersOnly]
-    public static void SetPlayerCallbacks(IntPtr kickPlayer, IntPtr banPlayer, IntPtr banPlayerIp, IntPtr getPlayerAddress)
+    public static void SetPlayerCallbacks(IntPtr kickPlayer, IntPtr banPlayer, IntPtr banPlayerIp, IntPtr getPlayerAddress, IntPtr getPlayerLatency)
     {
         try
         {
-            NativeBridge.SetPlayerCallbacks(kickPlayer, banPlayer, banPlayerIp, getPlayerAddress);
+            NativeBridge.SetPlayerCallbacks(kickPlayer, banPlayer, banPlayerIp, getPlayerAddress, getPlayerLatency);
         }
         catch (Exception ex)
         {
             ServerLog.Error("fourkit", $"SetPlayerCallbacks error: {ex}");
+        }
+    }
+
+    [UnmanagedCallersOnly]
+    public static void SetPlayerConnectionCallbacks(IntPtr sendRaw)
+    {
+        try
+        {
+            NativeBridge.SetPlayerConnectionCallbacks(sendRaw);
+        }
+        catch (Exception ex)
+        {
+            ServerLog.Error("fourkit", $"SetPlayerConnectionCallbacks error: {ex}");
         }
     }
 

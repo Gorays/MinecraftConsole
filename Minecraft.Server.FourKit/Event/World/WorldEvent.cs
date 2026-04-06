@@ -6,7 +6,7 @@ public class WorldEvent : Event
 {
     internal World? _world;
 
-    public WorldEvent(World? world) : base()
+    internal WorldEvent(World? world) : base()
     {
         _world = world;
     }

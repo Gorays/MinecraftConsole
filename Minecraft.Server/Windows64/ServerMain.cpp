@@ -678,6 +678,7 @@ int main(int argc, char **argv)
 			{
 				LogWorldIO("requesting autosave");
 				app.SetXuiServerAction(kServerActionPad, eXuiServerAction_AutoSaveGame);
+				FourKitBridge::FireWorldSave();
 				autosaveRequested = true;
 			}
 			nextAutosaveTick = now + autosaveIntervalMs;
@@ -687,6 +688,8 @@ int main(int argc, char **argv)
 	}
 	serverCli.Stop();
 	app.m_bShutdown = true;
+
+	FourKitBridge::Shutdown(); //close out the translation layer early for plugin shutdown
 
 	LogInfof("shutdown", "Dedicated server stopped");
 	MinecraftServer *server = MinecraftServer::getInstance();
@@ -721,7 +724,6 @@ int main(int argc, char **argv)
 	}
 
 	LogInfof("shutdown", "Cleaning up and exiting.");
-	FourKitBridge::Shutdown();
 	WinsockNetLayer::Shutdown();
 	LogDebugf("shutdown", "Network layer shutdown complete.");
 	g_NetworkManager.Terminate();

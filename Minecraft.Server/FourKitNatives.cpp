@@ -612,6 +612,25 @@ int __cdecl NativeGetPlayerAddress(int entityId, char *outIpBuf, int outIpBufSiz
     return 1;
 }
 
+int __cdecl NativeGetPlayerLatency(int entityId)
+{
+    auto player = FindPlayer(entityId);
+    if (!player) return -1;
+
+    return player->latency;
+}
+
+int __cdecl NativeSendRaw(int entityId, unsigned char *bufferData, int bufferSize)
+{
+    auto player = FindPlayer(entityId);
+    if (!player) return -1;
+
+    if (!player->connection || !player->connection->connection)
+        return -1;
+
+    player->connection->connection->send(bufferData, bufferSize);
+}
+
 void WriteInventoryItemData(std::shared_ptr<ItemInstance> item, int index, int* outBuffer) {
     if (item) {
         //ItemFlags Key:

@@ -6,6 +6,9 @@ using Minecraft.Server.FourKit.Event;
 using Minecraft.Server.FourKit.Inventory;
 using Minecraft.Server.FourKit.Plugin;
 
+/// <summary>
+/// The main entry point for the FourKit plugin API.
+/// </summary>
 public static class FourKit
 {
     private static readonly EventDispatcher _dispatcher = new();

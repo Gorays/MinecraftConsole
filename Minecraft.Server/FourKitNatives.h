@@ -34,7 +34,11 @@ namespace FourKitBridge
     void __cdecl NativeKickPlayer(int entityId, int reason);
     int __cdecl NativeBanPlayer(int entityId, const char *reasonUtf8, int reasonByteLen);
     int __cdecl NativeBanPlayerIp(int entityId, const char *reasonUtf8, int reasonByteLen);
-    int __cdecl NativeGetPlayerAddress(int entityId, char *outIpBuf, int outIpBufSize, int *outPort);
+    int __cdecl NativeGetPlayerAddress(int entityId, char* outIpBuf, int outIpBufSize, int* outPort);
+    int __cdecl NativeGetPlayerLatency(int entityId);
+
+    //plr connection
+    int __cdecl NativeSendRaw(int entityId, unsigned char* dataBuf, int dataBufSize);
 
     // inv
     void __cdecl NativeGetPlayerInventory(int entityId, int *outData);

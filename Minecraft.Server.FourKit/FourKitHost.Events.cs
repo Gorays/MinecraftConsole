@@ -16,6 +16,19 @@ namespace Minecraft.Server.FourKit;
 public static partial class FourKitHost
 {
     [UnmanagedCallersOnly]
+    public static void FireWorldSave()
+    {
+        try
+        {
+            FourKit.FireEvent(new WorldSaveEvent());
+        }
+        catch (Exception ex)
+        {
+            ServerLog.Error("fourkit", $"FireWorldSave error: {ex}");
+        }
+    }
+
+    [UnmanagedCallersOnly]
     public static int FirePlayerPreLogin(IntPtr namePtr, int nameByteLen, IntPtr ipPtr, int ipByteLen, int port)
     {
         try
@@ -34,7 +47,7 @@ public static partial class FourKitHost
         }
         catch (Exception ex)
         {
-            ServerLog.Error("fourkit", $"FirePlayerJoin error: {ex}");
+            ServerLog.Error("fourkit", $"FirePlayerPreLogin error: {ex}");
             return 0;
         }
     }

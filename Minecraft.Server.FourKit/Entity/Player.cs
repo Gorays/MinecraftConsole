@@ -38,6 +38,7 @@ public class Player : HumanEntity, OfflinePlayer, CommandSender
         SetNameInternal(name);
         IsOnline = true;
         _playerInventory._holder = this;
+        _connection = new PlayerConnection(this);
     }
 
     /// <inheritdoc/>
@@ -54,6 +55,13 @@ public class Player : HumanEntity, OfflinePlayer, CommandSender
         SetLocation(location);
         return true;
     }
+
+    /// <summary>
+    /// <b>Experimental.</b> Gets the player's <see cref="PlayerConnection"/>, which can be used
+    /// to send raw packet data directly to the client.
+    /// </summary>
+    /// <returns>The player's connection.</returns>
+    public PlayerConnection getConnection() => _connection;
 
     /// <inheritdoc/>
     public Player? getPlayer() => IsOnline ? this : null;
@@ -86,10 +94,32 @@ public class Player : HumanEntity, OfflinePlayer, CommandSender
     public new Guid getUniqueId() => _playerUniqueId;
 
 
+    /// <summary>
+    /// <b>Experimental.</b> Gets the raw online XUID (Xbox User ID) for this player.
+    /// The online XUID is used for guests.
+    /// </summary>
+    /// <returns>The raw online XUID value.</returns>
     public ulong getRawOnlineXUID() => _playerRawOnlineXUID;
 
+    /// <summary>
+    /// <b>Experimental.</b> Gets the raw offline XUID (Xbox User ID) for this player.
+    /// The offline XUID is the main XUID used by the client.
+    /// </summary>
+    /// <returns>The raw offline XUID value.</returns>
     public ulong getRawOfflineXUID() => _playerRawOfflineXUID;
 
+    /// <summary>
+    /// Gets the player's estimated ping in milliseconds.
+    /// This value represents a weighted average of the response time to application layer ping packets sent. This value does not represent the network round trip time and as such may have less granularity and be impacted by other sources. For these reasons it should not be used for anti-cheat purposes. Its recommended use is only as a qualitative indicator of connection quality.
+    /// </summary>
+    /// <returns>The player's estimated ping in milliseconds.</returns>
+    public int getPing()
+    {
+        if (NativeBridge.GetPlayerLatency == null)
+            return -1;
+
+        return NativeBridge.GetPlayerLatency(getEntityId());
+    }
 
     /// <summary>
     /// Gets the player's current saturation level.

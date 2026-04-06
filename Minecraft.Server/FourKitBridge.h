@@ -5,6 +5,7 @@ namespace FourKitBridge
 {
     void Initialize();
     void Shutdown();
+    void FireWorldSave();
     bool FirePlayerPreLogin(const std::wstring& name, const std::string& ip, int port);
     bool FirePlayerLogin(const std::wstring& name, const std::string& ip, int port, int type, unsigned long long* onlineXUID, unsigned long long* offlineXUID);
     void FirePlayerJoin(int entityId, const std::wstring& name, const std::wstring& uuid, unsigned long long onlineXUID, unsigned long long offlineXUID);
