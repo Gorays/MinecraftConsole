@@ -84,4 +84,12 @@ namespace FourKitBridge
     int FireInventoryClick(int entityId, int slot, int button, int clickType);
     bool FireBedEnter(int entityId, int dimId, int bedX, int bedY, int bedZ);
     void FireBedLeave(int entityId, int dimId, int bedX, int bedY, int bedZ);
+    bool FireBlockGrow(int dimId, int x, int y, int z, int newTileId, int newTileData);
+    bool FireBlockForm(int dimId, int x, int y, int z, int newTileId, int newTileData);
+    bool FireBlockBurn(int dimId, int x, int y, int z);
+    bool FireBlockSpread(int dimId, int x, int y, int z, int srcX, int srcY, int srcZ, int newTileId, int newTileData);
+    bool FirePistonExtend(int dimId, int x, int y, int z, int direction, int length);
+    bool FirePistonRetract(int dimId, int x, int y, int z, int direction);
+    bool FireCommandPreprocess(int entityId, const std::wstring &commandLine, std::wstring &outCommand);
+    bool FireBlockFromTo(int dimId, int fromX, int fromY, int fromZ, int toX, int toY, int toZ, int face);
 }

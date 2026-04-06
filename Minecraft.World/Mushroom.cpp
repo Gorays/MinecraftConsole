@@ -53,6 +53,9 @@ void Mushroom::tick(Level *level, int x, int y, int z, Random *random)
 
 				if (level->isEmptyTile(x2, y2, z2) && canSurvive(level, x2, y2, z2))
 				{
+#if defined(_WINDOWS64) && defined(MINECRAFT_SERVER_BUILD)
+					if (!FourKitBridge::FireBlockSpread(level->dimension->id, x2, y2, z2, x, y, z, id, 0))
+#endif
 					level->setTileAndData(x2, y2, z2, id, 0, UPDATE_CLIENTS);
 				}
 	}

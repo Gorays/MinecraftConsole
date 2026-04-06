@@ -24,17 +24,11 @@ public abstract class InventoryInteractEvent : InventoryEvent, Cancellable
         return transaction.getPlayer();
     }
 
-    /// <summary>
-    /// Gets the cancellation state of this event. A cancelled event will not
-    /// be executed in the server, but will still pass to other plugins.
-    /// </summary>
-    /// <returns>true if this event is cancelled.</returns>
+
+    /// <inheritdoc />
     public bool isCancelled() => _cancelled;
 
-    /// <summary>
-    /// Sets the cancellation state of this event. A cancelled event will not
-    /// be executed in the server, but will still pass to other plugins.
-    /// </summary>
-    /// <param name="cancel">true if you wish to cancel this event.</param>
+
+    /// <inheritdoc />
     public void setCancelled(bool cancel) => _cancelled = cancel;
 }

@@ -872,6 +872,51 @@ public static partial class FourKitHost
     }
 
     [UnmanagedCallersOnly]
+    public static int FireCommandPreprocess(int entityId, IntPtr cmdUtf8, int cmdByteLen, IntPtr outBuf, int outBufSize, IntPtr outLenPtr)
+    {
+        try
+        {
+            var player = FourKit.GetPlayerByEntityId(entityId);
+            if (player == null)
+                return 0;
+
+            SyncPlayerFromNative(player);
+
+            string commandLine = cmdByteLen > 0
+                ? Marshal.PtrToStringUTF8(cmdUtf8, cmdByteLen) ?? string.Empty
+                : string.Empty;
+
+            if (string.IsNullOrEmpty(commandLine))
+                return 0;
+
+            var preEvt = new Event.Player.PlayerCommandPreprocessEvent(player, commandLine);
+            FourKit.FireEvent(preEvt);
+
+            if (preEvt.isCancelled())
+                return 1;
+
+            string modified = preEvt.getMessage();
+            if (modified != commandLine && outBuf != IntPtr.Zero && outBufSize > 0)
+            {
+                byte[] utf8Bytes = System.Text.Encoding.UTF8.GetBytes(modified);
+                if (utf8Bytes.Length < outBufSize)
+                {
+                    Marshal.Copy(utf8Bytes, 0, outBuf, utf8Bytes.Length);
+                    if (outLenPtr != IntPtr.Zero)
+                        Marshal.WriteInt32(outLenPtr, utf8Bytes.Length);
+                }
+            }
+
+            return 0;
+        }
+        catch (Exception ex)
+        {
+            ServerLog.Error("fourkit", $"FireCommandPreprocess error: {ex}");
+            return 0;
+        }
+    }
+
+    [UnmanagedCallersOnly]
     public static int HandleConsoleCommand(IntPtr cmdUtf8, int cmdByteLen)
     {
         try
@@ -1063,6 +1108,146 @@ public static partial class FourKitHost
         catch (Exception ex)
         {
             ServerLog.Error("fourkit", $"FireBedLeave error: {ex}");
+        }
+    }
+
+    [UnmanagedCallersOnly]
+    public static int FireBlockGrow(int dimId, int x, int y, int z, int newTileId, int newTileData)
+    {
+        try
+        {
+            var world = FourKit.getWorld(dimId);
+            var block = new Block.Block(world, x, y, z);
+            var newState = new Block.BlockState(world, x, y, z, newTileId, newTileData);
+            var evt = new Event.Block.BlockGrowEvent(block, newState);
+            FourKit.FireEvent(evt);
+            return evt.isCancelled() ? 1 : 0;
+        }
+        catch (Exception ex)
+        {
+            ServerLog.Error("fourkit", $"FireBlockGrow error: {ex}");
+            return 0;
+        }
+    }
+
+    [UnmanagedCallersOnly]
+    public static int FireBlockForm(int dimId, int x, int y, int z, int newTileId, int newTileData)
+    {
+        try
+        {
+            var world = FourKit.getWorld(dimId);
+            var block = new Block.Block(world, x, y, z);
+            var newState = new Block.BlockState(world, x, y, z, newTileId, newTileData);
+            var evt = new Event.Block.BlockFormEvent(block, newState);
+            FourKit.FireEvent(evt);
+            return evt.isCancelled() ? 1 : 0;
+        }
+        catch (Exception ex)
+        {
+            ServerLog.Error("fourkit", $"FireBlockForm error: {ex}");
+            return 0;
+        }
+    }
+
+    [UnmanagedCallersOnly]
+    public static int FireBlockBurn(int dimId, int x, int y, int z)
+    {
+        try
+        {
+            var world = FourKit.getWorld(dimId);
+            var block = new Block.Block(world, x, y, z);
+            var evt = new Event.Block.BlockBurnEvent(block);
+            FourKit.FireEvent(evt);
+            return evt.isCancelled() ? 1 : 0;
+        }
+        catch (Exception ex)
+        {
+            ServerLog.Error("fourkit", $"FireBlockBurn error: {ex}");
+            return 0;
+        }
+    }
+
+    [UnmanagedCallersOnly]
+    public static int FireBlockSpread(int dimId, int x, int y, int z, int srcX, int srcY, int srcZ, int newTileId, int newTileData)
+    {
+        try
+        {
+            var world = FourKit.getWorld(dimId);
+            var block = new Block.Block(world, x, y, z);
+            var source = new Block.Block(world, srcX, srcY, srcZ);
+            var newState = new Block.BlockState(world, x, y, z, newTileId, newTileData);
+            var evt = new Event.Block.BlockSpreadEvent(block, source, newState);
+            FourKit.FireEvent(evt);
+            return evt.isCancelled() ? 1 : 0;
+        }
+        catch (Exception ex)
+        {
+            ServerLog.Error("fourkit", $"FireBlockSpread error: {ex}");
+            return 0;
+        }
+    }
+
+    [UnmanagedCallersOnly]
+    public static int FirePistonExtend(int dimId, int x, int y, int z, int direction, int length)
+    {
+        try
+        {
+            var world = FourKit.getWorld(dimId);
+            var block = new Block.Block(world, x, y, z);
+            var face = Enum.IsDefined(typeof(Block.BlockFace), direction)
+                ? (Block.BlockFace)direction
+                : Block.BlockFace.SELF;
+            var evt = new Event.Block.BlockPistonExtendEvent(block, length, face);
+            FourKit.FireEvent(evt);
+            return evt.isCancelled() ? 1 : 0;
+        }
+        catch (Exception ex)
+        {
+            ServerLog.Error("fourkit", $"FirePistonExtend error: {ex}");
+            return 0;
+        }
+    }
+
+    [UnmanagedCallersOnly]
+    public static int FirePistonRetract(int dimId, int x, int y, int z, int direction)
+    {
+        try
+        {
+            var world = FourKit.getWorld(dimId);
+            var block = new Block.Block(world, x, y, z);
+            var face = Enum.IsDefined(typeof(Block.BlockFace), direction)
+                ? (Block.BlockFace)direction
+                : Block.BlockFace.SELF;
+            var evt = new Event.Block.BlockPistonRetractEvent(block, face);
+            FourKit.FireEvent(evt);
+            return evt.isCancelled() ? 1 : 0;
+        }
+        catch (Exception ex)
+        {
+            ServerLog.Error("fourkit", $"FirePistonRetract error: {ex}");
+            return 0;
+        }
+    }
+
+    [UnmanagedCallersOnly]
+    public static int FireBlockFromTo(int dimId, int fromX, int fromY, int fromZ, int toX, int toY, int toZ, int face)
+    {
+        try
+        {
+            var world = FourKit.getWorld(dimId);
+            var from = new Block.Block(world, fromX, fromY, fromZ);
+            var to = new Block.Block(world, toX, toY, toZ);
+            var blockFace = Enum.IsDefined(typeof(Block.BlockFace), face)
+                ? (Block.BlockFace)face
+                : Block.BlockFace.SELF;
+            var evt = new Event.Block.BlockFromToEvent(from, to, blockFace);
+            FourKit.FireEvent(evt);
+            return evt.isCancelled() ? 1 : 0;
+        }
+        catch (Exception ex)
+        {
+            ServerLog.Error("fourkit", $"FireBlockFromTo error: {ex}");
+            return 0;
         }
     }
 }
