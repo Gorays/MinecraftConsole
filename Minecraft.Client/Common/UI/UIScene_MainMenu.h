@@ -151,8 +151,8 @@ private:
 	static int AuthAddMenuReturned(void *pParam, int iPad, C4JStorage::EMessageResult result);
 	static int AuthKeyboardReturned(LPVOID lpParam, const bool bRes);
 	static int AuthMsFlowReturned(void *pParam, int iPad, C4JStorage::EMessageResult result);
-	static int ElyByUsernameReturned(LPVOID lpParam, const bool bRes);
-	static int ElyByPasswordReturned(LPVOID lpParam, const bool bRes);
+	static int YggdrasilUsernameReturned(LPVOID lpParam, const bool bRes);
+	static int YggdrasilPasswordReturned(LPVOID lpParam, const bool bRes);
 
 	static void LoadTrial();
 

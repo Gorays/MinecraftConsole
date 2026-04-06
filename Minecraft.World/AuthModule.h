@@ -25,3 +25,21 @@ public:
 protected:
 	bool extractIdentity(const vector<pair<wstring, wstring>> &fields, wstring &outUid, wstring &outUsername);
 };
+
+class KeypairOfflineAuthModule : public AuthModule
+{
+public:
+	const wchar_t *schemeName() override { return L"mcconsoles:keypair_offline"; }
+	vector<wstring> supportedVariations() override { return {L"rsa2048", L"ed25519"}; }
+	vector<pair<wstring, wstring>> getSettings(const wstring &variation) override { return {{L"key_type", variation}}; }
+	bool onAuthData(const vector<pair<wstring, wstring>> &fields, wstring &outUid, wstring &outUsername) override { return extractIdentity(fields, outUid, outUsername); }
+};
+
+class OfflineAuthModule : public AuthModule
+{
+public:
+	const wchar_t *schemeName() override { return L"mcconsoles:offline"; }
+	vector<wstring> supportedVariations() override { return {}; }
+	vector<pair<wstring, wstring>> getSettings(const wstring &) override { return {}; }
+	bool onAuthData(const vector<pair<wstring, wstring>> &fields, wstring &outUid, wstring &outUsername) override { return extractIdentity(fields, outUid, outUsername); }
+};

@@ -1,0 +1,8 @@
+[
+    {
+        "name": "elyby",
+        "displayName": "Ely.by",
+        "authUrl": "https://authserver.ely.by/auth",
+        "sessionUrl": "https://authserver.ely.by/session"
+    }
+]

@@ -5,13 +5,14 @@ using namespace std;
 
 struct AuthProfile
 {
-	enum Type : uint8_t { MICROSOFT, ELYBY, OFFLINE };
+	enum Type : uint8_t { MICROSOFT, YGGDRASIL, OFFLINE };
 
 	Type type;
 	wstring uid;
 	wstring username;
 	wstring token;
 	wstring clientToken;
+	wstring variation;
 };
 
 class AuthProfileManager
@@ -23,7 +24,7 @@ private:
 public:
 	static void load();
 	static void save();
-	static void addProfile(AuthProfile::Type type, const wstring &username, const wstring &uid = L"", const wstring &token = L"", const wstring &clientToken = L"");
+	static void addProfile(AuthProfile::Type type, const wstring &username, const wstring &uid = L"", const wstring &token = L"", const wstring &clientToken = L"", const wstring &variation = L"");
 	static void removeSelectedProfile();
 	static bool applySelectedProfile();
 
@@ -60,17 +61,17 @@ private:
 	static AuthResult result;
 	static wstring userCode;
 	static wstring verificationUri;
-
+	static wstring activeVariation;
 	static void microsoftFlowThread();
-	static void elybyFlowThread(const string &username, const string &password);
+	static void yggdrasilFlowThread(const string &username, const string &password, const string &authenticateUrl);
 
 public:
 	static void startMicrosoft();
-	static void startElyBy(const wstring &username, const wstring &password);
-
+	static void startYggdrasil(const wstring &username, const wstring &password, const wstring &providerName = L"");
 	static AuthFlowState getState() { return state.load(); }
 	static const AuthResult &getResult() { return result; }
 	static const wstring &getUserCode() { return userCode; }
 	static const wstring &getVerificationUri() { return verificationUri; }
+	static const wstring &getActiveVariation() { return activeVariation; }
 	static void reset();
 };

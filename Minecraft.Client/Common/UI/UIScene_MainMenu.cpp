@@ -2,6 +2,7 @@
 #include "..\..\..\Minecraft.World\Mth.h"
 #include "..\..\..\Minecraft.World\StringHelpers.h"
 #include "..\..\..\Minecraft.World\Random.h"
+#include "..\..\..\Minecraft.World\SessionAuthModule.h"
 #include "..\..\User.h"
 #include "..\..\MinecraftServer.h"
 #include "..\..\AuthScreen.h"
@@ -459,7 +460,7 @@ void UIScene_MainMenu::RunAction(int iPad)
 
 static int s_authPad = 0;
 static void *s_authParam = nullptr;
-static wstring s_elybyUsername;
+static wstring s_yggdrasilUsername;
 static bool s_authFlowActive = false;
 
 static wstring ReadKeyboardText(int maxLen)
@@ -509,11 +510,17 @@ static const wchar_t *BuildAuthProfileText()
 		for (int i = 0; i < static_cast<int>(profiles.size()); i++)
 		{
 			const auto &p = profiles[i];
-			const wchar_t *type = (p.type == AuthProfile::MICROSOFT) ? L"[MS]"
-				: (p.type == AuthProfile::ELYBY) ? L"[Ely]" : L"[Off]";
+			wstring label;
+			if (p.type == AuthProfile::MICROSOFT) label = L"[MS]";
+			else if (p.type == AuthProfile::YGGDRASIL)
+			{
+				auto *provider = YggdrasilRegistry::find(p.variation);
+				label = provider ? L"[" + provider->displayName + L"]" : L"[Ygg]";
+			}
+			else label = L"[Off]";
 			if (i > 0) text += L"\n";
 			text += (i == sel) ? L"> " : L"  ";
-			text += wstring(type) + L" " + p.username;
+			text += label + L" " + p.username;
 		}
 	}
 	return text.c_str();
@@ -531,7 +538,9 @@ void UIScene_MainMenu::ShowAuthMenu(int iPad, void *pClass)
 
 void UIScene_MainMenu::ShowAuthAddMenu(int iPad, void *pClass)
 {
-	static const wchar_t *addOptions[] = { L"Microsoft Auth", L"Ely.by Auth", L"Add Offline User", L"Back" };
+	static wstring yggLabel;
+	yggLabel = YggdrasilRegistry::defaultProvider().displayName + L" Auth";
+	const wchar_t *addOptions[] = { L"Microsoft Auth", yggLabel.c_str(), L"Add Offline User", L"Back" };
 	ShowAuthMessageBox(iPad, L"Add Profile", L"Select an auth type",
 		addOptions, 4, &UIScene_MainMenu::AuthAddMenuReturned, pClass);
 }
@@ -602,15 +611,15 @@ int UIScene_MainMenu::AuthAddMenuReturned(LPVOID lpParam, int iPad, const C4JSto
 	{
 #ifdef _WINDOWS64
 		UIKeyboardInitData kbData;
-		kbData.title = L"Ely.by Username";
+		kbData.title = L"Username";
 		kbData.defaultText = L"";
 		kbData.maxChars = 64;
-		kbData.callback = &UIScene_MainMenu::ElyByUsernameReturned;
+		kbData.callback = &UIScene_MainMenu::YggdrasilUsernameReturned;
 		kbData.lpParam = lpParam;
 		kbData.pcMode = g_KBMInput.IsKBMActive();
 		ui.NavigateToScene(iPad, eUIScene_Keyboard, &kbData);
 #else
-		InputManager.RequestKeyboard(L"Ely.by Username", L"", (DWORD)0, 64, &UIScene_MainMenu::ElyByUsernameReturned, lpParam, C_4JInput::EKeyboardMode_Default);
+		InputManager.RequestKeyboard(L"Username", L"", (DWORD)0, 64, &UIScene_MainMenu::YggdrasilUsernameReturned, lpParam, C_4JInput::EKeyboardMode_Default);
 #endif
 		break;
 	}
@@ -646,26 +655,26 @@ int UIScene_MainMenu::AuthMsFlowReturned(LPVOID lpParam, int iPad, const C4JStor
 	return 0;
 }
 
-int UIScene_MainMenu::ElyByUsernameReturned(LPVOID lpParam, const bool bRes)
+int UIScene_MainMenu::YggdrasilUsernameReturned(LPVOID lpParam, const bool bRes)
 {
 	if (bRes)
 	{
 		wstring name = ReadKeyboardText(128);
 		if (!name.empty())
 		{
-			s_elybyUsername = std::move(name);
+			s_yggdrasilUsername = std::move(name);
 #ifdef _WINDOWS64
 			UIKeyboardInitData kbData;
-			kbData.title = L"Ely.by Password";
+			kbData.title = L"Password";
 			kbData.defaultText = L"";
 			kbData.maxChars = 128;
-			kbData.callback = &UIScene_MainMenu::ElyByPasswordReturned;
+			kbData.callback = &UIScene_MainMenu::YggdrasilPasswordReturned;
 			kbData.lpParam = lpParam;
 			kbData.pcMode = g_KBMInput.IsKBMActive();
 			kbData.keyboardMode = C_4JInput::EKeyboardMode_Password;
 			ui.NavigateToScene(s_authPad, eUIScene_Keyboard, &kbData);
 #else
-			InputManager.RequestKeyboard(L"Ely.by Password", L"", (DWORD)0, 128, &UIScene_MainMenu::ElyByPasswordReturned, lpParam, C_4JInput::EKeyboardMode_Password);
+			InputManager.RequestKeyboard(L"Password", L"", (DWORD)0, 128, &UIScene_MainMenu::YggdrasilPasswordReturned, lpParam, C_4JInput::EKeyboardMode_Password);
 #endif
 			return 0;
 		}
@@ -674,18 +683,20 @@ int UIScene_MainMenu::ElyByUsernameReturned(LPVOID lpParam, const bool bRes)
 	return 0;
 }
 
-int UIScene_MainMenu::ElyByPasswordReturned(LPVOID lpParam, const bool bRes)
+int UIScene_MainMenu::YggdrasilPasswordReturned(LPVOID lpParam, const bool bRes)
 {
 	if (bRes)
 	{
 		wstring pass = ReadKeyboardText(256);
 		if (!pass.empty())
 		{
-			AuthFlow::startElyBy(s_elybyUsername, pass);
+			AuthFlow::startYggdrasil(s_yggdrasilUsername, pass);
 			s_authFlowActive = true;
 
+			static wstring loginTitle;
+			loginTitle = YggdrasilRegistry::defaultProvider().displayName + L" Login";
 			static const wchar_t *waitOptions[] = { L"Cancel" };
-			ShowAuthMessageBox(s_authPad, L"Ely.by Login", L"Authenticating...",
+			ShowAuthMessageBox(s_authPad, loginTitle.c_str(), L"Authenticating...",
 				waitOptions, 1, &UIScene_MainMenu::AuthMsFlowReturned, lpParam, true);
 
 			SecureZeroMemory(pass.data(), pass.size() * sizeof(wchar_t));
@@ -2144,8 +2155,9 @@ void UIScene_MainMenu::tick()
 		{
 			s_authFlowActive = false;
 			const auto &r = AuthFlow::getResult();
-			auto type = AuthFlow::getUserCode().empty() ? AuthProfile::ELYBY : AuthProfile::MICROSOFT;
-			AuthProfileManager::addProfile(type, r.username, r.uuid, r.accessToken, r.clientToken);
+			auto type = AuthFlow::getUserCode().empty() ? AuthProfile::YGGDRASIL : AuthProfile::MICROSOFT;
+			wstring variation = (type == AuthProfile::YGGDRASIL) ? AuthFlow::getActiveVariation() : L"";
+			AuthProfileManager::addProfile(type, r.username, r.uuid, r.accessToken, r.clientToken, variation);
 			AuthFlow::reset();
 			if (scene) ui.NavigateBack(s_authPad);
 			ShowAuthMenu(s_authPad, s_authParam);
