@@ -72,6 +72,7 @@ internal sealed class PluginLoader
                 }
             }
         }
+        FourKit.FireEvent(new PluginsLoadedEvent());
     }
 
     private void LoadPluginAssembly(string dllPath)
