@@ -705,6 +705,7 @@ int main(int argc, char **argv)
         LogWorldIO("Waiting for autosave to complete...");
 	}
 
+	WinsockNetLayer::StopListening();
 	MinecraftServer::HaltServer();
 
 	if (g_NetworkManager.ServerStoppedValid())
@@ -719,9 +720,22 @@ int main(int argc, char **argv)
 		waitThread.WaitForCompletion(INFINITE);
 	}
 
+	DWORD bgWaitStart = GetTickCount();
+    DWORD lastHeartbeat = bgWaitStart;
+    if (ConsoleSaveFileOriginal::hasPendingBackgroundSave())
+    {
+        LogInfof("shutdown", "Waiting for background save to complete...");
+    }
+
 	while (ConsoleSaveFileOriginal::hasPendingBackgroundSave())
 	{
 		TickCoreSystems();
+        DWORD now = GetTickCount();
+        if ((LONG)(now - lastHeartbeat) >= 5000)
+        {
+            LogInfof("shutdown", "waiting for background save to complete... (%u sec elapsed)", (now - bgWaitStart) / 1000);
+            lastHeartbeat = now;
+        }
 		Sleep(10);
 	}
 

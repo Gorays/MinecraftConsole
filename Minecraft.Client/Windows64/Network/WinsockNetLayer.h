@@ -67,6 +67,7 @@ class WinsockNetLayer
 public:
 	static bool Initialize();
 	static void Shutdown();
+	static void StopListening();
 
 	static bool HostGame(int port, const char* bindIp = nullptr);
 	static bool JoinGame(const char* ip, int port);
