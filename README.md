@@ -1,7 +1,15 @@
 ![Legacy Edition Banner](.github/banner.png)
 # MinecraftConsoles (Legacy Console Edition)
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?logo=discord&logoColor=white)](https://discord.gg/jrum7HhegA)
+[![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?logo=discord&logoColor=white)](https://discord.gg/dH8AZWGcau)
+
+---
+## IMPORTANT UPDATE
+**This repo was moved to a new org!** 
+
+Please change all links and references from `smartcmd/MinecraftConsoles` to `MCLCE/MinecraftConsoles` instead.
+
+---
 
 This project is based on source code of Minecraft Legacy Console Edition v1.6.0560.0 (TU19) with some fixes and improvements applied. 
 
@@ -9,7 +17,7 @@ The current goal of MinecraftConsoles is to be a multi-platform base for further
 
 See our our [Contributor's Guide](./CONTRIBUTING.md) for more information on the goals of this project.
 
-## Download
+## Download 
 ### Client
 Windows users can download our [Nightly Build](https://github.com/smartcmd/MinecraftConsoles/releases/tag/nightly)! Simply download the `.zip` file and extract it to a folder where you'd like to keep the game. You can set your username in `username.txt` (you'll have to make this file)
 ### Server
