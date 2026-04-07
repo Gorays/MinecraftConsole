@@ -2705,14 +2705,7 @@ void ClientConnection::handleTextureAndGeometry(shared_ptr<TextureAndGeometryPac
 		{
 			if(pDLCSkinFile)
 			{
-				if(pDLCSkinFile->getAdditionalBoxesCount()!=0)
-				{
-					send(std::make_shared<TextureAndGeometryPacket>(packet->textureName, pbData, dwBytes, pDLCSkinFile));
-				}
-				else
-				{
-					send(std::make_shared<TextureAndGeometryPacket>(packet->textureName, pbData, dwBytes));
-				}
+				send(std::make_shared<TextureAndGeometryPacket>(packet->textureName, pbData, dwBytes, pDLCSkinFile));
 			}
 			else
 			{
