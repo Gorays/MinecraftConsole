@@ -1,8 +1,6 @@
 #pragma once
 #include "DLCFile.h"
 #include "..\..\..\Minecraft.Client\HumanoidModel.h"
-// This is added to prevent a building failure, probably should move it to HumanoidModel.h later - Langtanium
-#include "..\..\..\Minecraft.Client\SkinOffset.h"
 
 class DLCSkinFile : public DLCFile
 {

@@ -1,10 +1,16 @@
 #pragma once
 #include "Model.h"
+#include "SkinOffset.h"
 
 class HumanoidModel : public Model
 {
 public:
-	ModelPart *head, *hair, *body, *jacket, *arm0, *sleeve0, *arm1, *sleeve1, *leg0, *pants0, *leg1, *pants1, *ear, *cloak;
+	// Base geometry
+	ModelPart *head, *hair, *body, *arm0, *arm1, *leg0, *leg1, *ear, *cloak;
+	// Second layer/64x64 skin geometry
+	ModelPart *jacket, *sleeve0, *sleeve1, *pants0, *pants1;
+	// Extra geometry for DLC skins
+	ModelPart *waist, *belt, *bodyArmor, *armArmor0, *armArmor1, *legging0, *legging1, *sock0, *sock1, *boot0, *boot1;
 	//ModelPart *hat; 
 
 	int holdingLeftHand;

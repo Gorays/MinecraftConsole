@@ -20,16 +20,14 @@ LivingEntityRenderer::LivingEntityRenderer(Model *model, float shadow)
 	armor = nullptr;
 }
 
-LivingEntityRenderer::LivingEntityRenderer(Model *model, float shadow, bool slimHands, bool is64x64)
+LivingEntityRenderer::LivingEntityRenderer(Model *model, float shadow, bool is64x64)
 {
 	this->model = model;
 
 	if (is64x64)
 	{
 		this->modelClassic = new HumanoidModel(0, 0, 64, 64, false);
-
-		if (slimHands == true)
-			this->modelSlim = new HumanoidModel(0, 0, 64, 64, true);
+		this->modelSlim = new HumanoidModel(0, 0, 64, 64, true);
 	}
 
 	shadowRadius = shadow;
