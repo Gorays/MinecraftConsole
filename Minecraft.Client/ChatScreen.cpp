@@ -170,12 +170,12 @@ void ChatScreen::render(int xm, int ym, float a)
     x += font->width(prefix);
     wstring beforeCursor = message.substr(0, cursorIndex);
     wstring afterCursor = message.substr(cursorIndex);
-    drawString(font, beforeCursor, x, height - 12, 0xe0e0e0);
-    x += font->width(beforeCursor);
+    drawStringLiteral(font, beforeCursor, x, height - 12, 0xe0e0e0);
+    x += font->widthLiteral(beforeCursor);
     if (frame / 6 % 2 == 0)
-        drawString(font, L"_", x, height - 12, 0xe0e0e0); //todo: fix this breaking the chat color in afterString
+        drawString(font, L"_", x, height - 12, 0xe0e0e0);
     x += font->width(L"_");
-    drawString(font, afterCursor, x, height - 12, 0xe0e0e0);
+    drawStringLiteral(font, afterCursor, x, height - 12, 0xe0e0e0);
     Screen::render(xm, ym, a);
 }
 
