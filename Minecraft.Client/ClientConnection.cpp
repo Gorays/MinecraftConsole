@@ -1561,6 +1561,7 @@ void ClientConnection::handleChat(shared_ptr<ChatPacket> packet)
 	switch(packet->m_messageType)
 	{
 	case ChatPacket::e_ChatCustom:
+	case ChatPacket::e_ChatActionBar:
 		if (stringArgsSize >= 1) {
 			message = packet->m_stringArgs[0];
 
@@ -1574,6 +1575,7 @@ void ClientConnection::handleChat(shared_ptr<ChatPacket> packet)
 		} else {
 			message = L"empty message";
 		}
+		displayOnGui = (packet->m_messageType == ChatPacket::e_ChatCustom);
 		break;
 	case ChatPacket::e_ChatBedOccupied:
 		message = app.GetString(IDS_TILE_BED_OCCUPIED);
@@ -1959,6 +1961,8 @@ void ClientConnection::handleChat(shared_ptr<ChatPacket> packet)
 	bool bIsDeathMessage = (packet->m_messageType>=ChatPacket::e_ChatDeathInFire) && (packet->m_messageType<=ChatPacket::e_ChatDeathIndirectMagicItem);
 
 	if( displayOnGui ) minecraft->gui->addMessage(message, m_userIndex, bIsDeathMessage);
+
+	if (!displayOnGui && !message.empty()) minecraft->gui->setActionBarMessage(message);
 }
 
 void ClientConnection::handleAnimate(shared_ptr<AnimatePacket> packet)
