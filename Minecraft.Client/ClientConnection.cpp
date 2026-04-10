@@ -1561,21 +1561,18 @@ void ClientConnection::handleChat(shared_ptr<ChatPacket> packet)
 	switch(packet->m_messageType)
 	{
 	case ChatPacket::e_ChatCustom:
-		if (stringArgsSize > 1) {
+		if (stringArgsSize >= 1) {
 			message = packet->m_stringArgs[0];
-
-			for (int i = 1; i < stringArgsSize; i++) { //skip the first string index, thats main message
-				message = replaceAll(message, L"{*ARGS_" + std::to_wstring(i) + L"*}", packet->m_stringArgs[i]);
-			}
 
 			std::wsmatch match;
 			while (std::regex_search(message, match, IDS_Pattern)) {
 				message = replaceAll(message, match[0], app.GetString(std::stoi(match[1].str())));
 			}
 
-			message = app.FormatHTMLString(m_userIndex, message);
-		} else if (packet->m_stringArgs.size() == 1) {
-			message = (packet->m_stringArgs.size() >= 1) ? packet->m_stringArgs[0] : L"";
+			message = app.EscapeHTMLString(message); //do this to enforce escaped string
+			message = app.FormatChatMessage(message); //this needs to be last cause it converts colors to html colors that would have been escaped
+		} else {
+			message = L"empty message";
 		}
 		break;
 	case ChatPacket::e_ChatBedOccupied:
