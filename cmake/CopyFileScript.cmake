@@ -40,12 +40,12 @@ if(CMAKE_HOST_WIN32)
 
 elseif(CMAKE_HOST_UNIX)
   execute_process(
-    COMMAND rsync -av ${COPY_SOURCE} "${COPY_DEST}/"
-    RESULT_VARIABLE rs
+    COMMAND cp -av "${COPY_SOURCE}/" "${COPY_DEST}/"
+    RESULT_VARIABLE cp
   )
 
-  if(rs GREATER 0) # Any non-zero exit code indicates an error
-    message(FATAL_ERROR "rsync failed (exit code ${rs})")
+  if(cp GREATER 0) # Any non-zero exit code indicates an error
+    message(FATAL_ERROR "cp failed (exit code ${cp})")
   endif()
 else()
   message(FATAL_ERROR "Unsupported host platform for asset copying.")
