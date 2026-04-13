@@ -37,7 +37,7 @@ File::File( const wstring& pathname ) //: parent( nullptr )
 		m_abstractPathName = pathname;
 
 #ifdef _WINDOWS64
-	string path = wstringtochararray(m_abstractPathName);
+	string path = wstringtofilename(m_abstractPathName);
 	string finalPath = StorageManager.GetMountedPath(path.c_str());
 	if(finalPath.size() == 0) finalPath = path;
 	m_abstractPathName = convStringToWstring(finalPath);
@@ -100,7 +100,7 @@ bool File::_delete()
 #ifdef _UNICODE
 	BOOL result = DeleteFile( getPath().c_str() );
 #else
-	BOOL result = DeleteFile( wstringtofilename(getPath()) );
+	BOOL result = DeleteFile( wstringtofilename(getPath()).c_str() );
 #endif
 	if( result == 0 )
 	{
@@ -123,7 +123,7 @@ bool File::mkdir() const
 	return CreateDirectory( getPath().c_str(),  nullptr) != 0;
 
 #else
-	return CreateDirectory( wstringtofilename(getPath()),  nullptr) != 0;
+	return CreateDirectory( wstringtofilename(getPath()).c_str(), nullptr) != 0;
 #endif
 }
 
@@ -175,9 +175,10 @@ bool File::mkdirs() const
 			}
 		}
 #else
-		if( GetFileAttributes(  wstringtofilename(pathToHere) ) == -1 )
+		auto fileName = wstringtofilename(pathToHere);
+		if( GetFileAttributes(  fileName.c_str() ) == -1 )
 		{
-			DWORD result = CreateDirectory( wstringtofilename(pathToHere),  nullptr);
+			DWORD result = CreateDirectory( fileName.c_str(),  nullptr);
 			if( result == 0 )
 			{
 				// Failed to create
@@ -210,7 +211,7 @@ bool File::exists() const
 	return GetFileAttributes(  getPath().c_str() ) != -1;
 
 #else
-	return GetFileAttributes(  wstringtofilename(getPath()) ) != -1;
+	return GetFileAttributes(  wstringtofilename(getPath()).c_str() ) != -1;
 #endif
 }
 
@@ -237,12 +238,12 @@ bool File::renameTo(File dest)
 	// called, therefore we were getting sourcePath and destPath having the same value. The solution here is to
 	// make a copy of the sourcePath by storing it in a std::string
 	std::string sourcePath = wstringtofilename(getPath());
-	const char *destPath = wstringtofilename(dest.getPath());
+	std::string destPath = wstringtofilename(dest.getPath());
 #ifdef _DURANGO
 	__debugbreak();	// TODO
 	BOOL result = false;
 #else
-	BOOL result = MoveFile(sourcePath.c_str(), destPath);
+	BOOL result = MoveFile(sourcePath.c_str(), destPath.c_str());
 #endif
 
 	if( result == 0 )
@@ -386,7 +387,7 @@ std::vector<File *> *File::listFiles() const
 	}
 #else
 	char path[MAX_PATH] {};
-	snprintf( path, MAX_PATH, "%s\\*", wstringtofilename( getPath() ) );
+	snprintf( path, MAX_PATH, "%s\\*", wstringtofilename( getPath() ).c_str() );
 	HANDLE hFind = FindFirstFile( path, &wfd);
 	if(hFind != INVALID_HANDLE_VALUE)
 	{
@@ -513,7 +514,7 @@ bool File::isDirectory() const
 #ifdef _UNICODE
 	return exists() && ( GetFileAttributes( getPath().c_str() ) & FILE_ATTRIBUTE_DIRECTORY) == FILE_ATTRIBUTE_DIRECTORY;
 #else
-	return exists() && ( GetFileAttributes( wstringtofilename(getPath()) ) & FILE_ATTRIBUTE_DIRECTORY) == FILE_ATTRIBUTE_DIRECTORY;
+	return exists() && ( GetFileAttributes( wstringtofilename(getPath()).c_str() ) & FILE_ATTRIBUTE_DIRECTORY) == FILE_ATTRIBUTE_DIRECTORY;
 #endif
 }
 
@@ -596,7 +597,7 @@ int64_t File::length()
 		);
 #else
 	BOOL result = GetFileAttributesEx(
-		wstringtofilename(getPath()), // file or directory name
+		wstringtofilename(getPath()).c_str(), // file or directory name
 		GetFileExInfoStandard, // attribute 
 		&fileInfoBuffer // attribute information 
 		);
@@ -634,7 +635,7 @@ int64_t File::lastModified()
 		);
 #else
 	BOOL result = GetFileAttributesEx(
-		wstringtofilename(getPath()), // file or directory name
+		wstringtofilename(getPath()).c_str(), // file or directory name
 		GetFileExInfoStandard, // attribute 
 		&fileInfoBuffer // attribute information 
 		);

@@ -31,7 +31,7 @@ FileOutputStream::FileOutputStream(const File &file) : m_fileHandle( INVALID_HAN
 		);
 #else
 	m_fileHandle = CreateFile(
-		wstringtofilename(file.getPath()) , // file name
+		wstringtofilename(file.getPath()).c_str(), // file name
 		GENERIC_WRITE, // access mode
 		0, // share mode // TODO 4J Stu - Will we need to share file? Probably not but...
 		nullptr, // Unused

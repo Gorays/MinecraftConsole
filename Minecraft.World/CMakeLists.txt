@@ -18,6 +18,7 @@ target_include_directories(Minecraft.World
   "${CMAKE_BINARY_DIR}/generated/"
   "${CMAKE_CURRENT_SOURCE_DIR}"
   "${CMAKE_SOURCE_DIR}/include/"
+  "${CMAKE_CURRENT_SOURCE_DIR}/Common/libs/bit7z/include"
   PUBLIC
   "${CMAKE_CURRENT_SOURCE_DIR}/x64headers"
 )

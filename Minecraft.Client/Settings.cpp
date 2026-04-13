@@ -81,8 +81,8 @@ void Settings::saveProperties()
 	stream << "# MinecraftConsoles dedicated server properties\r\n";
 	for (unordered_map<wstring, wstring>::const_iterator it = properties.begin(); it != properties.end(); ++it)
 	{
-		string key = string(wstringtochararray(it->first));
-		string value = string(wstringtochararray(it->second));
+		string key = wstringtofilename(it->first);
+		string value = wstringtofilename(it->second);
 		stream << key << "=" << value << "\r\n";
 	}
 }

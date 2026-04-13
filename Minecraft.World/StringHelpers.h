@@ -23,8 +23,9 @@ template <class T> T _fromHEXString(const std::wstring& s)
 }
 
 wstring convStringToWstring(const string& converting);
-const char *wstringtofilename(const wstring& name);
-const char *wstringtochararray(const wstring& name);
+const std::string wstringtofilename(const wstring& name);
+const std::string wstringtostring(const wstring& name);
+const vector<char> wstringtochararray(const wstring& name);
 wstring filenametowstring(const char *name);
 
 std::vector<std::wstring> &stringSplit(const std::wstring &s, wchar_t delim, std::vector<std::wstring> &elems);

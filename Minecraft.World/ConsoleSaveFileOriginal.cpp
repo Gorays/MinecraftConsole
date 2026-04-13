@@ -982,10 +982,10 @@ void ConsoleSaveFileOriginal::DebugFlushToFile(void *compressedData /*= nullptr*
 	wstring wtemp = targetFileDir.getPath() + wstring(fileName);
 	LPCWSTR lpFileName =  wtemp.c_str();
 #else
-	LPCSTR lpFileName = wstringtofilename( targetFileDir.getPath() + wstring(fileName) );
+	std::string lpFileName = wstringtofilename( targetFileDir.getPath() + wstring(fileName) );
 #endif
 #ifndef __PSVITA__
-	HANDLE hSaveFile = CreateFile( lpFileName, GENERIC_WRITE, 0, nullptr, OPEN_ALWAYS, FILE_FLAG_RANDOM_ACCESS, nullptr);
+	HANDLE hSaveFile = CreateFile( lpFileName.c_str(), GENERIC_WRITE, 0, nullptr, OPEN_ALWAYS, FILE_FLAG_RANDOM_ACCESS, nullptr);
 #endif
 
 	if(compressedData != nullptr && compressedDataSize > 0)
