@@ -1,5 +1,5 @@
 {
-  description = "MinecraftConsoles - Minecraft Legacy Console Edition recreation";
+  description = "Vanilla LCE intended as an upstream base for other projects. Based originally on a WIP version of the TU19 codebase.";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
