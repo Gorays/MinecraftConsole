@@ -80,6 +80,7 @@ add_subdirectory(Minecraft.World)
 add_subdirectory(Minecraft.Client)
 if(PLATFORM_NAME STREQUAL "Windows64") # Server is only supported on Windows for now
   add_subdirectory(Minecraft.Server)
+  add_subdirectory(Minecraft.Server.FourKit)
 endif()
 
 # ---
@@ -100,6 +101,7 @@ add_dependencies(Minecraft.World GenerateBuildVer)
 add_dependencies(Minecraft.Client GenerateBuildVer)
 if(PLATFORM_NAME STREQUAL "Windows64")
   add_dependencies(Minecraft.Server GenerateBuildVer)
+#  add_dependencies(Minecraft.Server.FourKit GenerateBuildVer)
 endif()
 
 # ---

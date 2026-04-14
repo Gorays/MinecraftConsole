@@ -119,9 +119,27 @@ bool WinsockNetLayer::Initialize()
 	return true;
 }
 
-void WinsockNetLayer::Shutdown()
+void WinsockNetLayer::StopListening()
 {
 	StopAdvertising();
+
+	s_active = false;
+	if (s_listenSocket != INVALID_SOCKET)
+	{
+		closesocket(s_listenSocket);
+		s_listenSocket = INVALID_SOCKET;
+	}
+	if (s_acceptThread != nullptr)
+	{
+		WaitForSingleObject(s_acceptThread, 2000);
+		CloseHandle(s_acceptThread);
+		s_acceptThread = nullptr;
+	}
+}
+
+void WinsockNetLayer::Shutdown()
+{
+	StopListening();
 	StopDiscovery();
 
 	s_joinCancel = true;
@@ -133,27 +151,12 @@ void WinsockNetLayer::Shutdown()
 	}
 	s_joinState = eJoinState_Idle;
 
-	s_active = false;
 	s_connected = false;
-
-	if (s_listenSocket != INVALID_SOCKET)
-	{
-		closesocket(s_listenSocket);
-		s_listenSocket = INVALID_SOCKET;
-	}
 
 	if (s_hostConnectionSocket != INVALID_SOCKET)
 	{
 		closesocket(s_hostConnectionSocket);
 		s_hostConnectionSocket = INVALID_SOCKET;
-	}
-
-	// Stop accept loop first so no new RecvThread can be created while shutting down.
-	if (s_acceptThread != nullptr)
-	{
-		WaitForSingleObject(s_acceptThread, 2000);
-		CloseHandle(s_acceptThread);
-		s_acceptThread = nullptr;
 	}
 
 	std::vector<HANDLE> recvThreads;

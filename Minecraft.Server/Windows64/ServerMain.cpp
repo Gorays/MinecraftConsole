@@ -12,6 +12,7 @@
 #include "..\ServerProperties.h"
 #include "..\ServerShutdown.h"
 #include "..\WorldManager.h"
+#include "..\FourKitBridge.h"
 #include "..\Console\ServerCli.h"
 #include "Tesselator.h"
 #include "Windows64/4JLibs/inc/4J_Render.h"
@@ -619,6 +620,8 @@ int main(int argc, char **argv)
 
 	LogStartupStep("server startup complete");
 	LogInfof("startup", "Dedicated server listening on %s:%d", g_Win64MultiplayerIP, g_Win64MultiplayerPort);
+
+	FourKitBridge::Initialize();
 	if (worldBootstrap.status == eWorldBootstrap_CreatedNew && !IsShutdownRequested() && !app.m_bShutdown)
 	{
 		// Windows64 suppresses saveToDisc right after new world creation
@@ -675,6 +678,7 @@ int main(int argc, char **argv)
 			{
 				LogWorldIO("requesting autosave");
 				app.SetXuiServerAction(kServerActionPad, eXuiServerAction_AutoSaveGame);
+				FourKitBridge::FireWorldSave();
 				autosaveRequested = true;
 			}
 			nextAutosaveTick = now + autosaveIntervalMs;
@@ -684,6 +688,8 @@ int main(int argc, char **argv)
 	}
 	serverCli.Stop();
 	app.m_bShutdown = true;
+
+	FourKitBridge::Shutdown(); //close out the translation layer early for plugin shutdown
 
 	LogInfof("shutdown", "Dedicated server stopped");
 	MinecraftServer *server = MinecraftServer::getInstance();
@@ -699,6 +705,7 @@ int main(int argc, char **argv)
         LogWorldIO("Waiting for autosave to complete...");
 	}
 
+	WinsockNetLayer::StopListening();
 	MinecraftServer::HaltServer();
 
 	if (g_NetworkManager.ServerStoppedValid())
@@ -713,9 +720,22 @@ int main(int argc, char **argv)
 		waitThread.WaitForCompletion(INFINITE);
 	}
 
+	DWORD bgWaitStart = GetTickCount();
+    DWORD lastHeartbeat = bgWaitStart;
+    if (ConsoleSaveFileOriginal::hasPendingBackgroundSave())
+    {
+        LogInfof("shutdown", "Waiting for background save to complete...");
+    }
+
 	while (ConsoleSaveFileOriginal::hasPendingBackgroundSave())
 	{
 		TickCoreSystems();
+        DWORD now = GetTickCount();
+        if ((LONG)(now - lastHeartbeat) >= 5000)
+        {
+            LogInfof("shutdown", "waiting for background save to complete... (%u sec elapsed)", (now - bgWaitStart) / 1000);
+            lastHeartbeat = now;
+        }
 		Sleep(10);
 	}
 
