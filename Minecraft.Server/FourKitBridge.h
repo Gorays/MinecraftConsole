@@ -92,4 +92,6 @@ namespace FourKitBridge
     bool FirePistonRetract(int dimId, int x, int y, int z, int direction);
     bool FireCommandPreprocess(int entityId, const std::wstring &commandLine, std::wstring &outCommand);
     bool FireBlockFromTo(int dimId, int fromX, int fromY, int fromZ, int toX, int toY, int toZ, int face);
+    void FireChunkLoad(int dimId, int chunkX, int chunkZ, bool isNewChunk);
+    bool FireChunkUnload(int dimId, int chunkX, int chunkZ);
 }
