@@ -822,6 +822,63 @@ void UIScene_LoadOrJoinMenu::tick()
 			}
         }
 
+#ifdef _WINDOWS64
+        // LoadSaveDataThumbnail in the storage lib doesn't work on Win64,
+        // so just read thumbnail.png straight from each save folder
+        if(!m_bExitScene && m_bSavesDisplayed && !m_bAllLoaded)
+        {
+            PSAVE_DETAILS pSaveDetails = StorageManager.ReturnSavesInfo();
+            int totalSaves = m_buttonListSaves.getItemCount() - m_iDefaultButtonsC;
+
+            while (m_iRequestingThumbnailId < totalSaves)
+            {
+                int saveId = m_saveDetails[m_iRequestingThumbnailId].saveId;
+
+                // Read thumbnail.png from the save folder
+                char thumbPath[MAX_PATH];
+                sprintf_s(thumbPath, MAX_PATH, "Windows64\\GameHDD\\%s\\thumbnail.png",
+                          pSaveDetails->SaveInfoA[saveId].UTF8SaveFilename);
+
+                HANDLE hFile = CreateFileA(thumbPath, GENERIC_READ, FILE_SHARE_READ, nullptr,
+                                           OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, nullptr);
+                if (hFile != INVALID_HANDLE_VALUE)
+                {
+                    DWORD fileSize = GetFileSize(hFile, nullptr);
+                    if (fileSize > 0 && fileSize != INVALID_FILE_SIZE && fileSize < 4 * 1024 * 1024)
+                    {
+                        PBYTE fileData = new BYTE[fileSize];
+                        DWORD bytesRead = 0;
+                        if (ReadFile(hFile, fileData, fileSize, &bytesRead, nullptr) && bytesRead == fileSize)
+                        {
+                            m_saveDetails[m_iRequestingThumbnailId].pbThumbnailData = fileData;
+                            m_saveDetails[m_iRequestingThumbnailId].dwThumbnailSize = fileSize;
+                        }
+                        else
+                        {
+                            delete[] fileData;
+                        }
+                    }
+                    CloseHandle(hFile);
+                }
+
+                // register the texture if we got one
+                wchar_t wFilename[MAX_SAVEFILENAME_LENGTH];
+                ZeroMemory(wFilename, sizeof(wFilename));
+                mbstowcs(wFilename, m_saveDetails[m_iRequestingThumbnailId].UTF8SaveFilename, MAX_SAVEFILENAME_LENGTH - 1);
+
+                if (m_saveDetails[m_iRequestingThumbnailId].pbThumbnailData)
+                {
+                    registerSubstitutionTexture(wFilename,
+                        m_saveDetails[m_iRequestingThumbnailId].pbThumbnailData,
+                        m_saveDetails[m_iRequestingThumbnailId].dwThumbnailSize);
+                }
+                m_buttonListSaves.setTextureName(m_iRequestingThumbnailId + m_iDefaultButtonsC, wFilename);
+
+                ++m_iRequestingThumbnailId;
+            }
+            m_bAllLoaded = true;
+        }
+#else
         if(!m_bExitScene && m_bSavesDisplayed && !m_bRetrievingSaveThumbnails && !m_bAllLoaded)
         {
             if( m_iRequestingThumbnailId < (m_buttonListSaves.getItemCount() - m_iDefaultButtonsC ))
@@ -830,11 +887,7 @@ void UIScene_LoadOrJoinMenu::tick()
                 app.DebugPrintf("Requesting the first thumbnail\n");
                 // set the save to load
                 PSAVE_DETAILS pSaveDetails=StorageManager.ReturnSavesInfo();
-#ifdef _WINDOWS64
-                C4JStorage::ESaveGameState eLoadStatus=StorageManager.LoadSaveDataThumbnail(&pSaveDetails->SaveInfoA[m_saveDetails[m_iRequestingThumbnailId].saveId],&LoadSaveDataThumbnailReturned,this);
-#else
                 C4JStorage::ESaveGameState eLoadStatus=StorageManager.LoadSaveDataThumbnail(&pSaveDetails->SaveInfoA[(int)m_iRequestingThumbnailId],&LoadSaveDataThumbnailReturned,this);
-#endif
 
                 if(eLoadStatus!=C4JStorage::ESaveGame_GetSaveThumbnail)
                 {
@@ -856,16 +909,6 @@ void UIScene_LoadOrJoinMenu::tick()
 #ifdef _DURANGO
                 // Already utf16 on durango
                 memcpy(u16Message, m_saveDetails[m_iRequestingThumbnailId].UTF16SaveFilename, MAX_SAVEFILENAME_LENGTH);
-#elif defined(_WINDOWS64)
-                int result = ::MultiByteToWideChar(
-                    CP_UTF8,                // convert from UTF-8
-                    MB_ERR_INVALID_CHARS,   // error on invalid chars
-                    m_saveDetails[m_iRequestingThumbnailId].UTF8SaveFilename,            // source UTF-8 string
-                    MAX_SAVEFILENAME_LENGTH,                 // total length of source UTF-8 string,
-                    // in CHAR's (= bytes), including end-of-string \0
-                    (wchar_t *)u16Message,               // destination buffer
-                    MAX_SAVEFILENAME_LENGTH                // size of destination buffer, in WCHAR's
-                    );
 #else
 #ifdef __PS3
                 size_t srcmax,dstmax;
@@ -897,11 +940,7 @@ void UIScene_LoadOrJoinMenu::tick()
                     app.DebugPrintf("Requesting another thumbnail\n");
                     // set the save to load
                     PSAVE_DETAILS pSaveDetails=StorageManager.ReturnSavesInfo();
-#ifdef _WINDOWS64
-                    C4JStorage::ESaveGameState eLoadStatus=StorageManager.LoadSaveDataThumbnail(&pSaveDetails->SaveInfoA[m_saveDetails[m_iRequestingThumbnailId].saveId],&LoadSaveDataThumbnailReturned,this);
-#else
                     C4JStorage::ESaveGameState eLoadStatus=StorageManager.LoadSaveDataThumbnail(&pSaveDetails->SaveInfoA[(int)m_iRequestingThumbnailId],&LoadSaveDataThumbnailReturned,this);
-#endif
                     if(eLoadStatus!=C4JStorage::ESaveGame_GetSaveThumbnail)
                     {
                         // something went wrong
@@ -921,6 +960,7 @@ void UIScene_LoadOrJoinMenu::tick()
                 m_bRetrievingSaveThumbnails = false;
             }
         }
+#endif
     }
 
     switch(m_iState)

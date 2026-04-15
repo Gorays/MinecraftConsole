@@ -33,6 +33,11 @@ static BackgroundSaveResult s_bgResult;
 #endif
 
 
+#ifdef _WINDOWS64
+static PBYTE s_pendingThumbData = nullptr;
+static DWORD s_pendingThumbSize = 0;
+#endif
+
 #ifdef _XBOX
 #define RESERVE_ALLOCATION  MEM_RESERVE | MEM_LARGE_PAGES
 #define COMMIT_ALLOCATION  MEM_COMMIT | MEM_LARGE_PAGES
@@ -869,6 +874,17 @@ void ConsoleSaveFileOriginal::Flush(bool autosave, bool updateThumbnail )
 		app.GetSaveThumbnail(&pbThumbnailData,&dwThumbnailDataSize,&pbDataSaveImage,&dwDataSizeSaveImage);
 #endif
 
+#ifdef _WINDOWS64
+		// stash the thumbnail so the save callback can write it to disk once
+		// the storage lib has actually created the folder and saveData.ms
+		if (pbThumbnailData && dwThumbnailDataSize > 0)
+		{
+			s_pendingThumbData = new BYTE[dwThumbnailDataSize];
+			memcpy(s_pendingThumbData, pbThumbnailData, dwThumbnailDataSize);
+			s_pendingThumbSize = dwThumbnailDataSize;
+		}
+#endif
+
 		BYTE bTextMetadata[88];
 		ZeroMemory(bTextMetadata,88);
 
@@ -937,6 +953,62 @@ int ConsoleSaveFileOriginal::SaveSaveDataCallback(LPVOID lpParam,bool bRes)
 
 #ifdef MINECRAFT_SERVER_BUILD
 	s_bgSaveActive.store(false, std::memory_order_release);
+#endif
+
+#ifdef _WINDOWS64
+	// GetSaveUniqueFilename returns empty on Win64, so find the save folder
+	// by looking for whichever saveData.ms was written most recently
+	if (s_pendingThumbData && s_pendingThumbSize > 0)
+	{
+		WIN32_FIND_DATAA fd;
+		HANDLE hFind = FindFirstFileA("Windows64\\GameHDD\\*", &fd);
+		if (hFind != INVALID_HANDLE_VALUE)
+		{
+			FILETIME newestTime = {};
+			char newestDir[MAX_PATH] = {};
+
+			do
+			{
+				if ((fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) &&
+				    fd.cFileName[0] != '.')
+				{
+					// Check saveData.ms modification time in this folder
+					char msPath[MAX_PATH];
+					sprintf_s(msPath, MAX_PATH, "Windows64\\GameHDD\\%s\\saveData.ms", fd.cFileName);
+					WIN32_FIND_DATAA msfd;
+					HANDLE hMs = FindFirstFileA(msPath, &msfd);
+					if (hMs != INVALID_HANDLE_VALUE)
+					{
+						if (CompareFileTime(&msfd.ftLastWriteTime, &newestTime) > 0)
+						{
+							newestTime = msfd.ftLastWriteTime;
+							strcpy_s(newestDir, MAX_PATH, fd.cFileName);
+						}
+						FindClose(hMs);
+					}
+				}
+			} while (FindNextFileA(hFind, &fd));
+			FindClose(hFind);
+
+			if (newestDir[0] != '\0')
+			{
+				char thumbPath[MAX_PATH];
+				sprintf_s(thumbPath, MAX_PATH, "Windows64\\GameHDD\\%s\\thumbnail.png", newestDir);
+				HANDLE hFile = CreateFileA(thumbPath, GENERIC_WRITE, 0, nullptr,
+				                           CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+				if (hFile != INVALID_HANDLE_VALUE)
+				{
+					DWORD bytesWritten = 0;
+					WriteFile(hFile, s_pendingThumbData, s_pendingThumbSize, &bytesWritten, nullptr);
+					CloseHandle(hFile);
+				}
+			}
+		}
+
+		delete[] s_pendingThumbData;
+		s_pendingThumbData = nullptr;
+		s_pendingThumbSize = 0;
+	}
 #endif
 
 	return 0;

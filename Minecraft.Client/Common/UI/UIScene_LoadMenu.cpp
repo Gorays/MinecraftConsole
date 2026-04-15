@@ -110,6 +110,8 @@ UIScene_LoadMenu::UIScene_LoadMenu(int iPad, void *initData, UILayer *parentLaye
 	m_bThumbnailGetFailed = false;
 	m_seed = 0;
 	m_bIsCorrupt = false;
+	m_pbThumbnailData = nullptr;
+	m_uiThumbnailSize = 0;
 
 	m_bMultiplayerAllowed = ProfileManager.IsSignedInLive( m_iPad ) && ProfileManager.AllowedToPlayMultiplayer(m_iPad);
 	// 4J-PB - read the settings for the online flag. We'll only save this setting if the user changed it.
@@ -249,13 +251,73 @@ UIScene_LoadMenu::UIScene_LoadMenu(int iPad, void *initData, UILayer *parentLaye
 #endif
 #endif
 #ifdef _WINDOWS64
-		if (params->saveDetails != nullptr && params->saveDetails->UTF8SaveName[0] != '\0')
+		if (params->saveDetails != nullptr)
 		{
-			wchar_t wSaveName[128];
-			ZeroMemory(wSaveName, sizeof(wSaveName));
-			mbstowcs(wSaveName, params->saveDetails->UTF8SaveName, 127);
-			m_levelName = wstring(wSaveName);
-			m_labelGameName.init(m_levelName);
+			if (params->saveDetails->UTF8SaveName[0] != '\0')
+			{
+				wchar_t wSaveName[128];
+				ZeroMemory(wSaveName, sizeof(wSaveName));
+				mbstowcs(wSaveName, params->saveDetails->UTF8SaveName, 127);
+				m_levelName = wstring(wSaveName);
+				m_labelGameName.init(m_levelName);
+			}
+
+			// texture name = the save folder name in wide chars
+			wchar_t wFilename[MAX_SAVEFILENAME_LENGTH];
+			ZeroMemory(wFilename, sizeof(wFilename));
+			mbstowcs(wFilename, params->saveDetails->UTF8SaveFilename, MAX_SAVEFILENAME_LENGTH - 1);
+			m_thumbnailName = wFilename;
+
+			// use whatever thumbnail the save list already loaded, or read it
+			// from disk. don't set m_bSaveThumbnailReady because tick() calls
+			// NavigateBack() to dismiss the timer scene which we never showed
+			PBYTE thumbData = nullptr;
+			DWORD thumbSize = 0;
+
+			if (params->saveDetails->pbThumbnailData && params->saveDetails->dwThumbnailSize > 0)
+			{
+				thumbData = params->saveDetails->pbThumbnailData;
+				thumbSize = params->saveDetails->dwThumbnailSize;
+			}
+			else
+			{
+				// not in memory yet, try the file on disk
+				char thumbPath[MAX_PATH];
+				sprintf_s(thumbPath, MAX_PATH, "Windows64\\GameHDD\\%s\\thumbnail.png",
+				          params->saveDetails->UTF8SaveFilename);
+
+				HANDLE hFile = CreateFileA(thumbPath, GENERIC_READ, FILE_SHARE_READ, nullptr,
+				                           OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, nullptr);
+				if (hFile != INVALID_HANDLE_VALUE)
+				{
+					DWORD fileSize = GetFileSize(hFile, nullptr);
+					if (fileSize > 0 && fileSize != INVALID_FILE_SIZE && fileSize < 4 * 1024 * 1024)
+					{
+						PBYTE fileData = new BYTE[fileSize];
+						DWORD bytesRead = 0;
+						if (ReadFile(hFile, fileData, fileSize, &bytesRead, nullptr) && bytesRead == fileSize)
+						{
+							thumbData = fileData;
+							thumbSize = fileSize;
+							app.DebugPrintf("LoadMenu: Loaded thumbnail.png from disk\n");
+						}
+						else
+						{
+							delete[] fileData;
+						}
+					}
+					CloseHandle(hFile);
+				}
+			}
+
+			if (thumbData && thumbSize > 0)
+			{
+				registerSubstitutionTexture(wFilename, thumbData, thumbSize);
+				m_bitmapIcon.setTextureName(wFilename);
+				m_pbThumbnailData = thumbData;
+				m_uiThumbnailSize = thumbSize;
+			}
+			m_bRetrievingSaveThumbnail = false;
 		}
 #endif
 	}
