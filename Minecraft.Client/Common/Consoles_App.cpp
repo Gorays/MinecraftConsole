@@ -6620,7 +6620,7 @@ wstring CMinecraftApp::EscapeHTMLString(const wstring& desc)
 
 wstring CMinecraftApp::FormatChatMessage(const wstring& desc, bool applyColor)
 {
-	static std::wstring_view colorFormatString = L"<font color=\"#%08x\" shadowcolor=\"#%08x\">";
+	static std::wstring_view colorFormatString = L"<font color=\"#%08x\">";
 
 	wstring results = desc;
 	wchar_t replacements[64];
