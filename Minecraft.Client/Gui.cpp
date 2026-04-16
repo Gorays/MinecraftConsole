@@ -1566,7 +1566,7 @@ void Gui::addMessage(const wstring& _string,int iPad,bool bIsDeathMessage)
 		}
 
 		// if a space was found, include the space on this line
-		if(iLast!=i)
+		if(iLast!=cutOffset)
 		{
 			iLast++;
 		}

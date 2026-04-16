@@ -6674,6 +6674,7 @@ wstring CMinecraftApp::FormatChatMessage(const wstring& desc, bool applyColor)
 
 	swprintf(replacements, 64, (applyColor ? colorFormatString.data() : L""), GetHTMLColour(eHTMLColor_f), 0xFFFFFFFF);
 	results = replaceAll(results, L"§f", replacements);
+	results = replaceAll(results, L"§r", replacements); //we only support color so reset is the same as white color
 
 	std::wsmatch match;
 	while (std::regex_search(results, match, IDS_Pattern)) {
