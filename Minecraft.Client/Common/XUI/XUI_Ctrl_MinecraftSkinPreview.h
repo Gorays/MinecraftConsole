@@ -2,10 +2,10 @@
 
 #include <string>
 #include <XuiApp.h>
-#include "..\..\Textures.h"
-//#include "..\..\Xbox\DLC\DLCSkinFile.h"
-#include "..\..\Model.h"
-#include "..\..\SkinOffset.h"
+#include "../../Textures.h"
+//#include "../../Xbox/DLC/DLCSkinFile.h"
+#include "../../Model.h"
+#include "../../SkinOffset.h"
 
 using namespace std;
 

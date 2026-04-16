@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "HumanoidModel.h"
-#include "..\Minecraft.World\Mth.h"
-#include "..\Minecraft.World\Player.h"
+#include "../Minecraft.World/Mth.h"
+#include "../Minecraft.World/Player.h"
 #include "ModelPart.h"
 
 // 4J added 

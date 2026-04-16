@@ -2,9 +2,9 @@
 using namespace std;
 
 #include "Packet.h"
-#include "..\Minecraft.Client\Model.h"
-#include "..\Minecraft.Client\SkinBox.h"
-#include "..\Minecraft.Client\SkinOffset.h"
+#include "../Minecraft.Client/Model.h"
+#include "../Minecraft.Client/SkinBox.h"
+#include "../Minecraft.Client/SkinOffset.h"
 
 class DLCSkinFile;
 
