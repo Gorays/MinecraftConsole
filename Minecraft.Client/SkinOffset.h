@@ -31,10 +31,17 @@ enum eBodyOffset
 	
 };
 
+enum eOffsetDirection
+{
+	eOffsetDirection_Unknown=0,
+	eOffsetDirection_X,
+	eOffsetDirection_Y,
+	eOffsetDirection_Z
+};
+
 typedef struct 
 {
 	eBodyOffset ePart;
-	string fD;
-	float fO;
+	float fD, fO;
 }
 SKIN_OFFSET;

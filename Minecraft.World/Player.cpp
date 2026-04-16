@@ -100,6 +100,9 @@ void Player::_init()
 	m_ppAdditionalModelParts=nullptr;
 	m_bCheckedForModelParts=false;
 	m_bCheckedDLCForModelParts=false;
+	m_ppModelOffsets=nullptr;
+	m_bCheckedForModelOffsets=false;
+	m_bCheckedDLCForModelOffsets=false;
 
 #if defined(__PS3__) || defined(__ORBIS__)
 	m_ePlayerNameValidState=ePlayerNameValid_NotSet;
@@ -713,7 +716,10 @@ void Player::setCustomSkin(DWORD skinId)
 	// reset the check for model parts
 	m_bCheckedForModelParts=false;
 	m_bCheckedDLCForModelParts=false;
+	m_bCheckedForModelOffsets=false;
+	m_bCheckedDLCForModelOffsets=false;
 	this->SetAdditionalModelParts(nullptr);
+	this->SetModelOffsets(nullptr);
 
 
 }
@@ -757,6 +763,12 @@ unsigned int Player::getSkinAnimOverrideBitmask(DWORD skinId)
 		}
 	}
 	return bitmask;
+}
+
+vector<SKIN_OFFSET *> *Player::getSkinModelOffsets(DWORD skinId)
+{
+	vector<SKIN_OFFSET *> *skinOffsets = app.GetModelOffsets(skinId);
+	return skinOffsets;
 }
 
 void Player::setXuid(PlayerUID xuid)
@@ -3148,9 +3160,55 @@ vector<ModelPart *> *Player::GetAdditionalModelParts()
 	return m_ppAdditionalModelParts;
 }
 
+vector<SKIN_OFFSET *> *Player::GetModelOffsets()
+{
+	if(m_ppModelOffsets==nullptr && !m_bCheckedForModelOffsets)
+	{
+		bool hasCustomTexture = !customTextureUrl.empty();
+		bool customTextureIsDefaultSkin = customTextureUrl.substr(0,3).compare(L"def") == 0;
+
+		// see if we can find the parts
+		m_ppModelOffsets=app.GetModelOffsets(m_dwSkinId);
+
+		// If it's a default texture (which has no parts), we have the parts, or we already have the texture (in which case we should have parts if there are any) then we are done
+		if(!hasCustomTexture || customTextureIsDefaultSkin || m_ppModelOffsets != nullptr || app.IsFileInMemoryTextures(customTextureUrl))
+		{
+			m_bCheckedForModelOffsets=true;
+		}
+		if(m_ppModelOffsets == nullptr && !m_bCheckedDLCForModelOffsets)
+		{
+			m_bCheckedDLCForModelOffsets = true;
+
+			// we don't have the data from the dlc skin yet
+			app.DebugPrintf("m_bCheckedForModelOffsets Couldn't get model offsets for skin %X\n",m_dwSkinId);
+
+			// do we have it from the DLC pack?
+			DLCSkinFile *pDLCSkinFile = app.m_dlcManager.getSkinFile(this->customTextureUrl);
+
+			if(pDLCSkinFile!=nullptr)
+			{
+				DWORD dwBoxC=pDLCSkinFile->getOffsetsCount();
+				if(dwBoxC!=0)
+				{
+					app.DebugPrintf("m_bCheckedForModelOffsets Got model offsets from DLCskin for skin %X\n",m_dwSkinId);
+					m_ppModelOffsets=app.SetSkinOffsets(m_dwSkinId,pDLCSkinFile->getOffsets());
+				}
+
+				m_bCheckedForModelOffsets=true;
+			}
+		}
+	}
+	return m_ppModelOffsets;
+}
+
 void Player::SetAdditionalModelParts(vector<ModelPart *> *ppAdditionalModelParts)
 {
 	m_ppAdditionalModelParts=ppAdditionalModelParts;
+}
+
+void Player::SetModelOffsets(vector<SKIN_OFFSET *> *ppModelOffsets)
+{
+	m_ppModelOffsets=ppModelOffsets;
 }
 
 #if defined(__PS3__) || defined(__ORBIS__)

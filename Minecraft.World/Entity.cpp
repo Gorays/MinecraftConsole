@@ -2128,7 +2128,12 @@ unsigned int Entity::getAnimOverrideBitmask()
 			(1<<HumanoidModel::eAnim_DisableRenderTorso) |
 			(1<<HumanoidModel::eAnim_DisableRenderLeg0) |
 			(1<<HumanoidModel::eAnim_DisableRenderLeg1) |
-			(1<<HumanoidModel::eAnim_DisableRenderHair);
+			(1<<HumanoidModel::eAnim_DisableRenderHair) |
+			(1<<HumanoidModel::eAnim_DisableRenderSleeve1) |
+			(1<<HumanoidModel::eAnim_DisableRenderSleeve0) |
+			(1<<HumanoidModel::eAnim_DisableRenderPants1) |
+			(1<<HumanoidModel::eAnim_DisableRenderPants0) |
+			(1<<HumanoidModel::eAnim_DisableRenderJacket);
 
 		if((m_uiAnimOverrideBitmask & HumanoidModel::m_staticBitmaskIgnorePlayerCustomAnimSetting)!=0)
 		{

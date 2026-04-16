@@ -5,6 +5,7 @@
 #include "..\..\Textures.h"
 //#include "..\..\Xbox\DLC\DLCSkinFile.h"
 #include "..\..\Model.h"
+#include "..\..\SkinOffset.h"
 
 using namespace std;
 
@@ -103,4 +104,5 @@ private:
 	ESkinPreviewAnimations m_currentAnimation;
 	//vector<Model::SKIN_BOX *> *m_pvAdditionalBoxes;
 	vector<ModelPart *> *m_pvAdditionalModelParts;
+	vector<SKIN_OFFSET *> *m_pvModelOffsets;
 };
