@@ -70,6 +70,7 @@
 #endif
 
 #include "../Common/Leaderboards/LeaderboardManager.h"
+#include <regex>
 
 //CMinecraftApp app;
 unsigned int CMinecraftApp::m_uiLastSignInData = 0;
@@ -6620,6 +6621,7 @@ wstring CMinecraftApp::EscapeHTMLString(const wstring& desc)
 
 wstring CMinecraftApp::FormatChatMessage(const wstring& desc, bool applyColor)
 {
+	static std::wregex IDS_Pattern(LR"(\{\*IDS_(\d+)\*\})"); //maybe theres a better way to do translateable IDS
 	static std::wstring_view colorFormatString = L"<font color=\"#%08x\">";
 
 	wstring results = desc;
@@ -6672,6 +6674,11 @@ wstring CMinecraftApp::FormatChatMessage(const wstring& desc, bool applyColor)
 
 	swprintf(replacements, 64, (applyColor ? colorFormatString.data() : L""), GetHTMLColour(eHTMLColor_f), 0xFFFFFFFF);
 	results = replaceAll(results, L"§f", replacements);
+
+	std::wsmatch match;
+	while (std::regex_search(results, match, IDS_Pattern)) {
+		results = replaceAll(results, match[0], app.GetString(std::stoi(match[1].str())));
+	}
 
 	return results;
 }
