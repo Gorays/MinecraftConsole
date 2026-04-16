@@ -1004,6 +1004,15 @@ void UIController::tickInput()
 									}
 								}
 							}
+
+							if (hitCtrl && (hitCtrl->getControlType() == UIControl::eButton || hitCtrl->getControlType() == UIControl::eCheckBox || hitCtrl->getControlType() == UIControl::eButtonList || hitCtrl->getControlType() == UIControl::eSaveList))
+								g_KBMInput.SetCursorIcon(MAKEINTRESOURCEW(IDC_HAND));
+							else if (hitCtrl && hitCtrl->getControlType() == UIControl::eSlider || hitCtrl && hitCtrl->getControlType() == UIControl::eTexturePackList)
+								g_KBMInput.SetCursorIcon(MAKEINTRESOURCEW(IDC_SIZEWE));
+							else if (hitCtrl && hitCtrl->getControlType() == UIControl::eTextInput)
+								g_KBMInput.SetCursorIcon(MAKEINTRESOURCEW(IDC_IBEAM));
+							else if (hitCtrl && hitCtrl->getControlType() == UIControl::eNoControl)
+								g_KBMInput.SetCursorIcon(MAKEINTRESOURCEW(IDC_ARROW));
 						}
 					}
 
