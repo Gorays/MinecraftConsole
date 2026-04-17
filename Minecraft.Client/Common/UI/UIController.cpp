@@ -792,6 +792,7 @@ void UIController::tickInput()
 		{
 #ifdef _WINDOWS64
             m_mouseClickConsumedByScene = false;
+			UIControl* currHitCtrl = NULL;
             if (!g_KBMInput.IsMouseGrabbed() && g_KBMInput.IsKBMActive())
             {
                 UIScene *pScene = nullptr;
@@ -1005,24 +1006,9 @@ void UIController::tickInput()
 									}
 								}
 							}
-
-							// Set cursor icon based on hovered UI element (WinUser.h)
-                            if (hitCtrl && (hitCtrl->getControlType() == UIControl::eButton || hitCtrl->getControlType() == UIControl::eButtonList))
-								g_KBMInput.SetCursorIcon(MAKEINTRESOURCEW(IDC_HAND));
-							else if (hitCtrl && (hitCtrl->getControlType() == UIControl::eSlider || hitCtrl->getControlType() == UIControl::eTexturePackList))
-								g_KBMInput.SetCursorIcon(MAKEINTRESOURCEW(IDC_SIZEWE));
-							else if (hitCtrl && hitCtrl->getControlType() == UIControl::eTextInput)
-								g_KBMInput.SetCursorIcon(MAKEINTRESOURCEW(IDC_IBEAM));
-							else if (hitCtrl && hitCtrl->getControlType() == UIControl::eCheckBox) // Show the cross sign shaped cursor only when the checkbox is disabled/grayed out
-							{
-								UIControl_CheckBox *pCheck = static_cast<UIControl_CheckBox *>(hitCtrl);
-								if (pCheck && !pCheck->IsEnabled())
-									g_KBMInput.SetCursorIcon(MAKEINTRESOURCEW(IDC_NO));
-								else
-									g_KBMInput.SetCursorIcon(MAKEINTRESOURCEW(IDC_HAND));
-							}
-							else if (hitCtrl && hitCtrl->getControlType() == UIControl::eNoControl)
-								g_KBMInput.SetCursorIcon(MAKEINTRESOURCEW(IDC_ARROW));
+							
+							currHitCtrl = hitCtrl;
+							UpdateCursorIcon(currHitCtrl);
 						}
 					}
 
@@ -1144,6 +1130,27 @@ void UIController::tickInput()
 			++m_accumulatedTicks;
 		}
 	}
+}
+
+void UIController::UpdateCursorIcon(UIControl *hitCtrl)
+{
+	// Set cursor icon based on hovered UI element (WinUser.h)
+	if (hitCtrl && (hitCtrl->getControlType() == UIControl::eButton || hitCtrl->getControlType() == UIControl::eButtonList))
+		g_KBMInput.SetCursorIcon(MAKEINTRESOURCEW(IDC_HAND));
+	else if (hitCtrl && (hitCtrl->getControlType() == UIControl::eSlider || hitCtrl->getControlType() == UIControl::eTexturePackList))
+		g_KBMInput.SetCursorIcon(MAKEINTRESOURCEW(IDC_SIZEWE));
+	else if (hitCtrl && hitCtrl->getControlType() == UIControl::eTextInput)
+		g_KBMInput.SetCursorIcon(MAKEINTRESOURCEW(IDC_IBEAM));
+	else if (hitCtrl && hitCtrl->getControlType() == UIControl::eCheckBox) // Show the cross sign shaped cursor only when the checkbox is disabled/grayed out
+	{
+		UIControl_CheckBox *pCheck = static_cast<UIControl_CheckBox *>(hitCtrl);
+		if (pCheck && !pCheck->IsEnabled())
+			g_KBMInput.SetCursorIcon(MAKEINTRESOURCEW(IDC_NO));
+		else
+			g_KBMInput.SetCursorIcon(MAKEINTRESOURCEW(IDC_HAND));
+	}
+	else
+		g_KBMInput.SetCursorIcon(MAKEINTRESOURCEW(IDC_ARROW));
 }
 
 void UIController::handleInput()

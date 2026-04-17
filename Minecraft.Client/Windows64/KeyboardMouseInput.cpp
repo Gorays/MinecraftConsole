@@ -392,8 +392,17 @@ float KeyboardMouseInput::GetLookY(float sensitivity) const
 
 void KeyboardMouseInput::SetCursorIcon(LPCWSTR cursorName) 
 {
-	HCURSOR hCursor = LoadCursorW(nullptr, cursorName);
-	if (hCursor) SetCursor(hCursor);
+    HCURSOR hCursor = LoadCursorW(nullptr, cursorName);
+	if (hCursor)
+	{
+		SetCursor(hCursor);
+
+		if (g_hWnd)
+		{
+			// Update the cursor icon to keep the current one
+			SetClassLongPtrW(g_hWnd, GCLP_HCURSOR, (LONG_PTR)hCursor);
+		}
+	}
 }
 
 void KeyboardMouseInput::OnChar(wchar_t c)
