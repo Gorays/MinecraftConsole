@@ -14,6 +14,7 @@ void ModelPart::_init()
 	bMirror = false;
 	visible = true;
 	hideWithHelmet = false;
+	isArmorPart1 = false;
 	neverRender = false;
 	x=y=z = 0.0f;
 	xRot=yRot=zRot = 0.0f;

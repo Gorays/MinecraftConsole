@@ -17,6 +17,7 @@ public:
 	bool bMirror;
 	bool visible;
 	bool hideWithHelmet;
+	bool isArmorPart1;
 	bool neverRender;
     vector <Cube *> cubes;
     vector <ModelPart *> children;
