@@ -88,6 +88,7 @@ namespace FourKitBridge
     bool FireBlockForm(int dimId, int x, int y, int z, int newTileId, int newTileData);
     bool FireBlockBurn(int dimId, int x, int y, int z);
     bool FireBlockSpread(int dimId, int x, int y, int z, int srcX, int srcY, int srcZ, int newTileId, int newTileData);
+    bool FireBlockFade(int dimId, int x, int y, int z, int newTileId, int newTileData);
     bool FirePistonExtend(int dimId, int x, int y, int z, int direction, int length);
     bool FirePistonRetract(int dimId, int x, int y, int z, int direction);
     bool FireCommandPreprocess(int entityId, const std::wstring &commandLine, std::wstring &outCommand);

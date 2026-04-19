@@ -98,6 +98,10 @@ void GrassTile::tick(Level *level, int x, int y, int z, Random *random)
 
 	if (level->getRawBrightness(x, y + 1, z) < MIN_BRIGHTNESS && Tile::lightBlock[level->getTile(x, y + 1, z)] > 2)
 	{
+#if defined(_WINDOWS64) && defined(MINECRAFT_SERVER_BUILD)
+		if (FourKitBridge::FireBlockFade(level->dimension->id, x, y, z, Tile::dirt_Id, 0))
+			return;
+#endif
 		level->setTileAndUpdate(x, y, z, Tile::dirt_Id);
 	}
 	else

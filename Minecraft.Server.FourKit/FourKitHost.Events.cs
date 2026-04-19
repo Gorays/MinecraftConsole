@@ -1188,6 +1188,25 @@ public static partial class FourKitHost
     }
 
     [UnmanagedCallersOnly]
+    public static int FireBlockFade(int dimId, int x, int y, int z, int newTileId, int newTileData)
+    {
+        try
+        {
+            var world = FourKit.getWorld(dimId);
+            var block = new Block.Block(world, x, y, z);
+            var newState = new Block.BlockState(world, x, y, z, newTileId, newTileData);
+            var evt = new Event.Block.BlockFadeEvent(block, newState);
+            FourKit.FireEvent(evt);
+            return evt.isCancelled() ? 1 : 0;
+        }
+        catch (Exception ex)
+        {
+            ServerLog.Error("fourkit", $"FireBlockFade error: {ex}");
+            return 0;
+        }
+    }
+
+    [UnmanagedCallersOnly]
     public static int FirePistonExtend(int dimId, int x, int y, int z, int direction, int length)
     {
         try
