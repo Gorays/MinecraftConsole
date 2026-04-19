@@ -524,6 +524,7 @@ set(_MINECRAFT_SERVER_COMMON_ROOT
   "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.World/RedstoneOreTile.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.World/PistonBaseTile.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.World/ReedTile.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.World/VineTile.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.World/SnowTile.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.World/IceTile.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/../Minecraft.World/StemTile.cpp"

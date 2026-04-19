@@ -62,6 +62,9 @@ void MycelTile::tick(Level *level, int x, int y, int z, Random *random)
 				int above = level->getTile(xt, yt + 1, zt);
 				if (level->getTile(xt, yt, zt) == Tile::dirt_Id && level->getRawBrightness(xt, yt + 1, zt) >= MIN_BRIGHTNESS && Tile::lightBlock[above] <= 2)
 				{
+#if defined(_WINDOWS64) && defined(MINECRAFT_SERVER_BUILD)
+					if (!FourKitBridge::FireBlockSpread(level->dimension->id, xt, yt, zt, x, y, z, id, 0))
+#endif
 					level->setTileAndUpdate(xt, yt, zt, id);
 				}
 			}
