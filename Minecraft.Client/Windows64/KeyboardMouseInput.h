@@ -34,10 +34,8 @@ public:
 	static const int KEY_DEBUG_MENU = VK_F4;
 	static const int KEY_THIRD_PERSON = VK_F5;
 	static const int KEY_DEBUG_CONSOLE = VK_F6;
-	static const int KEY_HOST_SETTINGS = VK_F8;
+	static const int KEY_HOST_SETTINGS = VK_TAB;
 	static const int KEY_FULLSCREEN = VK_F11;
-
-	// todo: implement and shi
 	static const int KEY_SCREENSHOT = VK_F2;
 
 	void Init();
@@ -55,6 +53,8 @@ public:
 	bool IsKeyDown(int vkCode) const;
 	bool IsKeyPressed(int vkCode) const;
 	bool IsKeyReleased(int vkCode) const;
+
+	int GetPressedKey() const;
 
 	bool IsMouseButtonDown(int button) const;
 	bool IsMouseButtonPressed(int button) const;

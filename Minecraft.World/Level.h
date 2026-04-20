@@ -7,11 +7,11 @@ using namespace std;
 #include "SavedData.h"
 #include "Definitions.h"
 #include "ParticleTypes.h"
-#include "biome.h"
+#include "Biome.h"
 #include "C4JThread.h"
 
 #ifdef __PSVITA__
-#include "..\Minecraft.Client\PSVita\PSVitaExtras\CustomSet.h"
+#include "../Minecraft.Client/PSVita/PSVitaExtras/CustomSet.h"
 #endif
 
 // 4J Stu - This value should be big enough that we don't get any crashes causes by memory overwrites,
@@ -63,10 +63,10 @@ public:
 
 
 public:
-	static const int MAX_XBOX_BOATS = 40;										// Max number of boats
-	static const int MAX_CONSOLE_MINECARTS = 40;
-	static const int MAX_DISPENSABLE_FIREBALLS = 200;
-	static const int MAX_DISPENSABLE_PROJECTILES = 300;
+	static const int MAX_XBOX_BOATS = 60;										// Max number of boats
+	static const int MAX_CONSOLE_MINECARTS = 60;
+	static const int MAX_DISPENSABLE_FIREBALLS = 300;
+	static const int MAX_DISPENSABLE_PROJECTILES = 400;
 
 	static const int MAX_LEVEL_SIZE = 30000000;
 	static const int maxMovementHeight = 512;	// 4J added
