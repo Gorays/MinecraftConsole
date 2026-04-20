@@ -116,6 +116,8 @@ void MultiPlayerGameMode::startDestroyBlock(int x, int y, int z, int face)
 {	
 	if(!minecraft->player->isAllowedToMine()) return;
 
+	if(minecraft->player->isBlocking()) return;
+
 	if (localPlayerMode->isAdventureRestricted())
 	{
         if (!minecraft->player->mayDestroyBlockAt(x, y, z))
@@ -181,6 +183,13 @@ void MultiPlayerGameMode::stopDestroyBlock()
 void MultiPlayerGameMode::continueDestroyBlock(int x, int y, int z, int face)
 {
 	if(!minecraft->player->isAllowedToMine()) return;
+	if(minecraft->player->isBlocking())
+	{
+		isDestroying = false;
+		destroyProgress = 0;
+		minecraft->level->destroyTileProgress(minecraft->player->entityId, xDestroyBlock, yDestroyBlock, zDestroyBlock, -1);
+		return;
+	}
     ensureHasSentCarriedItem();
 //        connection.send(new PlayerActionPacket(PlayerActionPacket.CONTINUE_DESTROY_BLOCK, x, y, z, face));
 
