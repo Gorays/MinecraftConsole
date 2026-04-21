@@ -15,6 +15,7 @@ enum eBodyOffset
 	eBodyOffset_Sleeve1,
 	eBodyOffset_Pants0,
 	eBodyOffset_Pants1,
+	eBodyOffset_Helmet,
 	eBodyOffset_Waist,
 	eBodyOffset_Legging0,
 	eBodyOffset_Legging1,

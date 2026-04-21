@@ -367,10 +367,8 @@ void UIControl_PlayerSkinPreview::render(EntityRenderer *renderer, double x, dou
 	glEnable(GL_ALPHA_TEST);
 
 	//model->prepareMobModel(mob, wp, ws, a);
-	if (m_pvModelOffsets != nullptr) // If the skin has offsets use a modified version of the render function
-		model->renderUIOffset(wp, ws, bob, headRot - bodyRot, headRotx, _scale, true, m_pvModelOffsets);
-	else // If the skin has no offsets use the default render function (without this all skins that don't have an offset won't render)
-		model->render(nullptr, wp, ws, bob, headRot - bodyRot, headRotx, _scale, true);
+	// Using a modified version of the render function to render offsts is skin select menu
+	model->renderUIOffset(wp, ws, bob, headRot - bodyRot, headRotx, _scale, true, m_pvModelOffsets);
 	/*for (int i = 0; i < MAX_ARMOR_LAYERS; i++)
 	{
 	if (prepareArmor(mob, i, a))
