@@ -16,6 +16,8 @@ public:
 	virtual shared_ptr<ItemInstance> assemble(shared_ptr<CraftingContainer> craftSlots);
 	virtual int size();
 
+	vector<ItemInstance*>* getIngredients() { return ingredients; }
+
 	// 4J-PB - to return the items required to make a recipe
 	virtual bool reqs(int iRecipe);
 	virtual void reqs(INGREDIENTS_REQUIRED *pIngReq); 

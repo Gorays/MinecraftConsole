@@ -21,6 +21,7 @@ import net.minecraft.world.level.tile.Tile;
 using namespace std;
 
 class CraftingContainer;
+class CustomPayloadPacket;
 class FireTile;
 
 class ArmorRecipes;
@@ -84,6 +85,8 @@ public:
 
 private: 
 	void _init(); // 4J add
+	void loadAllRecipes();
+	void deleteAllRecipes();
 	Recipes();
 
 public:
@@ -96,6 +99,13 @@ public:
 	// 4J-PB - Added all below for new Xbox 'crafting'
 	shared_ptr<ItemInstance> getItemForRecipe(Recipy *r);
 	Recipy::INGREDIENTS_REQUIRED *getRecipeIngredientsArray();
+
+	bool m_bPendingRecipeRebuild = false;
+
+	void rebuildRecipeArray();
+	void rebuildRecipeArray(std::shared_ptr<CustomPayloadPacket> packet);
+
+	byteArray buildSyncedRecipeArray();
 
 private:
 	void buildRecipeIngredientsArray();
