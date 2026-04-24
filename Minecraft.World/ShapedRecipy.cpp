@@ -23,6 +23,17 @@ ShapedRecipy::ShapedRecipy(int width, int height, ItemInstance **recipeItems, It
 		_keepTag = false;
 }
 
+ShapedRecipy::~ShapedRecipy()
+{
+	for (int i = 0; i < width * height; i++) {
+		if (recipeItems[i] == nullptr) continue;
+		delete recipeItems[i];
+	}
+
+	delete[] recipeItems;
+	delete result;
+}
+
 const int ShapedRecipy::getGroup() 
 {
 	return group;

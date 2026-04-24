@@ -9,6 +9,7 @@ private:
 
 public:
 	ShapelessRecipy(ItemInstance *result, vector<ItemInstance *> *ingredients, _eGroupType egroup=Recipy::eGroupType_Decoration);
+	~ShapelessRecipy();
 
 	virtual const ItemInstance *getResultItem();
 	virtual const int getGroup();
