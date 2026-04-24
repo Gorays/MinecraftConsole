@@ -1,5 +1,7 @@
 #include "Recipes.h"
 #include "Recipes.h"
+#include "Recipes.h"
+#include "Recipes.h"
 #include "stdafx.h"
 #include "Container.h"
 #include "AbstractContainerMenu.h"
@@ -1343,7 +1345,7 @@ Recipy::INGREDIENTS_REQUIRED *Recipes::getRecipeIngredientsArray(void)
 	return m_pRecipeIngredientsRequired;
 }
 
-inline void serializeItemInstance(DataOutputStream* dos, ItemInstance* result) {
+inline void Recipes::serializeItemInstance(DataOutputStream* dos, ItemInstance* result) {
 	dos->writeInt(result->id);
 	dos->writeByte(result->count);
 	dos->writeShort(result->getAuxValue());
@@ -1397,14 +1399,15 @@ inline void serializeItemInstance(DataOutputStream* dos, ItemInstance* result) {
 	}
 }
 
-inline ItemInstance* parseItemInstance(DataInputStream* dis) {
+inline ItemInstance* Recipes::parseItemInstance(DataInputStream* dis) {
 	int itemId = dis->readInt();
 	int itemCount = dis->readByte();
 	int itemAux = dis->readShort();
 
 	unsigned char itemFlags = dis->readByte();
 
-	ItemInstance* item = new ItemInstance(itemId, itemCount, itemAux);
+	ItemInstance* item = new ItemInstance(itemId, itemCount, 0);
+	item->setRawAuxValue(itemAux); //ctor limits aux to < 0 cause we are creating item by id and not tile or item instance
 
 	if (itemFlags & 0x01) {
 		int enchantmentCount = dis->readByte();

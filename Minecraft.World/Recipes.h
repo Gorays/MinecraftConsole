@@ -111,6 +111,9 @@ private:
 	void buildRecipeIngredientsArray();
 	Recipy::INGREDIENTS_REQUIRED *m_pRecipeIngredientsRequired;
 
+	void serializeItemInstance(DataOutputStream* dos, ItemInstance* result);
+	ItemInstance* parseItemInstance(DataInputStream* dis);
+
 public:
 	static ToolRecipies			*pToolRecipies;
 	static WeaponRecipies		*pWeaponRecipies;
