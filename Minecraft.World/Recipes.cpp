@@ -1,3 +1,4 @@
+#include "FurnaceRecipes.h"
 #include "Recipes.h"
 #include "Recipes.h"
 #include "Recipes.h"
@@ -1457,17 +1458,20 @@ inline ItemInstance* Recipes::parseItemInstance(DataInputStream* dis) {
 void Recipes::rebuildRecipeArray() {
 	deleteAllRecipes();
 	loadAllRecipes();
+
+	FurnaceRecipes::getInstance()->rebuildRecipeArray();
 }
 
 void Recipes::rebuildRecipeArray(std::shared_ptr<CustomPayloadPacket> packet) {
 	deleteAllRecipes();
+	FurnaceRecipes::getInstance()->clearAllRecipies();
 
 	ByteArrayInputStream bais(packet->data);
 	DataInputStream input(&bais);
 	_init();
 
-	int recipeCount = input.readInt();
-	for (int i = 0; i < recipeCount; i++) {
+	int iCraftingRecipeC = input.readInt();
+	for (int i = 0; i < iCraftingRecipeC; i++) {
 		unsigned char recipeHeader = input.readByte();
 		int recipeType = recipeHeader & 0x0F;
 
@@ -1504,17 +1508,26 @@ void Recipes::rebuildRecipeArray(std::shared_ptr<CustomPayloadPacket> packet) {
 		}
 	}
 
+	int iFurnaceRecipesC = input.readInt();
+	for (int i = 0; i < iFurnaceRecipesC; i++) {
+		int inputId = input.readInt();
+		float recipeValue = input.readFloat();
+
+		ItemInstance* result = parseItemInstance(&input);
+		FurnaceRecipes::getInstance()->addFurnaceRecipy(inputId, result, recipeValue);
+	}
+
 	buildRecipeIngredientsArray(); //we manually add recipes so we need to build the ingredients array
 }
 
 byteArray Recipes::buildSyncedRecipeArray() {
-	int iRecipeC = static_cast<int>(recipies->size());
 
 	ByteArrayOutputStream baos;
 	DataOutputStream dos(&baos);
 	
-	dos.writeInt(iRecipeC);
-	for (int i = 0; i < iRecipeC; i++) {
+	int iCraftingRecipeC = static_cast<int>(recipies->size());
+	dos.writeInt(iCraftingRecipeC);
+	for (int i = 0; i < iCraftingRecipeC; i++) {
 		Recipy* recipe = (*recipies)[i];
 		bool isShapeless = dynamic_cast<ShapelessRecipy*>(recipe) != nullptr;
 		dos.writeByte((recipe->getGroup() << 4) | ((isShapeless ? 0 : 1) & 0x0F));
@@ -1546,6 +1559,17 @@ byteArray Recipes::buildSyncedRecipeArray() {
 		}
 
 		serializeItemInstance(&dos, const_cast<ItemInstance*>(recipe->getResultItem()));
+	}
+
+	unordered_map<int, ItemInstance*>* furnaceRecipes = FurnaceRecipes::getInstance()->getRecipies();
+	int iFurnaceRecipesC = static_cast<int>(furnaceRecipes->size());
+	dos.writeInt(iFurnaceRecipesC);
+
+	for (auto& pair : *furnaceRecipes) {
+		dos.writeInt(pair.first);
+		dos.writeFloat(FurnaceRecipes::getInstance()->getRecipeValue(pair.first));
+
+		serializeItemInstance(&dos, pair.second);
 	}
 
 	return baos.toByteArray();
