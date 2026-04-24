@@ -17,6 +17,10 @@ public:
 	virtual const int getGroup();
 	virtual bool matches(shared_ptr<CraftingContainer> craftSlots, Level *level);
 
+	int getWidth() { return width; }
+	int getHeight() { return height; }
+	ItemInstance** getRecipeItems() { return recipeItems; }
+
 private:
 	bool matches(shared_ptr<CraftingContainer> craftSlots, int xOffs, int yOffs, bool xFlip);
 
