@@ -138,7 +138,7 @@ void KeyboardMouseInput::Init()
 	rid.hwndTarget = g_hWnd;
 	RegisterRawInputDevices(&rid, 1, sizeof(rid));
 
-	LoadUserConfig();
+	LoadUserControls();
 }
 
 void KeyboardMouseInput::ClearAllState()
