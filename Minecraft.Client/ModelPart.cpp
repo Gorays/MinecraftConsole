@@ -13,7 +13,7 @@ void ModelPart::_init()
 	compiled=false;
 	bMirror = false;
 	visible = true;
-	hideWithHelmet = false;
+	hideWithArmor = 0L;
 	isArmorPart1 = false;
 	neverRender = false;
 	x=y=z = 0.0f;

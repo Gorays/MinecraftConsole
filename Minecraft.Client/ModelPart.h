@@ -16,7 +16,7 @@ public:
 	float xRot, yRot, zRot;
 	bool bMirror;
 	bool visible;
-	bool hideWithHelmet;
+	unsigned int hideWithArmor;
 	bool isArmorPart1;
 	bool neverRender;
     vector <Cube *> cubes;
