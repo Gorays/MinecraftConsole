@@ -17,6 +17,9 @@ public:
 	static const wstring SET_BEACON_PACKET;
 	static const wstring SET_ITEM_NAME_PACKET;
 
+	// MinecraftConsoles-defined custom packets
+	static const wstring UPDATE_CRAFTING_RECIPES_PACKET;
+
 	wstring identifier;
 	int length;
 	byteArray data;

@@ -20,6 +20,9 @@ public:
 public:
 	FurnaceRecipes();
 
+	void rebuildRecipeArray();
+	void clearAllRecipies();
+
 public:
 	void addFurnaceRecipy(int itemId, ItemInstance *result, float value);
 	bool isFurnaceItem(int itemId);

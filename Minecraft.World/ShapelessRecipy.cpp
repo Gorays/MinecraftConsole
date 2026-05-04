@@ -19,6 +19,16 @@ ShapelessRecipy::ShapelessRecipy(ItemInstance *result, vector<ItemInstance *> *i
 {
 }
 
+ShapelessRecipy::~ShapelessRecipy()
+{
+	for (auto ingredient : *ingredients) {
+		delete ingredient;
+	}
+
+	delete ingredients;
+	delete result;
+}
+
 const int ShapelessRecipy::getGroup() 
 {	
 	return group;

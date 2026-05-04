@@ -1,3 +1,4 @@
+#include "ItemInstance.h"
 #include "stdafx.h"
 #include "com.mojang.nbt.h"
 #include "net.minecraft.locale.h"
@@ -218,6 +219,11 @@ void ItemInstance::setAuxValue(int value)
 	{
 		auxValue = 0;
 	}
+}
+
+void ItemInstance::setRawAuxValue(int value)
+{
+	auxValue = value;
 }
 
 int ItemInstance::getMaxDamage()

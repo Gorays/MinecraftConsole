@@ -1,3 +1,8 @@
+#include "FurnaceRecipes.h"
+#include "Recipes.h"
+#include "Recipes.h"
+#include "Recipes.h"
+#include "Recipes.h"
 #include "stdafx.h"
 #include "Container.h"
 #include "AbstractContainerMenu.h"
@@ -7,6 +12,8 @@
 #include "ItemInstance.h"
 #include "net.minecraft.world.level.tile.h"
 #include "net.minecraft.world.item.crafting.h"
+
+#include "../Minecraft.World/CustomPayloadPacket.h"
 
 Recipes *Recipes::instance = nullptr;
 ArmorRecipes *Recipes::pArmorRecipes=nullptr;
@@ -30,25 +37,23 @@ void Recipes::_init()
 	recipies = new RecipyList();
 }
 
-Recipes::Recipes()
-{
-	int iCount=0;
+void Recipes::loadAllRecipes() {
+	int iCount = 0;
 	_init();
-
-	pArmorRecipes		= new ArmorRecipes;
-	pClothDyeRecipes	= new ClothDyeRecipes;
-	pFoodRecipies		= new FoodRecipies;
-	pOreRecipies		= new OreRecipies;
-	pStructureRecipies	= new StructureRecipies;
-	pToolRecipies		= new ToolRecipies;
-	pWeaponRecipies		= new WeaponRecipies;
+	if (pArmorRecipes == nullptr) pArmorRecipes = new ArmorRecipes;
+	if (pClothDyeRecipes == nullptr) pClothDyeRecipes = new ClothDyeRecipes;
+	if (pFoodRecipies == nullptr) pFoodRecipies = new FoodRecipies;
+	if (pOreRecipies == nullptr) pOreRecipies = new OreRecipies;
+	if (pStructureRecipies == nullptr) pStructureRecipies = new StructureRecipies;
+	if (pToolRecipies == nullptr) pToolRecipies = new ToolRecipies;
+	if (pWeaponRecipies == nullptr) pWeaponRecipies = new WeaponRecipies;
 
 	// 4J Stu - These just don't work with our crafting menu
 	//recipies->push_back(new ArmorDyeRecipe());
 	//recipies->add(new MapCloningRecipe());
 	//recipies->add(new MapExtendingRecipe());
 	//recipies->add(new FireworksRecipe());
-	pFireworksRecipes = new FireworksRecipe();
+	if (pFireworksRecipes == nullptr) pFireworksRecipes = new FireworksRecipe();
 
 
 	addShapedRecipy(new ItemInstance(Tile::wood, 4, 0), //
@@ -542,7 +547,7 @@ Recipes::Recipes()
 		L'#', Tile::wood,
 		L'V');
 
-	addShapedRecipy(new ItemInstance((Item *)Item::fishingRod, 1), //
+	addShapedRecipy(new ItemInstance((Item*)Item::fishingRod, 1), //
 		L"ssscicig",
 		L"  #", //
 		L" #X", //
@@ -575,7 +580,7 @@ Recipes::Recipes()
 		L'F');
 
 	// Moved bow and arrow in from weapons to avoid stacking on the group name display
-	addShapedRecipy(new ItemInstance((Item *)Item::bow, 1), //
+	addShapedRecipy(new ItemInstance((Item*)Item::bow, 1), //
 		L"ssscicig",
 		L" #X", //
 		L"# X", //
@@ -739,12 +744,12 @@ Recipes::Recipes()
 
 	addShapelessRecipy(new ItemInstance(Item::fireball, 3), //
 		L"iiig",
-		Item::gunpowder, Item::blazePowder,Item::coal,
+		Item::gunpowder, Item::blazePowder, Item::coal,
 		L'T');
 
 	addShapelessRecipy(new ItemInstance(Item::fireball, 3), //
 		L"iizg",
-		Item::gunpowder, Item::blazePowder,new ItemInstance(Item::coal, 1, CoalItem::CHAR_COAL),
+		Item::gunpowder, Item::blazePowder, new ItemInstance(Item::coal, 1, CoalItem::CHAR_COAL),
 		L'T');
 
 	addShapedRecipy(new ItemInstance(Item::lead, 2), //
@@ -951,21 +956,21 @@ Recipes::Recipes()
 		L'D');
 
 	// 4J - TODO - put these new 1.7.3 items in required place within recipes
-    addShapedRecipy(new ItemInstance(static_cast<Tile *>(Tile::pistonBase), 1), //
+	addShapedRecipy(new ItemInstance(static_cast<Tile*>(Tile::pistonBase), 1), //
 		L"sssctcicictg",
-        L"TTT", //
-        L"#X#", //
-        L"#R#", //
+		L"TTT", //
+		L"#X#", //
+		L"#R#", //
 
-        L'#', Tile::cobblestone, L'X', Item::ironIngot, L'R', Item::redStone, L'T', Tile::wood,
+		L'#', Tile::cobblestone, L'X', Item::ironIngot, L'R', Item::redStone, L'T', Tile::wood,
 		L'M');
 
-    addShapedRecipy(new ItemInstance(static_cast<Tile *>(Tile::pistonStickyBase), 1), //
+	addShapedRecipy(new ItemInstance(static_cast<Tile*>(Tile::pistonStickyBase), 1), //
 		L"sscictg",
-        L"S", //
-        L"P", //
+		L"S", //
+		L"P", //
 
-        L'S', Item::slimeBall, L'P', Tile::pistonBase,
+		L'S', Item::slimeBall, L'P', Tile::pistonBase,
 		L'M');
 
 
@@ -978,7 +983,7 @@ Recipes::Recipes()
 		L'P', Item::paper, L'G', Item::gunpowder,
 		L'D');
 
-	addShapedRecipy(new ItemInstance(Item::fireworksCharge,1), //
+	addShapedRecipy(new ItemInstance(Item::fireworksCharge, 1), //
 		L"sscicig",
 		L" D ", //
 		L" G ", //
@@ -986,7 +991,7 @@ Recipes::Recipes()
 		L'D', Item::dye_powder, L'G', Item::gunpowder,
 		L'D');
 
-	addShapedRecipy(new ItemInstance(Item::fireworksCharge,1), //
+	addShapedRecipy(new ItemInstance(Item::fireworksCharge, 1), //
 		L"sscicig",
 		L" D ", //
 		L" C ", //
@@ -1023,6 +1028,23 @@ Recipes::Recipes()
 
 	// 4J-PB - build the array of ingredients required per recipe
 	buildRecipeIngredientsArray();
+}
+
+void Recipes::deleteAllRecipes() {
+	for (size_t i = 0; i < recipies->size(); i++) {
+		delete recipies->at(i);
+	}
+
+	delete recipies;
+	recipies = nullptr;
+
+	delete m_pRecipeIngredientsRequired;
+	m_pRecipeIngredientsRequired = nullptr;
+}
+
+Recipes::Recipes()
+{
+	loadAllRecipes();
 }
 
 // 4J-PB - this function has been substantially changed due to the differences with a va_list of classes in C++ and Java
@@ -1322,4 +1344,233 @@ void Recipes::buildRecipeIngredientsArray(void)
 Recipy::INGREDIENTS_REQUIRED *Recipes::getRecipeIngredientsArray(void)
 {
 	return m_pRecipeIngredientsRequired;
+}
+
+inline void Recipes::serializeItemInstance(DataOutputStream* dos, ItemInstance* result) {
+	dos->writeInt(result->id);
+	dos->writeByte(result->count);
+	dos->writeShort(result->getAuxValue());
+
+	unsigned char itemFlags = 0;
+	{
+		if (result->isEnchanted()) {
+			itemFlags |= 0x01;
+		}
+
+		if (result->tag != nullptr) {
+			if (result->tag->contains(L"display")) {
+				CompoundTag* displayTag = result->tag->getCompound(L"display");
+				if (displayTag->contains(L"Name"))
+				{
+					//title = displayTag->getString(L"Name");
+					itemFlags |= 0x02;
+				}
+				if (displayTag->contains(L"Lore")) {
+					if (displayTag->getList(L"Lore")->size() > 0) {
+						itemFlags |= 0x03;
+					}
+				}
+			}
+		}
+	}
+	dos->writeByte(itemFlags);
+
+	if (itemFlags & 0x01) {
+		ListTag<CompoundTag>* list = result->getEnchantmentTags();
+		if (list != nullptr) {
+			dos->writeByte(list->size());
+			for (int i = 0; i < list->size(); i++) {
+				dos->writeShort(list->get(i)->getShort((wchar_t*)ItemInstance::TAG_ENCH_ID));
+				dos->writeShort(list->get(i)->getShort((wchar_t*)ItemInstance::TAG_ENCH_LEVEL));
+			}
+		}
+	}
+
+	if (itemFlags & 0x02) {
+		dos->writeUTF(result->tag->getCompound(L"display")->getString(L"Name"));
+	}
+
+	if (itemFlags & 0x03) {
+		ListTag<StringTag>* lore = (ListTag<StringTag> *) result->tag->getCompound(L"display")->getList(L"Lore");
+		dos->writeByte(lore->size());
+		for (int i = 0; i < ((unsigned char)lore->size()); i++)
+		{
+			dos->writeUTF(lore->get(i)->data);
+		}
+	}
+}
+
+inline ItemInstance* Recipes::parseItemInstance(DataInputStream* dis) {
+	int itemId = dis->readInt();
+	int itemCount = dis->readByte();
+	int itemAux = dis->readShort();
+
+	unsigned char itemFlags = dis->readByte();
+
+	ItemInstance* item = new ItemInstance(itemId, itemCount, 0);
+	item->setRawAuxValue(itemAux); //ctor limits aux to < 0 cause we are creating item by id and not tile or item instance
+
+	if (itemFlags & 0x01) {
+		int enchantmentCount = dis->readByte();
+		if (enchantmentCount > 0) {
+			if (item->tag == nullptr) item->setTag(new CompoundTag());
+			if (!item->tag->contains(L"ench")) item->tag->put(L"ench", new ListTag<CompoundTag>(L"ench"));
+
+			ListTag<CompoundTag>* list = static_cast<ListTag<CompoundTag> *>(item->tag->get(L"ench"));
+
+			for (int i = 0; i < enchantmentCount; i++) {
+				short enchantmentId = dis->readShort();
+				short enchantmentLevel = dis->readShort();
+
+				CompoundTag* ench = new CompoundTag();
+				ench->putShort((wchar_t*)ItemInstance::TAG_ENCH_ID, static_cast<short>(enchantmentId));
+				ench->putShort((wchar_t*)ItemInstance::TAG_ENCH_LEVEL, static_cast<byte>(enchantmentLevel));
+				list->add(ench);
+			}
+		}
+	}
+
+	if (itemFlags & 0x02) {
+		item->setHoverName(dis->readUTF());
+	}
+
+	if (itemFlags & 0x03) {
+		int loreCount = dis->readByte();
+
+		if (loreCount > 0) {
+			if (item->tag == nullptr) item->setTag(new CompoundTag());
+			if (!item->tag->contains(L"display")) item->tag->putCompound(L"display", new CompoundTag());
+			CompoundTag* displayTag = item->tag->getCompound(L"display");
+			if (!displayTag->contains(L"Lore")) displayTag->put(L"Lore", new ListTag<StringTag>(L"Lore"));
+
+
+			ListTag<StringTag>* list = static_cast<ListTag<StringTag> *>(displayTag->get(L"Lore"));
+			for (int i = 0; i < loreCount; i++) {
+				wstring loreLine = dis->readUTF();
+				list->add(new StringTag(L"", loreLine));
+			}
+		}
+	}
+
+	return item;
+}
+
+void Recipes::rebuildRecipeArray() {
+	deleteAllRecipes();
+	loadAllRecipes();
+
+	FurnaceRecipes::getInstance()->rebuildRecipeArray();
+}
+
+void Recipes::rebuildRecipeArray(std::shared_ptr<CustomPayloadPacket> packet) {
+	deleteAllRecipes();
+	FurnaceRecipes::getInstance()->clearAllRecipies();
+
+	ByteArrayInputStream bais(packet->data);
+	DataInputStream input(&bais);
+	_init();
+
+	int iCraftingRecipeC = input.readInt();
+	for (int i = 0; i < iCraftingRecipeC; i++) {
+		unsigned char recipeHeader = input.readByte();
+		int recipeType = recipeHeader & 0x0F;
+
+		if (recipeType == 0) { // Shapeless recipe
+			int ingredientCount = input.readByte();
+			vector<ItemInstance*>* ingredients = new vector<ItemInstance*>();
+			for (int j = 0; j < ingredientCount; j++) {
+				ingredients->emplace_back(parseItemInstance(&input));
+			}
+
+			ItemInstance* result = parseItemInstance(&input);
+			ShapelessRecipy* recipe = new ShapelessRecipy(result, ingredients, static_cast<Recipy::_eGroupType>((recipeHeader >> 4) & 0x0F));
+			recipies->push_back(recipe);
+		} else if (recipeType == 1) { // Shaped recipe
+			unsigned char shapedRecipeHeader = input.readByte();
+
+			int width = (shapedRecipeHeader >> 4) & 0x0F;
+			int height = shapedRecipeHeader & 0x0F;
+
+			ItemInstance** ids = new ItemInstance * [width * height];
+			for (int j = 0; j < width * height; j++) {
+				byte isIngredientValid = input.readByte();
+
+				if (isIngredientValid) {
+					ids[j] = parseItemInstance(&input);
+				} else {
+					ids[j] = nullptr;
+				}
+			}
+
+			ItemInstance* result = parseItemInstance(&input);
+			ShapedRecipy* recipe = new ShapedRecipy(width, height, ids, result, static_cast<Recipy::_eGroupType>((recipeHeader >> 4) & 0x0F));
+			recipies->push_back(recipe);
+		}
+	}
+
+	int iFurnaceRecipesC = input.readInt();
+	for (int i = 0; i < iFurnaceRecipesC; i++) {
+		int inputId = input.readInt();
+		float recipeValue = input.readFloat();
+
+		ItemInstance* result = parseItemInstance(&input);
+		FurnaceRecipes::getInstance()->addFurnaceRecipy(inputId, result, recipeValue);
+	}
+
+	buildRecipeIngredientsArray(); //we manually add recipes so we need to build the ingredients array
+}
+
+byteArray Recipes::buildSyncedRecipeArray() {
+
+	ByteArrayOutputStream baos;
+	DataOutputStream dos(&baos);
+	
+	int iCraftingRecipeC = static_cast<int>(recipies->size());
+	dos.writeInt(iCraftingRecipeC);
+	for (int i = 0; i < iCraftingRecipeC; i++) {
+		Recipy* recipe = (*recipies)[i];
+		bool isShapeless = dynamic_cast<ShapelessRecipy*>(recipe) != nullptr;
+		dos.writeByte((recipe->getGroup() << 4) | ((isShapeless ? 0 : 1) & 0x0F));
+
+		if (isShapeless) {
+			ShapelessRecipy* shapeless = static_cast<ShapelessRecipy*>(recipe);
+
+			std::vector<ItemInstance*>* ingredients = shapeless->getIngredients();
+			dos.writeByte(static_cast<int>(ingredients->size()));
+
+			for (auto& ingredient : *ingredients) {
+				serializeItemInstance(&dos, ingredient);
+			}
+		} else {
+			ShapedRecipy* shapedRecipe = static_cast<ShapedRecipy*>(recipe);
+
+			int width = shapedRecipe->getWidth();
+			int height = shapedRecipe->getHeight();
+			dos.writeByte((width << 4) | (height & 0x0F));
+
+			ItemInstance** ingredients = shapedRecipe->getRecipeItems();
+			for (int j = 0; j < width * height; j++) {
+				ItemInstance* ingredient = ingredients[j];
+				dos.writeByte((ingredient == nullptr ? 0 : 1));
+				if (ingredient == nullptr) continue;
+
+				serializeItemInstance(&dos, ingredient);
+			}
+		}
+
+		serializeItemInstance(&dos, const_cast<ItemInstance*>(recipe->getResultItem()));
+	}
+
+	unordered_map<int, ItemInstance*>* furnaceRecipes = FurnaceRecipes::getInstance()->getRecipies();
+	int iFurnaceRecipesC = static_cast<int>(furnaceRecipes->size());
+	dos.writeInt(iFurnaceRecipesC);
+
+	for (auto& pair : *furnaceRecipes) {
+		dos.writeInt(pair.first);
+		dos.writeFloat(FurnaceRecipes::getInstance()->getRecipeValue(pair.first));
+
+		serializeItemInstance(&dos, pair.second);
+	}
+
+	return baos.toByteArray();
 }
