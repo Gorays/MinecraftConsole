@@ -38,6 +38,8 @@ public:
 	static const int KEY_FULLSCREEN = VK_F11;
 	static const int KEY_SCREENSHOT = VK_F2;
 
+	static const int KEY_CONTROL = VK_CONTROL;
+
 	void Init();
 	void Tick();
 	void ClearAllState();
