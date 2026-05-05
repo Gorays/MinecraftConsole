@@ -243,9 +243,13 @@ void Player::updateFrameTick()
 		// 4J Stu - Fix for #45508 - TU5: Gameplay: Eating one piece of food will result in a second piece being eaten as well
 		// Original code was item != useItem. Changed this now to use the equals function, and add the nullptr check as well for the other possible not equals (useItem is not nullptr if we are here)
 		// This is because the useItem and item could be different objects due to an inventory update from the server, but still be the same item (with the same id,count and auxvalue)
-		if (item == nullptr || !item->equals(useItem) )
+		if (item == nullptr || !item->equals(useItem))
 		{
-			stopUsingItem();
+			const UseAnim anim = useItem->getUseAnimation();
+			if (anim != UseAnim_block)
+			{
+				stopUsingItem();
+			}
 		}
 		else
 		{
@@ -1467,7 +1471,7 @@ void Player::actuallyHurt(DamageSource *source, float dmg)
 	if (isInvulnerable()) return;
 	if (!source->isBypassArmor() && isBlocking() && dmg > 0)
 	{
-		dmg = (1 + dmg) * .5f;
+		dmg = dmg * 0.5f;
 	}
 	dmg = getDamageAfterArmorAbsorb(source, dmg);
 	dmg = getDamageAfterMagicAbsorb(source, dmg);
@@ -2480,6 +2484,13 @@ void Player::startUsingItem(shared_ptr<ItemInstance> instance, int duration)
 	if (!level->isClientSide)
 	{
 		setUsingItemFlag(true);
+	}
+
+	if (instance->getUseAnimation() == UseAnim_block)
+	{
+		swinging = false;
+		swingTime = 0;
+		attackAnim = 0.0f;
 	}
 
 	// 4J-JEV, hook for ItemUsed event, and ironbelly achievement.
