@@ -5,6 +5,7 @@ using Minecraft.Server.FourKit.Entity;
 using Minecraft.Server.FourKit.Event;
 using Minecraft.Server.FourKit.Inventory;
 using Minecraft.Server.FourKit.Plugin;
+using Minecraft.Server.FourKit.Scheduler;
 
 /// <summary>
 /// The main entry point for the FourKit plugin API.
@@ -388,4 +389,6 @@ public static class FourKit
     /// </summary>
     /// <param name="plugin">Plugin to disable.</param>
     public static void disablePlugin(ServerPlugin plugin) => FourKitHost.s_loader?.DisablePlugin(plugin);
+
+    public static FourKitScheduler getScheduler() => FourKitHost.getScheduler();
 }

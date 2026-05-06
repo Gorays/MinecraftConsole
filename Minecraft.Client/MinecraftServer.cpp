@@ -63,6 +63,10 @@
 #include "Durango\Network\NetworkPlayerDurango.h"
 #endif
 
+#if defined(MINECRAFT_SERVER_BUILD)
+#include "..\Minecraft.Server\FourKitNatives.h"
+#endif
+
 #define DEBUG_SERVER_DONT_SPAWN_MOBS 0
 
 //4J Added
@@ -2207,6 +2211,12 @@ void MinecraftServer::tick()
 	PIXBeginNamedEvent(0,"Connection tick");
 	connection->tick();
 	PIXEndNamedEvent();
+
+#if defined(MINECRAFT_SERVER_BUILD)
+	PIXBeginNamedEvent(0, "FourKit Scheduler tick");
+	FourKitBridge::ServerTickCallback(tickCount);
+	PIXEndNamedEvent();
+#endif
 
 	// 4J - removed
 #if 0
