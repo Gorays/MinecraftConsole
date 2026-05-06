@@ -21,6 +21,13 @@ internal sealed class PluginLoadContext : AssemblyLoadContext
         if (assemblyName.Name == typeof(ServerPlugin).Assembly.GetName().Name)
             return typeof(ServerPlugin).Assembly;
 
+        foreach (var alc in AssemblyLoadContext.All)
+        {
+            var existing = alc.Assemblies
+                .FirstOrDefault(a => a.GetName().Name == assemblyName.Name);
+            if (existing != null) return existing;
+        }
+
         string? path = _resolver.ResolveAssemblyToPath(assemblyName);
         if (path != null)
             return LoadFromAssemblyPath(path);

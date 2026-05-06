@@ -81,7 +81,13 @@ internal sealed class PluginLoader
         var assembly = context.LoadFromAssemblyPath(Path.GetFullPath(dllPath));
 
         int found = 0;
-        foreach (var type in assembly.GetTypes())
+        Type[] types;
+        try {
+            types = assembly.GetTypes();
+        } catch (ReflectionTypeLoadException ex) {
+            types = ex.Types.Where(t => t != null).ToArray()!;
+        }
+        foreach (var type in types)
         {
             if (type.IsAbstract || type.IsInterface)
                 continue;
@@ -173,9 +179,10 @@ internal sealed class PluginLoader
         MethodInfo? method = type.GetMethod(camelName, DeclaredPublic, Type.EmptyTypes)
                           ?? type.GetMethod(pascalName, DeclaredPublic, Type.EmptyTypes);
 
-        if (method != null)
-        {
-            method.Invoke(plugin, null);
+        try {
+            method?.Invoke(plugin, null);
+        } catch (TargetInvocationException ex) {
+            throw ex.InnerException ?? ex;
         }
     }
 
