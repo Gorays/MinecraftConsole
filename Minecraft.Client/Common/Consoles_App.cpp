@@ -197,7 +197,7 @@ CMinecraftApp::CMinecraftApp()
 	InitializeCriticalSection(&csTMSPPDownloadQueue);
 	InitializeCriticalSection(&csAdditionalModelParts);
 	InitializeCriticalSection(&csAdditionalSkinBoxes);
-	InitializeCriticalSection(&csModelOffsets);
+	InitializeCriticalSection(&csSkinAdjustments);
 	InitializeCriticalSection(&csAnimOverrideBitmask);
 	InitializeCriticalSection(&csMemFilesLock);
 	InitializeCriticalSection(&csMemTPDLock);
@@ -9294,14 +9294,7 @@ bool CMinecraftApp::DLCContentRetrieved(eDLCMarketplaceType eType)
 void CMinecraftApp::SetAdditionalSkinBoxes(DWORD dwSkinID, SKIN_BOX *SkinBoxA, DWORD dwSkinBoxC)
 {
 	EntityRenderer *renderer = EntityRenderDispatcher::instance->getRenderer(eTYPE_PLAYER);
-	unsigned int m_uiAnimOverrideBitmask = GetAnimOverrideBitmask(dwSkinID);
-	Model *pModel;
-	if (m_uiAnimOverrideBitmask&(1<<HumanoidModel::eAnim_ClassicModel))
-		pModel = renderer->getModelClassic();
-	else if (m_uiAnimOverrideBitmask&(1<<HumanoidModel::eAnim_SlimModel))
-		pModel = renderer->getModelSlim();
-	else
-		pModel = renderer->getModel();
+	Model *pModel = renderer->getModel(Player::GetModelTypeFromAnimBitmask(GetAnimOverrideBitmask(dwSkinID)));
 	vector<ModelPart *> *pvModelPart = new vector<ModelPart *>;
 	vector<SKIN_BOX *> *pvSkinBoxes = new vector<SKIN_BOX *>;
 
@@ -9330,37 +9323,30 @@ void CMinecraftApp::SetAdditionalSkinBoxes(DWORD dwSkinID, SKIN_BOX *SkinBoxA, D
 
 }
 
-void CMinecraftApp::SetSkinOffsets(DWORD dwSkinID, SKIN_OFFSET *SkinOffsetA, DWORD dwSkinOffsetC)
+void CMinecraftApp::SetSkinAdjustments(DWORD dwSkinID, SKIN_OFFSET *SkinAdjustmentA, DWORD dwSkinAdjustmentC)
 {
-	vector<SKIN_OFFSET *> *pvSkinOffset = new vector<SKIN_OFFSET *>;
+	vector<SKIN_OFFSET *> *pvSkinAdjustment = new vector<SKIN_OFFSET *>;
 
-	EnterCriticalSection( &csModelOffsets );
+	EnterCriticalSection( &csSkinAdjustments );
 
-	app.DebugPrintf("*** SetAdditionalSkinBoxes - Inserting model parts for skin %d from array of Skin Boxes\n",dwSkinID&0x0FFFFFFF);
+	app.DebugPrintf("*** SetSkinAdjustments - Adding skin adjustments for skin %d from array of Skin Offsets\n",dwSkinID&0x0FFFFFFF);
 
-	for(unsigned int i=0;i<dwSkinOffsetC;i++)
+	for(unsigned int i=0;i<dwSkinAdjustmentC;i++)
 	{
-		pvSkinOffset->push_back(&SkinOffsetA[i]);
+		pvSkinAdjustment->push_back(&SkinAdjustmentA[i]);
 	}
 
 
-	m_SkinOffsets.insert( std::pair<DWORD, vector<SKIN_OFFSET *> *>(dwSkinID, pvSkinOffset) );
+	m_SkinAdjustments.insert( std::pair<DWORD, vector<SKIN_OFFSET *> *>(dwSkinID, pvSkinAdjustment) );
 
-	LeaveCriticalSection( &csModelOffsets );
+	LeaveCriticalSection( &csSkinAdjustments );
 
 }
 
 vector<ModelPart *> * CMinecraftApp::SetAdditionalSkinBoxes(DWORD dwSkinID, vector<SKIN_BOX *> *pvSkinBoxA)
 {
 	EntityRenderer *renderer = EntityRenderDispatcher::instance->getRenderer(eTYPE_PLAYER);
-	unsigned int m_uiAnimOverrideBitmask = GetAnimOverrideBitmask(dwSkinID);
-	Model *pModel;
-	if (m_uiAnimOverrideBitmask&(1<<HumanoidModel::eAnim_ClassicModel))
-		pModel = renderer->getModelClassic();
-	else if (m_uiAnimOverrideBitmask&(1<<HumanoidModel::eAnim_SlimModel))
-		pModel = renderer->getModelSlim();
-	else
-		pModel = renderer->getModel();
+	Model *pModel = renderer->getModel(Player::GetModelTypeFromAnimBitmask(GetAnimOverrideBitmask(dwSkinID)));
 	vector<ModelPart *> *pvModelPart = new vector<ModelPart *>;
 
 	EnterCriticalSection( &csAdditionalModelParts );
@@ -9385,22 +9371,22 @@ vector<ModelPart *> * CMinecraftApp::SetAdditionalSkinBoxes(DWORD dwSkinID, vect
 	return pvModelPart;
 }
 
-vector<SKIN_OFFSET *> * CMinecraftApp::SetSkinOffsets(DWORD dwSkinID, vector<SKIN_OFFSET *> *pvSkinOffsetA)
+vector<SKIN_OFFSET *> * CMinecraftApp::SetSkinAdjustments(DWORD dwSkinID, vector<SKIN_OFFSET *> *pvSkinAdjustmentA)
 {
-	vector<SKIN_OFFSET *> *pvModelOffset = new vector<SKIN_OFFSET *>;
+	vector<SKIN_OFFSET *> *pvSkinAdjustment = new vector<SKIN_OFFSET *>;
 
-	EnterCriticalSection( &csModelOffsets );
-	app.DebugPrintf("*** SetSkinOffsets - Inserting model offsets for skin %d from array of Skin Offsets\n",dwSkinID&0x0FFFFFFF);
-	
-	for( auto& it : *pvSkinOffsetA )
+	EnterCriticalSection( &csSkinAdjustments );
+	app.DebugPrintf("*** SetSkinAdjustments - Inserting skin adjustments for skin %d from array of Skin Offsets\n",dwSkinID&0x0FFFFFFF);
+
+	for( auto& it : *pvSkinAdjustmentA )
 	{
-		pvModelOffset->push_back(it);
+		pvSkinAdjustment->push_back(it);
 	}
 
-	m_SkinOffsets.emplace(dwSkinID, pvSkinOffsetA);
+	m_SkinAdjustments.emplace(dwSkinID, pvSkinAdjustmentA);
 
-	LeaveCriticalSection( &csModelOffsets );
-	return pvModelOffset;
+	LeaveCriticalSection( &csSkinAdjustments );
+	return pvSkinAdjustment;
 }
 
 
@@ -9438,21 +9424,21 @@ vector<SKIN_BOX *> *CMinecraftApp::GetAdditionalSkinBoxes(DWORD dwSkinID)
 	return pvSkinBoxes;
 }
 
-vector<SKIN_OFFSET *> *CMinecraftApp::GetModelOffsets(DWORD dwSkinID)
+vector<SKIN_OFFSET *> *CMinecraftApp::GetSkinAdjustments(DWORD dwSkinID)
 {
-	EnterCriticalSection( &csModelOffsets );
-	vector<SKIN_OFFSET *> *pvModelOffsets=nullptr;
-	if(m_SkinOffsets.size()>0)
+	EnterCriticalSection( &csSkinAdjustments );
+	vector<SKIN_OFFSET *> *pvSkinAdjustments=nullptr;
+	if(m_SkinAdjustments.size()>0)
 	{
-		auto it = m_SkinOffsets.find(dwSkinID);
-		if(it!=m_SkinOffsets.end())
+		auto it = m_SkinAdjustments.find(dwSkinID);
+		if(it!=m_SkinAdjustments.end())
 		{
-			pvModelOffsets = (*it).second;
+			pvSkinAdjustments = (*it).second;
 		}
 	}
 
-	LeaveCriticalSection( &csModelOffsets );
-	return pvModelOffsets;
+	LeaveCriticalSection( &csSkinAdjustments );
+	return pvSkinAdjustments;
 }
 
 unsigned int CMinecraftApp::GetAnimOverrideBitmask(DWORD dwSkinID)

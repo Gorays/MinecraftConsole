@@ -63,6 +63,7 @@ CXuiCtrlMinecraftSkinPreview::CXuiCtrlMinecraftSkinPreview() :
 	m_framesAnimatingRotation = 0;
 	m_bAnimatingToFacing = false;
 	m_pvAdditionalModelParts=nullptr;
+	m_pvSkinAdjustments=nullptr;
 	m_uiAnimOverrideBitmask=0L;
 }
 
@@ -102,6 +103,7 @@ void CXuiCtrlMinecraftSkinPreview::SetTexture(const wstring &url, TEXTURE_NAME b
 
 	app.DebugPrintf("+++ SetTexture - %d, %8x\n",app.getSkinIdFromPath(m_customTextureUrl)&0xFFFFFFF,m_uiAnimOverrideBitmask);
 	m_pvAdditionalModelParts=app.GetAdditionalModelParts(app.getSkinIdFromPath(m_customTextureUrl));
+	m_pvSkinAdjustments=app.GetSkinAdjustments(app.getSkinIdFromPath(m_customTextureUrl));
 }
 
 void CXuiCtrlMinecraftSkinPreview::SetFacing(ESkinPreviewFacing facing, bool bAnimate /*= false*/)
@@ -294,15 +296,8 @@ void CXuiCtrlMinecraftSkinPreview::render(EntityRenderer *renderer, double x, do
     glPushMatrix();
     glDisable(GL_CULL_FACE);
 
-	HumanoidModel *model;
 	Textures *t = Minecraft::GetInstance()->textures;
-
-	if ((t->loadMemTexture(m_customTextureUrl, m_backupTexture) >= 45 && t->loadMemTexture(m_customTextureUrl, m_backupTexture) <= 53) || m_uiAnimOverrideBitmask&(1<<HumanoidModel::eAnim_SlimModel))
-		model = static_cast<HumanoidModel *>(renderer->getModelSlim());
-	else if (t->loadMemTexture(m_customTextureUrl, m_backupTexture) == 54 || m_uiAnimOverrideBitmask&(1<<HumanoidModel::eAnim_ClassicModel))
-		model = static_cast<HumanoidModel *>(renderer->getModelClassic());
-	else
-		model = static_cast<HumanoidModel *>(renderer->getModel());
+	HumanoidModel *model = static_cast<HumanoidModel *>(renderer->getModel(Player::GetModelTypeFromTextureId(t->loadMemTexture(m_customTextureUrl, m_backupTexture))+Player::GetModelTypeFromAnimBitmask(m_uiAnimOverrideBitmask)));
 
    //getAttackAnim(mob, a);
     //if (armor != nullptr) armor->attackTime = model->attackTime;
@@ -397,7 +392,7 @@ void CXuiCtrlMinecraftSkinPreview::render(EntityRenderer *renderer, double x, do
     glEnable(GL_ALPHA_TEST);
 
     //model->prepareMobModel(mob, wp, ws, a);
-    model->render(nullptr, wp, ws, bob, headRot - bodyRot, headRotx, _scale, true);
+    model->renderUIAdjustments(wp, ws, bob, headRot - bodyRot, headRotx, _scale, true, m_pvSkinAdjustments);
     /*for (int i = 0; i < MAX_ARMOR_LAYERS; i++)
 	{
         if (prepareArmor(mob, i, a))

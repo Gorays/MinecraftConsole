@@ -14,7 +14,7 @@ public:
 
 private:
 	HumanoidModel *humanoidModel;
-	HumanoidModel *humanoidModelClassic;
+	HumanoidModel *humanoidModelWide;
 	HumanoidModel *humanoidModelSlim;
 
     HumanoidModel *armorParts1;

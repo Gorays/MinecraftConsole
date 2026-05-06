@@ -19,7 +19,7 @@ ResourceLocation EntityRenderer::SHADOW_LOCATION = ResourceLocation(TN__CLAMP__M
 EntityRenderer::EntityRenderer()
 {
 	model = nullptr;
-	modelClassic = nullptr;
+	modelWide = nullptr;
 	modelSlim = nullptr;
 	tileRenderer = new TileRenderer();
 	shadowRadius = 0;
@@ -409,4 +409,11 @@ void EntityRenderer::registerTerrainTextures(IconRegister *iconRegister)
 ResourceLocation *EntityRenderer::getTextureLocation(shared_ptr<Entity> mob)
 {
 	return nullptr;
+}
+
+Model *EntityRenderer::getModel(int modelType)
+{
+	if (modelType == 2) return modelSlim;
+	else if (modelType == 1) return modelWide;
+	else return model;
 }

@@ -242,7 +242,7 @@ void TextureAndGeometryPacket::read(DataInputStream *dis) //throws IOException
 	}
 }
 
-void TextureAndGeometryPacket::write(DataOutputStream *dos) //throws IOException
+void __fastcall TextureAndGeometryPacket::write(DataOutputStream *dos) //throws IOException
 {
 	dos->writeUTF(textureName);
 	dos->writeInt(dwSkinID);

@@ -30,7 +30,7 @@ private:
 
 protected:
 	Model *model;			// TODO 4J: Check why exactly this is here, it seems to get shadowed by classes inheriting from this by their own
-	Model *modelClassic;
+	Model *modelWide;
 	Model *modelSlim;
 
 protected:
@@ -69,8 +69,6 @@ public:
 
 public:
 	// 4J Added
-	virtual Model *getModel() { return model; }
-	virtual Model *getModelClassic() { return modelClassic; }
-	virtual Model *getModelSlim() { return modelSlim; }
+	virtual Model *getModel(int modelType = 0);
 	virtual void SetItemFrame(bool bSet) {}
 };
