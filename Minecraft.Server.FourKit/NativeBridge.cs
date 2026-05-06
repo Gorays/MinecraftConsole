@@ -236,6 +236,13 @@ internal static class NativeBridge
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     internal delegate void NativeSetBiomeIdDelegate(int dimId, int x, int z, int biomeId);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate void NativeAddSchedulerDelegate(int taskid, int startDelay, int runCooldown);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    internal delegate void NativeRemoveSchedulerDelegate(int taskid);
+
     internal static NativeDamageDelegate? DamagePlayer;
     internal static NativeSetHealthDelegate? SetPlayerHealth;
     internal static NativeTeleportDelegate? TeleportPlayer;
@@ -314,6 +321,15 @@ internal static class NativeBridge
     internal static NativeGetBlockLightDelegate? GetBlockLight;
     internal static NativeGetBiomeIdDelegate? GetBiomeId;
     internal static NativeSetBiomeIdDelegate? SetBiomeId;
+
+    internal static NativeAddSchedulerDelegate? AddScheduler;
+    internal static NativeRemoveSchedulerDelegate? RemoveScheduler;
+
+    internal static void SetSchedulerCallbacks(IntPtr addScheduler, IntPtr removeScheduler)
+    {
+        AddScheduler = Marshal.GetDelegateForFunctionPointer<NativeAddSchedulerDelegate>(addScheduler);
+        RemoveScheduler = Marshal.GetDelegateForFunctionPointer<NativeRemoveSchedulerDelegate>(removeScheduler);
+    }
 
     internal static void SetCallbacks(IntPtr damage, IntPtr setHealth, IntPtr teleport, IntPtr setGameMode, IntPtr broadcastMessage, IntPtr setFallDistance, IntPtr getPlayerSnapshot, IntPtr sendMessage, IntPtr setWalkSpeed, IntPtr teleportEntity)
     {

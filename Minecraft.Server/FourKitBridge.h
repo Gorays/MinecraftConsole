@@ -12,6 +12,7 @@ namespace FourKitBridge
     bool FirePlayerQuit(int entityId);
     bool FirePlayerKick(int entityId, int disconnectReason,
                         std::wstring &outLeaveMessage);
+    void FireSchedulerCallback(int currentTick);
     bool FirePlayerMove(int entityId,
                         double fromX, double fromY, double fromZ,
                         double toX, double toY, double toZ,

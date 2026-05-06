@@ -1,13 +1,15 @@
-﻿using System.Runtime.InteropServices;
-using Minecraft.Server.FourKit.Entity;
+﻿using Minecraft.Server.FourKit.Entity;
 using Minecraft.Server.FourKit.Event.Inventory;
 using Minecraft.Server.FourKit.Inventory;
+using Minecraft.Server.FourKit.Scheduler;
+using System.Runtime.InteropServices;
 
 namespace Minecraft.Server.FourKit;
 
 public static partial class FourKitHost
 {
     internal static PluginLoader? s_loader;
+    internal static FourKitScheduler? s_scheduler;
 
     public static IReadOnlyList<Plugin.ServerPlugin> getLoadedPlugins() => s_loader?.Plugins ?? [];
 
@@ -16,6 +18,9 @@ public static partial class FourKitHost
     {
         try
         {
+            ServerLog.Info("fourkit", "Initializing Scheduler...");
+            s_scheduler = new FourKitScheduler();
+
             ServerLog.Info("fourkit", "Initializing plugin system...");
 
             string pluginsDir = Path.Combine(AppContext.BaseDirectory, "plugins");
@@ -45,6 +50,17 @@ public static partial class FourKitHost
         {
             ServerLog.Error("fourkit", $"Shutdown error: {ex}");
         }
+    }
+
+    internal static FourKitScheduler getScheduler()
+    {
+        if (s_scheduler == null)
+        {
+            ServerLog.Warn("fourkit", "Scheduler accessed before initialization. Initializing now...");
+            s_scheduler = new FourKitScheduler();
+        }
+
+        return s_scheduler;
     }
 
 
