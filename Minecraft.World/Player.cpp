@@ -3214,7 +3214,9 @@ int Player::GetModelTypeFromAnimBitmask(unsigned int uiAnimOverrideBitmask)
 
 int Player::GetModelTypeFromTextureId(int textureId)
 {
-	if (textureId > 44 && textureId < 54) return 2;
+	if (textureId > 8 && textureId < 18) return 2;
+	else if (textureId == 18) return 1;
+	else if (textureId > 44 && textureId < 54) return 2;
 	else if (textureId == 54) return 1;
 	else return 0;
 }
