@@ -13,6 +13,8 @@ void ModelPart::_init()
 	compiled=false;
 	bMirror = false;
 	visible = true;
+	hideWithArmor = 0L;
+	isArmorPart1 = false;
 	neverRender = false;
 	x=y=z = 0.0f;
 	xRot=yRot=zRot = 0.0f;

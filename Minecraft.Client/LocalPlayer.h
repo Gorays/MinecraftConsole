@@ -211,9 +211,11 @@ public:
 
 	virtual void handleCollectItem(shared_ptr<ItemInstance> item);
 	void SetPlayerAdditionalModelParts(vector<ModelPart *>pAdditionalModelParts);
+	void SetPlayerModelOffsets(vector<SKIN_OFFSET *>pModelOffsets);
 
 private:
 	vector<ModelPart *> m_pAdditionalModelParts;
+	vector<SKIN_OFFSET *> m_pModelOffsets;
 };
 
 
